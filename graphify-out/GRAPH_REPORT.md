@@ -1,7 +1,7 @@
 # Graph Report - vehiivexusedcars  (2026-12-29)
 
 ## Corpus Check
-- 274 files · ~832,254 words
+- 274 files · ~832,334 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: .csv 4, (none) 2, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9bf4fdbd`
+- Built from commit: `97856969`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -106,12 +106,12 @@
   docs/08-project-tracker.md → src/server/admin.ts
 - `V1·8 log (release engineer, 2026-12-15/16)` --references--> `submitConfiguration()`  [INFERRED]
   docs/08-project-tracker.md → src/server/actions/configuration.ts
+- `Security checklist (V1 gate)` --references--> `requireAdmin()`  [INFERRED]
+  docs/09-security-and-deploy.md → src/server/admin.ts
 - `Decisions` --references--> `submitConfiguration()`  [INFERRED]
   docs/08-project-tracker.md → src/server/actions/configuration.ts
 - `Security checklist (V1 gate)` --references--> `submitConfiguration()`  [INFERRED]
   docs/09-security-and-deploy.md → src/server/actions/configuration.ts
-- `Security checklist (V1 gate)` --references--> `requireAdmin()`  [INFERRED]
-  docs/09-security-and-deploy.md → src/server/admin.ts
 
 ## Import Cycles
 - None detected.
@@ -399,7 +399,7 @@ Nodes (13): @neondatabase/serverless@^1.2.2, @neondatabase/serverless, dirs, poo
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `lucide-react` to `react`, `payment-methods.ts`, `locations-finder.tsx`, `money`, `cn`, `configurator.tsx`, `ModelsListing`, `(site)/page.tsx`, `dependencies`, `shop.ts`, `devDependencies`, `catalog-types.ts`, `listings.ts`, `heatmap.tsx`, `brand.ts`, `[category]/page.tsx`, `(site)/[slug]/page.tsx`, `dashboard.tsx`, `activity-table.tsx`, `listing-pages.tsx`, `pick`, `dialog.tsx`, `admin/orders.ts`, `actions/orders.ts`, `posts.ts`, `compare-bikes/page.tsx`, `server.js`, `blog-index.tsx`, `city-view.tsx`, `(site)/layout.tsx`, `admin-sidebar.tsx`, `products.ts`?**
-  _High betweenness centrality (0.252) - this node is a cross-community bridge._
+  _High betweenness centrality (0.261) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `requireAdmin()` (e.g. with `Day 2 · Wednesday` and `Security checklist (V1 gate)`) actually correct?**
   _`requireAdmin()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-4180`, `{ GET, POST }` to the rest of the system?**
@@ -407,8 +407,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `payment-methods.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `react` to `locations-finder.tsx`, `money`, `cn`, `configurator.tsx`, `ModelsListing`, `(site)/page.tsx`, `cn`, `dependencies`, `devDependencies`, `catalog-types.ts`, `heatmap.tsx`, `[category]/page.tsx`, `dashboard.tsx`, `activity-table.tsx`, `listing-pages.tsx`, `lucide-react`, `dialog.tsx`, `actions/orders.ts`, `compare-bikes/page.tsx`, `coupon-gate.tsx`, `(site)/layout.tsx`, `admin-sidebar.tsx`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.073) - this node is a cross-community bridge._
 - **Should `crawl.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.12173913043478261 - nodes in this community are weakly interconnected._
 - **Why does `lucide-react` connect `(site)/page.tsx` to `react`, `locations-finder.tsx`, `money`, `cn`, `configurator.tsx`, `cn`, `dependencies`, `devDependencies`, `catalog-types.ts`, `faq-list.tsx`, `heatmap.tsx`, `[category]/page.tsx`, `dashboard.tsx`, `activity-table.tsx`, `listing-pages.tsx`, `lucide-react`, `dialog.tsx`, `actions/orders.ts`, `blog-index.tsx`, `(site)/layout.tsx`, `admin-sidebar.tsx`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._

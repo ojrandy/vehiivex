@@ -762,9 +762,9 @@
     "semantic_hash": ""
   },
   "src/components/site/site-footer.tsx": {
-    "mtime": 1798540729.1861115,
-    "seen": 1798541336.6179616,
-    "ast_hash": "0117bcb24a919f91e18af0425deaab39",
+    "mtime": 1798545248.467321,
+    "seen": 1798545404.2015119,
+    "ast_hash": "8166d8a187d74185b3ea48143b590ff8",
     "semantic_hash": ""
   },
   "src/components/site/site-header.tsx": {
@@ -966,9 +966,9 @@
     "semantic_hash": ""
   },
   "src/lib/site-nav.ts": {
-    "mtime": 1798541749.3093083,
-    "seen": 1798542037.2481134,
-    "ast_hash": "76c372460c686d59ad261e28634e2ad4",
+    "mtime": 1798545248.4659102,
+    "seen": 1798545404.2200398,
+    "ast_hash": "00119ca14842c39250c5c4ae7db09a6a",
     "semantic_hash": ""
   },
   "src/lib/utils.ts": {
