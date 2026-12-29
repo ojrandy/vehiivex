@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "data/pages.json": {
-    "mtime": 1798471142.2127998,
-    "seen": 1798471757.3859792,
-    "ast_hash": "7e6af79e48a66e754a55375533e612c6",
+    "mtime": 1798544589.9915426,
+    "seen": 1798544685.74837,
+    "ast_hash": "5c87dd2f3e44e28bb3c057e86fe5d6a7",
     "semantic_hash": ""
   },
   "data/posts.json": {
@@ -1152,15 +1152,15 @@
     "semantic_hash": ""
   },
   "docs/07-dashboard-spec.md": {
-    "mtime": 1798468318.0501504,
-    "seen": 1798469934.6877494,
-    "ast_hash": "8dc2c63fcb1114ae30a76971e6c4531c",
+    "mtime": 1798544422.9533885,
+    "seen": 1798544429.5051444,
+    "ast_hash": "4d1664e35f569a09bfc106903c9bfb4a",
     "semantic_hash": ""
   },
   "docs/08-project-tracker.md": {
-    "mtime": 1798544202.8221178,
-    "seen": 1798544227.823571,
-    "ast_hash": "82330fd23eb8a4b01fa95d8cac5f6701",
+    "mtime": 1798544680.3999956,
+    "seen": 1798544685.7977364,
+    "ast_hash": "ab578388316deff30f648e95461f1d3e",
     "semantic_hash": ""
   },
   "docs/09-security-and-deploy.md": {
@@ -1734,9 +1734,9 @@
     "semantic_hash": ""
   },
   "src/lib/order-shared.ts": {
-    "mtime": 1798543980.2841659,
-    "seen": 1798544227.7987804,
-    "ast_hash": "d624dbe10298607797d29eb19ad23438",
+    "mtime": 1798544589.9982214,
+    "seen": 1798544685.7895048,
+    "ast_hash": "d3ec749b01794fbe20b6c92dd12135ec",
     "semantic_hash": ""
   },
   "src/lib/order-validators.ts": {
@@ -2052,9 +2052,9 @@
     "semantic_hash": ""
   },
   "src/components/admin/command-menu.tsx": {
-    "mtime": 1798543553.5285604,
-    "seen": 1798543802.6089058,
-    "ast_hash": "55393e98dc73b951fe626ad22b3a6df0",
+    "mtime": 1798544278.6233597,
+    "seen": 1798544429.4597943,
+    "ast_hash": "0879c17452546c86295f5b35f168c98e",
     "semantic_hash": ""
   },
   "src/components/admin/dashboard/activity-table.tsx": {
@@ -2163,6 +2163,12 @@
     "mtime": 1798543467.7125435,
     "seen": 1798543802.6953568,
     "ast_hash": "a9148dbf2f2ce0a401b03f1273e36fda",
+    "semantic_hash": ""
+  },
+  "prisma/migrations/20261229100000_returns_policy/migration.sql": {
+    "mtime": 1798544589.9972212,
+    "seen": 1798544685.7536395,
+    "ast_hash": "578a125a5e39bf46bed96a44892e41f3",
     "semantic_hash": ""
   },
   "package-lock.json": {
