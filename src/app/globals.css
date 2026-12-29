@@ -297,6 +297,7 @@
   --color-chart-2: var(--admin-chart-2);
   --color-chart-3: var(--admin-chart-3);
   --color-chart-4: var(--admin-chart-4);
+  --color-chart-5: var(--admin-chart-5);
 }
 
 /* body:has(.admin) too: dialogs and drawers are portalled to <body>, outside the .admin wrapper.
@@ -315,10 +316,12 @@ body:has(.admin) {
   --admin-success: #197a43;
   --admin-warning: #a15c00;
   --admin-info: #2d6a9f;
+  /* validated categorical set (dataviz six checks); mirrored in dashboard/chart-canvas.tsx */
   --admin-chart-1: #d20a11;
-  --admin-chart-2: #2b2d33;
-  --admin-chart-3: #9a9ea6;
-  --admin-chart-4: #e8a13a;
+  --admin-chart-2: #2a78d6;
+  --admin-chart-3: #b87700;
+  --admin-chart-4: #0f8a6a;
+  --admin-chart-5: #6b52c8;
 
   --background: var(--admin-canvas);
   --foreground: #1d1e22;
@@ -337,17 +340,59 @@ body:has(.admin) {
   --border: #d8d9dd;
   --input: #b9bbc1;
   --ring: #d20a11;
-  --radius: 0.375rem;
+  --radius: 0.5rem;
   font-family: var(--font-inter), system-ui, sans-serif;
 }
-.admin h1,
 .admin h2,
 .admin .font-display,
 body:has(.admin) [role="dialog"] h2 { font-family: var(--font-barlow), var(--font-inter), system-ui, sans-serif; }
+/* Page titles carry the public site's headline voice: wide, heavy, italic. */
+.admin h1 { font-family: var(--font-archivo), Arial, sans-serif; font-style: italic; font-weight: 900; font-stretch: 112%; letter-spacing: -0.01em; }
 @layer base {
   .admin { background: var(--admin-canvas); color: var(--foreground); }
 }
 .admin ::selection { background: rgb(210 10 17 / 0.2); }
+
+/* ───────── Admin components. In a layer, so Tailwind utilities still win. ───────── */
+@utility slant-sm { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+@layer components {
+  .admin-panel { border: 1px solid var(--border); border-radius: 0.875rem; background: var(--card); box-shadow: 0 1px 2px rgb(16 17 19 / 0.05), 0 8px 24px -18px rgb(16 17 19 / 0.25); }
+  /* the slanted red mark from the public site's search card */
+  .admin-title { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+  .admin-title::before { content: ""; width: 10px; height: 14px; flex: none; background: var(--admin-red); clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+  .admin-hero { background: linear-gradient(115deg, transparent 0 62%, rgb(210 10 17 / 0.9) 62% 70%, transparent 70% 72%, rgb(210 10 17 / 0.45) 72% 75%, transparent 75%), radial-gradient(120% 140% at 100% 0, #2b2d33, var(--admin-bar) 60%); }
+  .admin-kpi { transition: translate 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+  .admin-kpi:hover { translate: 0 -2px; box-shadow: 0 14px 28px -16px rgb(16 17 19 / 0.35); }
+  .admin-kpi-on { border-color: var(--admin-red); box-shadow: inset 0 3px 0 var(--admin-red), 0 14px 28px -18px rgb(210 10 17 / 0.45); }
+  .admin-segment { display: inline-flex; flex-wrap: wrap; gap: 2px; border-radius: 0.5rem; background: var(--muted); padding: 3px; }
+  .admin-segment > button { border-radius: 0.375rem; padding: 0.25rem 0.625rem; font-size: 12px; font-weight: 600; color: var(--muted-foreground); outline: none; transition: background 0.15s, color 0.15s; }
+  .admin-segment > button:hover { color: var(--foreground); }
+  .admin-segment > button:focus-visible { box-shadow: 0 0 0 2px var(--ring); }
+  .admin-segment > button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 3px rgb(16 17 19 / 0.15); }
+  .admin-segment-dark { background: rgb(255 255 255 / 0.1); }
+  .admin-segment-dark > button { padding: 0.375rem 0.75rem; color: var(--admin-nav-muted); }
+  .admin-segment-dark > button:hover { color: #fff; }
+  .admin-segment-dark > button[aria-pressed="true"] { background: #fff; color: var(--admin-bar); }
+  .admin-btn { display: inline-flex; height: 2rem; align-items: center; justify-content: center; gap: 0.375rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); padding: 0 0.625rem; font-size: 13px; font-weight: 500; color: var(--foreground); outline: none; }
+  .admin-btn:hover:not(:disabled) { border-color: var(--admin-chrome); background: var(--muted); }
+  .admin-btn:focus-visible, .admin-icon-btn:focus-visible { box-shadow: 0 0 0 2px var(--ring); }
+  .admin-btn:disabled { opacity: 0.45; }
+  .admin-icon-btn { display: grid; width: 1.75rem; height: 1.75rem; flex: none; place-items: center; border-radius: 0.5rem; color: var(--muted-foreground); outline: none; }
+  .admin-icon-btn:hover { background: var(--muted); color: var(--foreground); }
+  .admin-row { display: flex; width: 100%; align-items: center; gap: 0.625rem; border-radius: 0.375rem; padding: 0.25rem 0.5rem; font-size: 13px; outline: none; transition: background 0.15s, opacity 0.2s; }
+  .admin-row:hover { background: var(--muted); }
+  .admin-row:focus-visible { box-shadow: 0 0 0 2px var(--ring); }
+}
+/* d3-brush draws these rectangles itself. */
+.admin-brush .selection { fill: var(--admin-red); fill-opacity: 0.1; stroke: var(--admin-red); stroke-width: 1.5; }
+.admin-brush .handle { fill: var(--admin-red); rx: 3px; }
+@keyframes admin-shake { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
+@keyframes admin-progress { from { translate: -100% 0; } to { translate: 250% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .admin main .admin-panel { animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .admin-shake { animation: admin-shake 0.3s ease 2; }
+  .admin-progress { animation: admin-progress 1.1s ease-in-out infinite; }
+}
 
 /* Announcement title: letter-by-letter entrance. */
 @keyframes type-letter {

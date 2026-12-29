@@ -8,10 +8,11 @@ import { optionsTotal, visibleGroups } from "@/lib/catalog-types";
 import { countryName } from "@/lib/countries";
 import { couponsActive } from "@/lib/coupons";
 import type { FormState } from "@/lib/form-state";
-import { MAX_RECEIPT_BYTES, TERMS_VERSION, unitPricing } from "@/lib/order-shared";
+import { depositFor, HOLD_HOURS, MAX_RECEIPT_BYTES, MAX_UNPAID_ORDERS, TERMS_VERSION, unitPricing } from "@/lib/order-shared";
 import { checkoutSchema } from "@/lib/order-validators";
 import { getShopItem } from "@/lib/shop";
 import { notify } from "@/server/mail";
+import { releaseExpired } from "@/server/order-expiry";
 import { blockedCountries, mailCustomer, orderPath, validToken } from "@/server/orders";
 import { limited } from "@/server/rate-limit";
 
@@ -71,6 +72,7 @@ export async function placeOrder(raw: unknown): Promise<PlaceResult> {
 
   let order: { id: string; number: string; name: string; email: string };
   let summary: string;
+  let customerText: string;
   try {
     const { db } = await import("@/lib/db");
     if ((await blockedCountries()).includes(d.country)) return { ok: false, error: `We are not able to sell to ${countryName(d.country)}.`, fields: { country: "Not available" } };
@@ -82,39 +84,65 @@ export async function placeOrder(raw: unknown): Promise<PlaceResult> {
       method = m.name;
     }
 
+    await releaseExpired();
+    const unpaid = await db.order.count({ where: { email: { equals: d.email, mode: "insensitive" }, status: { in: ["NEW", "AWAITING_PAYMENT"] }, amountPaid: 0 } });
+    if (unpaid >= MAX_UNPAID_ORDERS) return { ok: false, error: `You already have ${unpaid} unpaid orders. Pay one, or email ${SITE_EMAIL} to cancel it.` };
+
     const lines = await priceLines(d.lines);
     if (typeof lines === "string") return { ok: false, error: lines };
     const subtotal = lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0);
     const discount = lines.reduce((s, l) => s + l.discount * l.quantity, 0);
 
-    order = await db.order.create({
-      data: {
-        number: `VC-${randomBytes(4).toString("hex").toUpperCase()}`,
-        name: d.name,
-        email: d.email,
-        phone: d.phone,
-        country: d.country,
-        address: d.fulfilment === "PICKUP" ? "" : d.address,
-        fulfilment: d.fulfilment,
-        preferredMethod: method,
-        paymentMethodId: d.method === "other" ? null : d.method,
-        customerNote: d.note || null,
-        subtotal,
-        discount,
-        total: subtotal - discount,
-        termsVersion: TERMS_VERSION,
-        termsAcceptedAt: new Date(),
-        items: { create: lines.map((l) => ({ productId: l.productId, slug: l.slug, name: l.name, options: l.options, unitPrice: l.unitPrice, quantity: l.quantity, oneOff: l.oneOff })) },
-      },
-      select: { id: true, number: true, name: true, email: true },
+    const total = subtotal - discount;
+    const due = d.plan === "FULL" ? total : depositFor(total);
+    // A listed method is paid at once; "Other" waits for staff to reply with details, and reserves nothing.
+    const payNow = d.method !== "other";
+
+    const created = await db.$transaction(async (tx) => {
+      if (payNow) {
+        for (const l of lines.filter((x) => x.oneOff)) {
+          const got = await tx.product.updateMany({ where: { id: l.productId, availability: "AVAILABLE" }, data: { availability: "RESERVED" } });
+          if (got.count === 0) return l.name;
+        }
+      }
+      return tx.order.create({
+        data: {
+          number: `VC-${randomBytes(4).toString("hex").toUpperCase()}`,
+          status: payNow ? "AWAITING_PAYMENT" : "NEW",
+          name: d.name,
+          email: d.email,
+          phone: d.phone,
+          country: d.country,
+          address: d.fulfilment === "PICKUP" ? "" : d.address,
+          fulfilment: d.fulfilment,
+          preferredMethod: method,
+          paymentMethodId: payNow ? d.method : null,
+          customerNote: d.note || null,
+          subtotal,
+          discount,
+          total,
+          depositDue: due,
+          deliverySet: d.fulfilment === "PICKUP",
+          holdUntil: payNow ? new Date(Date.now() + HOLD_HOURS * 3_600_000) : null,
+          termsVersion: TERMS_VERSION,
+          termsAcceptedAt: new Date(),
+          items: { create: lines.map((l) => ({ productId: l.productId, slug: l.slug, name: l.name, options: l.options, unitPrice: l.unitPrice, quantity: l.quantity, oneOff: l.oneOff })) },
+        },
+        select: { id: true, number: true, name: true, email: true },
+      });
     });
-    summary = `${lines.map((l) => `${l.quantity} x ${l.name}: $${l.unitPrice}`).join("\n")}\nTotal before delivery: $${subtotal - discount}\nPayment: ${method}\n${d.name} <${d.email}> ${d.phone}, ${countryName(d.country)}`;
+    if (typeof created === "string") return { ok: false, error: `${created} is no longer available.` };
+    order = created;
+    summary = `${lines.map((l) => `${l.quantity} x ${l.name}: $${l.unitPrice}`).join("\n")}\nTotal before delivery: $${total}\nDue now: $${due} (${d.plan === "FULL" ? "in full" : "deposit"})\nPayment: ${method}\n${d.name} <${d.email}> ${d.phone}, ${countryName(d.country)}`;
+    customerText = payNow
+      ? `We received your order and are holding it for ${HOLD_HOURS} hours. Amount due now: $${due}. The payment details are on your order page. Pay, then upload your receipt there.${d.fulfilment === "DELIVERY" ? " The delivery cost is confirmed afterwards and paid with the balance." : ""}`
+      : "We received your order. We will reply with the payment details. Please do not pay before that.";
   } catch {
     return { ok: false, error: `We could not save your order right now. Please try again or email ${SITE_EMAIL}.` };
   }
 
   await notify(`New order ${order.number}`, summary, order.email);
-  await mailCustomer(order, "received", "We received your order. We will check availability and the delivery cost, then send you the payment details. Please do not pay before that.");
+  await mailCustomer(order, "received", customerText);
   return { ok: true, url: orderPath(order.id) };
 }
 
@@ -123,6 +151,7 @@ export async function liveAvailability(slug: unknown): Promise<"AVAILABLE" | "RE
   if (typeof slug !== "string" || slug.length > 200) return null;
   try {
     const { db } = await import("@/lib/db");
+    await releaseExpired();
     const row = await db.product.findUnique({ where: { slug }, select: { availability: true } });
     return row?.availability ?? null;
   } catch {
@@ -157,6 +186,7 @@ export async function uploadReceipt(_prev: FormState, formData: FormData): Promi
   let order: { id: string; number: string; name: string; email: string };
   try {
     const { db } = await import("@/lib/db");
+    await releaseExpired();
     order = await db.$transaction(async (tx) => {
       // Conditional update: a second submit, or an order that moved on, changes nothing.
       const moved = await tx.order.updateMany({ where: { id, status: { in: ["AWAITING_PAYMENT", "DEPOSIT_PAID"] } }, data: { status: "PROOF_SUBMITTED", holdUntil: null } });

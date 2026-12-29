@@ -2,15 +2,16 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** "All (n) | Published (n) | Drafts (n)" above a list table. */
+/** "All | Published | Drafts" pills above a list table, each with its count. */
 export function StatusTabs({ items }: { items: { label: string; count: number; href: string; active: boolean }[] }) {
   return (
     <nav aria-label="Filter by status" className="mb-3">
-      <ul className="flex flex-wrap gap-y-1 text-[13px]">
+      <ul className="flex flex-wrap gap-1.5 text-[13px]">
         {items.map((i) => (
-          <li key={i.label} className="border-r pr-2.5 pl-2.5 first:pl-0 last:border-r-0">
-            <Link href={i.href} aria-current={i.active ? "page" : undefined} className={cn("text-primary underline-offset-4 hover:underline", i.active && "font-semibold text-foreground")}>
-              {i.label} <span className="font-normal text-muted-foreground">({i.count})</span>
+          <li key={i.label}>
+            <Link href={i.href} aria-current={i.active ? "page" : undefined} className={cn("flex items-center gap-1.5 rounded-full border bg-card py-1 pr-1.5 pl-3 font-medium outline-none hover:border-primary focus-visible:ring-2 focus-visible:ring-ring", i.active && "border-admin-bar bg-admin-bar text-white hover:border-admin-bar")}>
+              {i.label}
+              <span className={cn("rounded-full bg-muted px-1.5 text-[11px] text-muted-foreground tabular-nums", i.active && "bg-primary text-white")}>{i.count}</span>
             </Link>
           </li>
         ))}

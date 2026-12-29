@@ -3,7 +3,9 @@ import type { PriceInfo } from "./catalog-types";
 
 export const TERMS_VERSION = "2026-12-16-draft";
 export const DEPOSIT_PERCENT = 30;
-export const HOLD_HOURS = 48;
+export const HOLD_HOURS = 24;
+/** Unpaid orders one email address may hold at a time. */
+export const MAX_UNPAID_ORDERS = 2;
 export const MAX_RECEIPT_BYTES = 4 * 1024 * 1024;
 
 export const STATUS_LABEL = {
@@ -16,6 +18,8 @@ export const STATUS_LABEL = {
   DELIVERED: "Delivered",
   CANCELLED: "Cancelled",
 } as const;
+
+export const depositFor = (total: number) => Math.ceil((total * DEPOSIT_PERCENT) / 100);
 
 export type Availability = "AVAILABLE" | "RESERVED" | "SOLD";
 

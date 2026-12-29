@@ -24,18 +24,21 @@ export async function OrdersBadge() {
   return <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground tabular-nums">{n > 99 ? "99+" : n}</span>;
 }
 
-/** "Howdy" and sign-out, right end of the top bar. */
+/** Who is signed in, and sign-out, at the right end of the top bar. */
 export async function UserCard() {
   const session = await getSession();
   const email = session?.user?.email ?? "";
   const name = email.split("@")[0] || "admin";
   return (
-    <div className="flex items-center gap-2">
-      <span className="hidden max-w-40 truncate text-[13px] md:block">Howdy, {name}</span>
-      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold uppercase">{name.charAt(0)}</span>
+    <div className="flex items-center gap-2 border-l pl-2 md:pl-3">
+      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-admin-bar text-sm font-bold text-white uppercase ring-2 ring-primary ring-offset-1">{name.charAt(0)}</span>
+      <span className="hidden min-w-0 leading-tight md:block">
+        <span className="block max-w-40 truncate text-sm font-semibold">{name}</span>
+        <span className="block text-[11px] text-muted-foreground">Administrator</span>
+      </span>
       <form action={logout}>
-        <button type="submit" aria-label="Sign out" title="Sign out" className="grid size-9 place-items-center rounded text-admin-nav-muted outline-none hover:bg-admin-nav-hover hover:text-admin-nav-ink focus-visible:ring-2 focus-visible:ring-ring">
-          <LogOut className="size-4" />
+        <button type="submit" aria-label="Sign out" title="Sign out" className="admin-icon-btn size-9">
+          <LogOut className="size-4" aria-hidden />
         </button>
       </form>
     </div>

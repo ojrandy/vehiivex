@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { cartTotal, clearCart, useCart, useHydrated } from "@/lib/cart";
 import { money } from "@/lib/catalog-types";
 import { COUNTRY_CODES, countryName } from "@/lib/countries";
+import { DEPOSIT_PERCENT, depositFor, HOLD_HOURS } from "@/lib/order-shared";
 import { placeOrder } from "@/server/actions/orders";
 import type { PaymentOption } from "@/server/payment-options";
 import { CartLines } from "./cart-lines";
@@ -19,6 +20,7 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
   const [pending, start] = useTransition();
   const [country, setCountry] = useState("");
   const [method, setMethod] = useState("");
+  const [plan, setPlan] = useState<"FULL" | "DEPOSIT">("FULL");
   const [fulfilment, setFulfilment] = useState<"DELIVERY" | "PICKUP">("DELIVERY");
   const [failure, setFailure] = useState({ text: "", cart: "" });
   const [fields, setFields] = useState<Record<string, string>>({});
@@ -75,6 +77,7 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
               address: get("address"),
               fulfilment,
               method,
+              plan,
               otherMethod: get("otherMethod") || undefined,
               note: get("note") || undefined,
               terms: f.get("terms") === "on",
@@ -131,7 +134,7 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
 
         {field(
           "method",
-          "Preferred payment method",
+          "Payment method",
           <select value={method} onChange={(e) => setMethod(e.target.value)} required disabled={!country} className={`${input} disabled:opacity-60`}>
             <option value="">{country ? "Choose how you want to pay" : "Choose your country first"}</option>
             {groups.map((g) => (
@@ -149,6 +152,15 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
           </select>,
         )}
         {method === "other" && field("otherMethod", "How would you like to pay?", <input name="otherMethod" required className={input} />)}
+        <fieldset className="grid gap-2 text-sm font-medium">
+          <legend className="mb-2">How much do you want to pay now?</legend>
+          {(["FULL", "DEPOSIT"] as const).map((v) => (
+            <label key={v} className="flex items-center gap-2">
+              <input type="radio" name="plan" checked={plan === v} onChange={() => setPlan(v)} />
+              {v === "FULL" ? `Pay in full: ${money(cartTotal(lines))}` : `Pay a ${DEPOSIT_PERCENT}% deposit: ${money(depositFor(cartTotal(lines)))}, the rest before dispatch`}
+            </label>
+          ))}
+        </fieldset>
         {field("note", "Note (optional)", <textarea name="note" rows={2} className={`${input} h-auto py-2`} />)}
 
         {/* Honeypot: hidden from people and assistive tech, bots fill it. */}
@@ -180,9 +192,12 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
           </p>
         )}
         <button type="submit" disabled={pending} className="min-h-[52px] rounded-full bg-pill px-8 font-bold text-paper uppercase disabled:opacity-60">
-          {pending ? "Sending your order…" : "Place order"}
+          {pending ? "Sending your order…" : method === "other" ? "Place order" : "Place order and pay"}
         </button>
-        <p className="text-center text-xs text-label-muted">You do not pay now. We confirm availability and delivery cost first.</p>
+        <p className="text-center text-xs text-label-muted">
+          {method === "other" ? "We reply with payment details. Please do not pay before then." : `Next: the payment details and where to upload your proof. We hold your order for ${HOLD_HOURS} hours.`}
+          {fulfilment === "DELIVERY" && " Delivery is priced afterwards and paid with the balance."}
+        </p>
       </form>
 
       <aside aria-label="Order summary" className="self-start border border-option-border/60 p-5 lg:sticky lg:top-[140px]">

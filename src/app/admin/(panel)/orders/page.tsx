@@ -11,6 +11,7 @@ import { db } from "@/lib/db";
 import { STATUS_LABEL } from "@/lib/order-shared";
 import type { OrderStatus, Prisma } from "@/generated/prisma/client";
 import { requireAdmin } from "@/server/admin";
+import { releaseExpired } from "@/server/order-expiry";
 
 const PAGE_SIZE = 25;
 const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York" });
@@ -31,6 +32,7 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await requireAdmin();
   const sp = await searchParams;
+  await releaseExpired();
   const status = STATUSES.find((s) => s === sp.status);
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 100) : "";
   const page = Math.min(10_000, Math.max(1, Number(sp.page) || 1));

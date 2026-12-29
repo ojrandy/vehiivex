@@ -52,7 +52,7 @@ export async function confirmOrder(_prev: FormState, formData: FormData): Promis
       }
       return tx.order.update({
         where: { id: d.id, status: current.status },
-        data: { status: "AWAITING_PAYMENT", deliveryFee: d.deliveryFee, total, depositDue: d.depositDue, paymentMethodId: method.id, message: d.message, holdUntil: new Date(Date.now() + HOLD_HOURS * 3_600_000) },
+        data: { status: "AWAITING_PAYMENT", deliverySet: true, deliveryFee: d.deliveryFee, total, depositDue: d.depositDue, paymentMethodId: method.id, message: d.message, holdUntil: new Date(Date.now() + HOLD_HOURS * 3_600_000) },
       });
     });
   } catch (e) {

@@ -9,6 +9,7 @@ import { DEPOSIT_PERCENT, STATUS_LABEL } from "@/lib/order-shared";
 import { SITE_URL } from "@/lib/brand";
 import { confirmOrder, moveOrder, reviewProof, saveOrderNote } from "@/server/actions/admin/orders";
 import { requireAdmin } from "@/server/admin";
+import { releaseExpired } from "@/server/order-expiry";
 import { orderPath } from "@/server/orders";
 
 const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" });
@@ -17,6 +18,7 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const { id } = await params;
+  await releaseExpired();
   const order = await db.order.findUnique({
     where: { id },
     include: { items: true, proofs: { select: { id: true, status: true, contentType: true, amountClaimed: true, amountReceived: true, rejectReason: true, createdAt: true }, orderBy: { createdAt: "asc" } } },
@@ -58,7 +60,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
             <dl className="space-y-1 border-t pt-3 text-sm tabular-nums">
               <div className="flex justify-between"><dt>Subtotal</dt><dd>{usd(order.subtotal)}</dd></div>
               {order.discount > 0 && <div className="flex justify-between"><dt>Coupon</dt><dd>−{usd(order.discount)}</dd></div>}
-              <div className="flex justify-between"><dt>Delivery</dt><dd>{order.status === "NEW" ? "not set" : usd(order.deliveryFee)}</dd></div>
+              <div className="flex justify-between"><dt>Delivery</dt><dd>{order.deliverySet ? usd(order.deliveryFee) : "not set"}</dd></div>
               <div className="flex justify-between font-semibold"><dt>Total</dt><dd>{usd(order.total)}</dd></div>
               <div className="flex justify-between"><dt>Paid</dt><dd>{usd(order.amountPaid)}</dd></div>
               <div className="flex justify-between"><dt>Balance</dt><dd>{usd(balance)}</dd></div>

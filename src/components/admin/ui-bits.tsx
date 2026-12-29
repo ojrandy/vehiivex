@@ -42,7 +42,7 @@ export function StatCard({ label, value, icon: Icon, note, trend, href }: { labe
 /** Card that wraps a table: optional toolbar on top, optional footer (pager) below. Header cells get the dashboard style. */
 export function TableCard({ toolbar, footer, children }: { toolbar?: ReactNode; footer?: ReactNode; children: ReactNode }) {
   return (
-    <Card className="overflow-hidden">
+    <Card className="admin-panel overflow-hidden">
       {toolbar && <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">{toolbar}</div>}
       <div className="[&_th]:h-10 [&_th]:bg-muted/50 [&_th]:px-4 [&_th]:text-xs [&_th]:font-medium [&_th]:tracking-wide [&_th]:text-muted-foreground [&_th]:uppercase [&_td]:px-4 [&_td]:py-3">{children}</div>
       {footer && <div className="border-t px-4 py-3">{footer}</div>}

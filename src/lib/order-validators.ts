@@ -22,6 +22,7 @@ export const checkoutSchema = z
     address: z.string().trim().max(600),
     fulfilment: z.enum(["DELIVERY", "PICKUP"]),
     method: z.string().min(1, "Choose a payment method").max(80),
+    plan: z.enum(["FULL", "DEPOSIT"]),
     otherMethod: z.string().trim().max(120).optional(),
     note: z.string().trim().max(2000).optional(),
     terms: z.literal(true, "Accept the terms to place your order"),
