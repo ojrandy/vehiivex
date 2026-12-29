@@ -1,43 +1,63 @@
-import { AreaField, FormShell, SwitchField, TextField } from "@/components/admin/form";
+import Link from "next/link";
+import { FormShell, SelectField, TextField } from "@/components/admin/form";
 import { PageHeader } from "@/components/admin/page-header";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { db } from "@/lib/db";
-import { addPaymentMethod, saveBlockedCountries, savePaymentMethod } from "@/server/actions/admin/payment-methods";
+import { fieldValues, KINDS, missingDetails, PAYMENT_KINDS } from "@/lib/payment-kinds";
+import { addPaymentMethod, saveBlockedCountries } from "@/server/actions/admin/payment-methods";
 import { requireAdmin } from "@/server/admin";
 
-export default async function PaymentsPage() {
+export default async function PaymentsPage({ searchParams }: PageProps<"/admin/payments">) {
   await requireAdmin();
-  const [methods, blocked] = await Promise.all([db.paymentMethod.findMany({ orderBy: [{ sort: "asc" }, { name: "asc" }] }), db.setting.findUnique({ where: { key: "blockedCountries" } })]);
-  const groups = [...new Set(methods.map((m) => m.group))];
+  const params = await searchParams;
+  const q = String(params.q ?? "").trim().slice(0, 60).toLowerCase();
+  const show = params.show === "on" || params.show === "off" ? params.show : "";
+  const [methods, blocked] = await Promise.all([
+    db.paymentMethod.findMany({ orderBy: [{ sort: "asc" }, { name: "asc" }], omit: { qr: true } }),
+    db.setting.findUnique({ where: { key: "blockedCountries" } }),
+  ]);
+  const listed = methods.filter((m) => (!q || `${m.name} ${m.group} ${m.countries.join(" ")}`.toLowerCase().includes(q)) && (!show || m.enabled === (show === "on")));
+  const groups = [...new Set(listed.map((m) => m.group))];
   const blockedList = Array.isArray(blocked?.value) ? (blocked.value as string[]).join(", ") : "";
 
   return (
     <>
-      <PageHeader title="Payments" description="Customers only see the methods you switch on. Account details are shown only to a customer whose order you confirmed." />
+      <PageHeader title="Payments" description={`${methods.filter((m) => m.enabled).length} of ${methods.length} methods are on. Customers only see those.`} />
+
+      <form className="mb-4 flex flex-wrap items-center gap-2" role="search">
+        <Input name="q" defaultValue={q} placeholder="Search name or country code" aria-label="Search payment methods" className="h-9 w-64" />
+        <div className="w-32">
+          <NativeSelect name="show" defaultValue={show} aria-label="Filter by status">
+          <option value="">All</option>
+          <option value="on">On</option>
+          <option value="off">Off</option>
+        </NativeSelect>
+        </div>
+        <Button type="submit" variant="outline" className="h-9">Filter</Button>
+      </form>
 
       <div className="space-y-4">
+        {groups.length === 0 && <p className="text-sm text-muted-foreground">No payment method matches.</p>}
         {groups.map((g) => (
           <Card key={g}>
             <CardHeader className="border-b py-2.5"><CardTitle className="text-[15px]">{g}</CardTitle></CardHeader>
-            <CardContent className="divide-y">
-              {methods.filter((m) => m.group === g).map((m) => (
-                <details key={m.id} className="py-3">
-                  <summary className="flex cursor-pointer items-center gap-3 text-sm font-medium">
-                    {m.name}
-                    <Badge variant={m.enabled ? "success" : "neutral"}>{m.enabled ? "On" : "Off"}</Badge>
-                    {m.countries.length > 0 && <span className="text-xs font-normal text-muted-foreground">{m.countries.join(", ")}</span>}
-                  </summary>
-                  <div className="mt-3 max-w-xl">
-                    <FormShell action={savePaymentMethod}>
-                      <input type="hidden" name="id" value={m.id} />
-                      <SwitchField name="enabled" label="Show to customers" defaultChecked={m.enabled} />
-                      <AreaField name="details" label="Account details and instructions" defaultValue={m.details} rows={5} hint="Account name and number, wallet address, how to send money. Plain text." />
-                      <TextField name="countries" label="Only in these countries (optional)" defaultValue={m.countries.join(", ")} hint="Two-letter codes, e.g. US, GB, CM. Empty means every country." />
-                    </FormShell>
-                  </div>
-                </details>
-              ))}
+            <CardContent>
+              <ul className="divide-y">
+                {listed.filter((m) => m.group === g).map((m) => (
+                  <li key={m.id}>
+                    <Link href={`/admin/payments/${m.id}/`} className="flex flex-wrap items-center gap-3 py-3 text-sm font-medium underline-offset-4 hover:underline">
+                      {m.name}
+                      <Badge variant={m.enabled ? "success" : "neutral"}>{m.enabled ? "On" : "Off"}</Badge>
+                      {missingDetails(m.kind, fieldValues(m.kind, m.fields), m.details).length > 0 && <Badge variant="warning">needs details</Badge>}
+                      {m.countries.length > 0 && <span className="text-xs font-normal text-muted-foreground">{m.countries.join(", ")}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </CardContent>
           </Card>
         ))}
@@ -46,7 +66,8 @@ export default async function PaymentsPage() {
           <CardHeader className="border-b py-2.5"><CardTitle className="text-[15px]">Add another method</CardTitle></CardHeader>
           <CardContent className="max-w-xl">
             <FormShell action={addPaymentMethod} submit="Add">
-              <TextField name="name" label="Name" placeholder="e.g. Pix, Paytm, Orange Money Cameroon" />
+              <TextField name="name" label="Name" placeholder="e.g. Orange Money Cameroon" />
+              <SelectField name="kind" label="Type" defaultValue="HANDLE" options={PAYMENT_KINDS.map((k) => ({ value: k, label: KINDS[k].label }))} />
             </FormShell>
           </CardContent>
         </Card>

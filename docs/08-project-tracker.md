@@ -255,3 +255,14 @@ Departs from live-site parity on purpose.
 - ☑ Home: short About Us and Mission / Vision blocks (`components/company/`). Shop hub: About block. About Us page: banner plus both blocks under the editable page text.
 - ☑ Photo banners on About, Contact, Help, Financing, Book a Visit, Returns, Sell My Car and Research. Six Unsplash photos in `public/images/company/`, credited in `data/image-credits.json`.
 - ☐ Client to approve the mission, vision and values wording (drafted here), and to replace the stock photos with real ones of the business when available.
+
+## Checkout revision 2 (spec: docs/10, approved 2026-12-29)
+
+Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
+
+- [x] 1. Schema migration (hand-written) and 60 seeded methods (2026-12-29)
+- [x] 2. Admin Payments: typed fields, QR, password check, change log, search (2026-12-29; browser-checked at 390 and 1440, not 768; alert email not tested; order page already lists the typed fields)
+- [ ] 3. Checkout: reserve on order, full/deposit choice, expiry release
+- [ ] 4. Order page: typed details with copy buttons, QR, upload
+- [ ] 5. Admin orders: set delivery fee, waiting-receipt badge, dispatch rule
+- [ ] 6. Emails, terms and refund wording, end-to-end test at 390 / 768 / 1440

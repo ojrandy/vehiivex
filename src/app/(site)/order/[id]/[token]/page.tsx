@@ -5,6 +5,7 @@ import { ProofForm } from "@/components/cart/proof-form";
 import { SITE_EMAIL, SITE_NAME } from "@/lib/brand";
 import { money } from "@/lib/catalog-types";
 import { countryName } from "@/lib/countries";
+import { detailRows } from "@/lib/payment-kinds";
 import { db } from "@/lib/db";
 import { STATUS_LABEL } from "@/lib/order-shared";
 import { validToken } from "@/server/orders";
@@ -19,7 +20,7 @@ async function OrderView({ params }: { params: Promise<{ id: string; token: stri
   // Receipt bytes are never selected here.
   const order = await db.order.findUnique({
     where: { id },
-    include: { items: true, paymentMethod: { select: { name: true, details: true } }, proofs: { select: { id: true, status: true, amountClaimed: true, rejectReason: true, createdAt: true }, orderBy: { createdAt: "desc" } } },
+    include: { items: true, paymentMethod: { select: { name: true, details: true, kind: true, fields: true, qr: true, qrType: true } }, proofs: { select: { id: true, status: true, amountClaimed: true, rejectReason: true, createdAt: true }, orderBy: { createdAt: "desc" } } },
   });
   if (!order) notFound();
 
@@ -49,6 +50,20 @@ async function OrderView({ params }: { params: Promise<{ id: string; token: stri
           {order.status === "DEPOSIT_PAID" && <p className="mt-1 text-sm">Deposit received. The balance of {money(due)} is due before dispatch.</p>}
           {order.message && <p className="mt-3 whitespace-pre-wrap">{order.message}</p>}
           <h3 className="mt-4 font-semibold">{order.paymentMethod?.name ?? order.preferredMethod}</h3>
+          {order.paymentMethod && (
+            <dl className="mt-1">
+              {detailRows(order.paymentMethod.kind, order.paymentMethod.fields).map((r) => (
+                <div key={r.label} className="flex flex-wrap gap-x-2">
+                  <dt className="text-label-muted">{r.label}:</dt>
+                  <dd className="font-medium break-all">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {order.paymentMethod?.qr && order.paymentMethod.qrType && (
+            // eslint-disable-next-line @next/next/no-img-element -- stored in the database, shown as a data URL
+            <img src={`data:${order.paymentMethod.qrType};base64,${Buffer.from(order.paymentMethod.qr).toString("base64")}`} alt={`QR code for ${order.paymentMethod.name}`} className="mt-3 size-48 object-contain" />
+          )}
           <p className="mt-1 whitespace-pre-wrap">{order.paymentMethod?.details}</p>
           <p className="mt-3 text-sm">
             Use <strong>{order.number}</strong> as the payment reference. {order.holdUntil && `We hold your order until ${dateFmt.format(order.holdUntil)}.`}

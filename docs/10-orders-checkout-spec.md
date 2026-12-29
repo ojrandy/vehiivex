@@ -4,6 +4,47 @@ Approved 2026-12-16 (project owner). Built 2026-12-17 (V1). Deviations: receipts
 
 This replaces the "V1 has no payments" rule for **manual** payment only: the customer pays outside the site and uploads proof. No gateway, no card fields, no card numbers stored.
 
+## Revision 2: pay immediately (approved 2026-12-29, not built yet)
+
+Where this differs from the sections below, this section wins.
+
+### Flow
+
+Checkout -> single units reserved -> order page shows amount, payment details and receipt upload -> admin notified -> approve, or reject with a reason.
+
+- A new order starts at AWAITING_PAYMENT. NEW is used only for "Other" (no details to show): no reservation, the admin confirms it by hand as before.
+- The customer chooses **full payment or a 30% deposit** at checkout.
+- Delivery is not charged at checkout. "Full payment" means the items in full; the admin adds the delivery fee afterwards and it becomes a balance due. Pickup orders have no fee.
+- A delivery order cannot be dispatched until the fee is set (0 is allowed).
+
+### Hold
+
+- 24 hours from checkout (and again after a rejected receipt). Uploading a receipt stops the clock.
+- An order with nothing paid and an expired hold is cancelled and its units released. This runs when availability is read, at checkout and when the admin opens Orders (no cron job).
+- The order page of an expired order tells a customer who already paid to contact us.
+- One email address can hold at most 2 unpaid orders.
+
+### Payment methods
+
+- At least 60 seeded, all off. Each has one field type; a method cannot be switched on until its required fields are filled.
+
+| Type | Required | Optional |
+|---|---|---|
+| BANK | account holder, bank name, account number or IBAN | SWIFT/BIC, routing or sort code, bank address |
+| HANDLE | email, phone or username; account name | QR code |
+| MOBILE | number, registered name | country |
+| REMITTANCE | receiver full name, city, country | |
+| CRYPTO | wallet address, network | QR code |
+| MANUAL | instructions | |
+
+- Every type also has free-text instructions. QR codes: PNG or JPG, 500 KB max, stored in the database, shown only on the order page.
+- Added to the list: Pix, Mercado Pago, SPEI, PSE, Yape, Bizum, Swish, Vipps, MobilePay, TWINT, PayID, PayNow, PromptPay, DuitNow, Paytm, bKash, JazzCash, Easypaisa, Wave, Moov Money, OPay, Ethereum, Litecoin, BLIK.
+
+### Security
+
+- Saving a method asks for the admin password again, writes a change log entry and emails the admin.
+- Payment details are now visible to anyone who places an order (before: only after confirmation).
+
 ## Scope
 
 All products with a price: new carts, used units, accessories and shop listings. A product without a price keeps "Get a Quote". "Get a Quote" stays as the secondary button everywhere.

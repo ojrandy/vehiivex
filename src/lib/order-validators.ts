@@ -1,5 +1,6 @@
 /** Zod schemas for orders and payment methods (docs/10). */
 import { z } from "zod";
+import { PAYMENT_KINDS } from "./payment-kinds";
 
 const blank = (max: number) => z.string().trim().max(max).transform((s) => (s === "" ? null : s));
 const checkbox = z.preprocess((v) => v === "on" || v === "true", z.boolean());
@@ -50,6 +51,6 @@ const countryList = z.string().max(2000).transform((s, ctx) => {
   return [...new Set(codes)];
 });
 
-export const paymentMethodSchema = z.object({ id: z.string().min(1).max(80), enabled: checkbox, details: z.string().trim().max(3000), countries: countryList });
-export const newMethodSchema = z.object({ name: z.string().trim().min(2, "Enter a name").max(60) });
+export const paymentMethodSchema = z.object({ id: z.string().min(1).max(80), enabled: checkbox, details: z.string().trim().max(3000), countries: countryList, password: z.string().min(1, "Enter your password to save").max(200), removeQr: checkbox });
+export const newMethodSchema = z.object({ name: z.string().trim().min(2, "Enter a name").max(60), kind: z.enum(PAYMENT_KINDS) });
 export const blockedSchema = z.object({ blocked: countryList });

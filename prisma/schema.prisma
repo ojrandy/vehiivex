@@ -169,6 +169,8 @@ model Order {
   subtotal        Int
   discount        Int         @default(0)
   deliveryFee     Int         @default(0)
+  /** false until staff price the delivery (pickup orders: nothing to price) */
+  deliverySet     Boolean     @default(false)
   total           Int
   depositDue      Int         @default(0)
   amountPaid      Int         @default(0)
@@ -224,12 +226,38 @@ model PaymentMethod {
   id        String   @id
   name      String
   group     String
+  /** which fields the admin fills in (src/lib/payment-kinds.ts) */
+  kind      PaymentKind @default(MANUAL)
   enabled   Boolean  @default(false)
+  /** free-text instructions, shown under the fields */
   details   String   @default("")
+  fields    Json     @default("{}")
+  qr        Bytes?
+  qrType    String?
   /** ISO codes; empty means every country */
   countries String[] @default([])
   sort      Int      @default(0)
   orders    Order[]
+}
+
+/// Who changed which payment method. Field names only, never the values.
+model PaymentMethodLog {
+  id         String   @id @default(cuid())
+  methodId   String
+  adminEmail String
+  summary    String
+  createdAt  DateTime @default(now())
+
+  @@index([methodId, createdAt])
+}
+
+enum PaymentKind {
+  BANK
+  HANDLE
+  MOBILE
+  REMITTANCE
+  CRYPTO
+  MANUAL
 }
 
 enum Availability {

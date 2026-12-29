@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "data/image-credits.json": {
-    "mtime": 1798541956.2050571,
-    "seen": 1798542037.1678922,
-    "ast_hash": "8d1a78864e78a80f3c5af78069c724d3",
+    "mtime": 1798542050.2579868,
+    "seen": 1798543355.003983,
+    "ast_hash": "aeeb1fe7bd2ab49f5e1051bd80605888",
     "semantic_hash": ""
   },
   "data/pages.json": {
@@ -1170,9 +1170,9 @@
     "semantic_hash": ""
   },
   "docs/08-project-tracker.md": {
-    "mtime": 1798541956.360457,
-    "seen": 1798542037.2640984,
-    "ast_hash": "2435131b5ff196eb7d62c3afca0d804e",
+    "mtime": 1798543348.1469927,
+    "seen": 1798543355.0619438,
+    "ast_hash": "c1dcc829350b30ecf9188af378edc427",
     "semantic_hash": ""
   },
   "docs/09-security-and-deploy.md": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "docs/10-orders-checkout-spec.md": {
-    "mtime": 1798468318.053921,
-    "seen": 1798469934.6877494,
-    "ast_hash": "e4f3ac0c667ec9fde8b5793e4d0432cc",
+    "mtime": 1798542951.9871192,
+    "seen": 1798543355.0619438,
+    "ast_hash": "49167ff898570ef5651c786a8620e986",
     "semantic_hash": ""
   },
   "prisma/migrations/20261217090000_orders/migration.sql": {
@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "src/app/(site)/order/[id]/[token]/page.tsx": {
-    "mtime": 1798468320.072984,
-    "seen": 1798469934.6809328,
-    "ast_hash": "4443114452ee7505a121310bb03f48b2",
+    "mtime": 1798543076.8891506,
+    "seen": 1798543355.0059981,
+    "ast_hash": "ec343e39fb1b7191109a06829df08b6b",
     "semantic_hash": ""
   },
   "src/app/admin/(panel)/orders/[id]/page.tsx": {
@@ -1686,9 +1686,9 @@
     "semantic_hash": ""
   },
   "src/app/admin/(panel)/payments/page.tsx": {
-    "mtime": 1798468320.1599805,
-    "seen": 1798469934.6809328,
-    "ast_hash": "0965525b5a0fe30a30b85134d6dcc424",
+    "mtime": 1798543239.385231,
+    "seen": 1798543355.0206444,
+    "ast_hash": "6f3f9240e378759b458097052ad752e6",
     "semantic_hash": ""
   },
   "src/components/cart/add-to-cart.tsx": {
@@ -1752,9 +1752,9 @@
     "semantic_hash": ""
   },
   "src/lib/order-validators.ts": {
-    "mtime": 1798468320.3639627,
-    "seen": 1798469934.6877494,
-    "ast_hash": "e491da51c9e4da44ee1eb9c356caae65",
+    "mtime": 1798543076.5495884,
+    "seen": 1798543355.0523424,
+    "ast_hash": "5f89d56843cf8e3969ab80c08c45cfa4",
     "semantic_hash": ""
   },
   "src/server/actions/admin/orders.ts": {
@@ -1764,9 +1764,9 @@
     "semantic_hash": ""
   },
   "src/server/actions/admin/payment-methods.ts": {
-    "mtime": 1798468320.3864284,
-    "seen": 1798469934.6877494,
-    "ast_hash": "207462296ffe3fdd494174411bfdef53",
+    "mtime": 1798543076.6706107,
+    "seen": 1798543355.053794,
+    "ast_hash": "9cf23ad0a6f2ca1fb81c7df833b1fd56",
     "semantic_hash": ""
   },
   "src/server/actions/orders.ts": {
@@ -2022,9 +2022,9 @@
     "semantic_hash": ""
   },
   "public/images/company/lot.jpg": {
-    "mtime": 1798541956.0857189,
-    "seen": 1798542037.287413,
-    "ast_hash": "d223c2fa77b815bb239833f75f6c464b",
+    "mtime": 1798542050.0946705,
+    "seen": 1798543355.0745664,
+    "ast_hash": "f7681ee3db4722f03f19ffb73c5a17ba",
     "semantic_hash": ""
   },
   "public/images/company/showroom.jpg": {
@@ -2043,6 +2043,24 @@
     "mtime": 1798541825.297745,
     "seen": 1798542037.287413,
     "ast_hash": "85764147b1751b306a494c068dfc74bd",
+    "semantic_hash": ""
+  },
+  "prisma/migrations/20261229090000_payment_kinds/migration.sql": {
+    "mtime": 1798543076.5398977,
+    "seen": 1798543355.0059981,
+    "ast_hash": "394c619a806ff9ad60bc86322173d49d",
+    "semantic_hash": ""
+  },
+  "src/app/admin/(panel)/payments/[id]/page.tsx": {
+    "mtime": 1798543076.741905,
+    "seen": 1798543355.0206444,
+    "ast_hash": "b2cd5751fdd3f47c202dc50e504500cc",
+    "semantic_hash": ""
+  },
+  "src/lib/payment-kinds.ts": {
+    "mtime": 1798543076.626567,
+    "seen": 1798543355.0523424,
+    "ast_hash": "2f2ccd137e347a494687a521ca492e3e",
     "semantic_hash": ""
   },
   "package-lock.json": {
