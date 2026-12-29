@@ -22,6 +22,7 @@ Route base: `/admin`. Single admin user. Plain, fast, boring.
 - Deleting is soft where possible (published=false / active=false). Hard delete asks for confirmation.
 - Lead emails: sent on submission to `MAIL_TO`; dashboard shows an "email failed" badge if it did not send.
 - No roles, no audit log. Charts (Chart.js) and one decorative three.js speedometer were added on request (2026-12-16); layout follows the WordPress admin.
+- 2026-12-29 redesign (supersedes the WordPress-style layout): Overview is an interactive dashboard (period brush, cross-filtering, Chart.js + D3), sidebar + top bar with a Ctrl+K menu, split-screen sign-in. The three.js speedometer stays on the sign-in screen only.
 
 ## Lead status flow
 NEW → CONTACTED → CLOSED. SPAM hides from the default view.

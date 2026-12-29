@@ -265,4 +265,10 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 - [x] 3. Checkout: reserve on order, full/deposit choice, expiry release (2026-12-29)
 - [x] 4. Order page: typed details with copy buttons, QR, upload (2026-12-29; end to end on a production build: deposit order, second buyer refused, proof approved, expiry frees the car; emails not tested)
 - [x] 5. Admin orders: set delivery fee, waiting-receipt badge, dispatch rule (2026-12-29; tested end to end on a production build)
-- [ ] 6. Emails, terms and refund wording, end-to-end test at 390 / 768 / 1440
+
+## Admin dashboard redesign (2026-12-29)
+- ☑ Sign-in, shell (grouped sidebar, top bar, Ctrl+K menu) and Overview rebuilt in the site's red / black / italic style. Overview: attention queue, year brush and 7D/30D/90D/12M presets, 4 KPIs with change on the previous period, trend, lead-type donut, order pipeline, follow-up gauge, busiest-hours heatmap, most ordered, inventory treemap, price spread, catalog health, activity table with CSV. Click a stage, lead type or hour to filter the page.
+- New dependencies: `d3-array`, `d3-scale`, `d3-shape`, `d3-hierarchy`, `d3-brush`, `d3-selection` (+ types) for the brush, heatmap, treemap, gauge and sparklines, as requested. Chart.js was already present.
+- Decisions: chart colours are a validated five-colour set led by brand red; "Collected" means money paid on orders created in the period (orders carry no payment date).
+- ✔ Checked on a production build with sample data (throwaway database): sign-in and wrong password, presets, brush, filters, drill-down, table view, CSV, Ctrl+K; no sideways scroll at 390 / 768 / 1440; no console errors.
+- [ ] 6. partly done 2026-12-29: orders, payments and refunds policy approved by the owner and published at /returns-and-refunds/ (local DB, seed data, migration). Open: email setup, lawyer review, business name and governing law.

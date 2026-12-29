@@ -82,7 +82,7 @@ export function CommandMenu() {
           <kbd className="ml-auto hidden rounded border bg-card px-1.5 text-[11px] font-medium sm:inline">Ctrl K</kbd>
         </button>
       </DialogTrigger>
-      <DialogContent className="top-24 max-w-lg translate-y-0 gap-0 overflow-hidden p-0">
+      <DialogContent showCloseButton={false} className="top-24 max-w-lg translate-y-0 gap-0 overflow-hidden p-0">
         <DialogTitle className="sr-only">Search or jump to</DialogTitle>
         <DialogDescription className="sr-only">Type to filter, use the arrow keys and press Enter.</DialogDescription>
         <input
