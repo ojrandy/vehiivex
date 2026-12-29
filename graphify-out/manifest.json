@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "data/image-credits.json": {
-    "mtime": 1798475109.4262402,
-    "seen": 1798539830.930261,
-    "ast_hash": "68aa1b14a7ba59baed770d6b1c5cbb6d",
+    "mtime": 1798541956.2050571,
+    "seen": 1798542037.1678922,
+    "ast_hash": "8d1a78864e78a80f3c5af78069c724d3",
     "semantic_hash": ""
   },
   "data/pages.json": {
@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "src/app/(site)/[slug]/page.tsx": {
-    "mtime": 1798468319.982359,
-    "seen": 1798469934.6809328,
-    "ast_hash": "ce7b634ca7d0b1a0191439fac220eeee",
+    "mtime": 1798541956.252785,
+    "seen": 1798542037.174289,
+    "ast_hash": "eed125f0a75f722c4536cb1fbeab0355",
     "semantic_hash": ""
   },
   "src/app/(site)/baskets/page.tsx": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/app/(site)/page.tsx": {
-    "mtime": 1798540806.3269243,
-    "seen": 1798541336.5513675,
-    "ast_hash": "e30fc242ef1e7fcbb2685a9c6c3373f4",
+    "mtime": 1798541749.2977757,
+    "seen": 1798542037.1853197,
+    "ast_hash": "fb850e5688bb24c5c81d194bac0cb8d0",
     "semantic_hash": ""
   },
   "src/app/(site)/performance-series/page.tsx": {
@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "src/app/(site)/shop/page.tsx": {
-    "mtime": 1798540729.712425,
-    "seen": 1798541336.5513675,
-    "ast_hash": "152fdddf2d7001a002b2a55b889b28ea",
+    "mtime": 1798541749.3083081,
+    "seen": 1798542037.1884334,
+    "ast_hash": "0929f7e5c64ff3cec3df470ff6e621c8",
     "semantic_hash": ""
   },
   "src/app/(site)/specialty-carts/page.tsx": {
@@ -978,9 +978,9 @@
     "semantic_hash": ""
   },
   "src/lib/site-nav.ts": {
-    "mtime": 1798540728.9139502,
-    "seen": 1798541336.646234,
-    "ast_hash": "0e53d6344c20d0bc1579e549b914027a",
+    "mtime": 1798541749.3093083,
+    "seen": 1798542037.2481134,
+    "ast_hash": "76c372460c686d59ad261e28634e2ad4",
     "semantic_hash": ""
   },
   "src/lib/utils.ts": {
@@ -1170,9 +1170,9 @@
     "semantic_hash": ""
   },
   "docs/08-project-tracker.md": {
-    "mtime": 1798541163.2737591,
-    "seen": 1798541336.6691363,
-    "ast_hash": "d9b35ab896c30135a8b4816dcf150337",
+    "mtime": 1798541956.360457,
+    "seen": 1798542037.2640984,
+    "ast_hash": "2435131b5ff196eb7d62c3afca0d804e",
     "semantic_hash": ""
   },
   "docs/09-security-and-deploy.md": {
@@ -1854,15 +1854,15 @@
     "semantic_hash": ""
   },
   "src/app/(site)/research/page.tsx": {
-    "mtime": 1798470923.98371,
-    "seen": 1798471757.393023,
-    "ast_hash": "226f4d5db382ee46d3f6344e9671650f",
+    "mtime": 1798541749.307307,
+    "seen": 1798542037.1853197,
+    "ast_hash": "3082e9458455882d8318108493e880bb",
     "semantic_hash": ""
   },
   "src/app/(site)/sell-my-car/page.tsx": {
-    "mtime": 1798470923.8703332,
-    "seen": 1798471757.393023,
-    "ast_hash": "c51dd648eadfcaa85ba0c255591ec68b",
+    "mtime": 1798541749.305315,
+    "seen": 1798542037.1873872,
+    "ast_hash": "f9ca15c67cd65d3476beb43edf87f4e0",
     "semantic_hash": ""
   },
   "src/components/cars/body-tabs.tsx": {
@@ -1995,6 +1995,54 @@
     "mtime": 1798540728.7947624,
     "seen": 1798541336.646234,
     "ast_hash": "3bbfe6b9a4de14e295536668c75d5a1f",
+    "semantic_hash": ""
+  },
+  "src/components/company/about-intro.tsx": {
+    "mtime": 1798541956.2918696,
+    "seen": 1798542037.217264,
+    "ast_hash": "c89c505d1ea8361a3504f50ada9f5407",
+    "semantic_hash": ""
+  },
+  "src/components/company/mission-vision.tsx": {
+    "mtime": 1798541749.2258081,
+    "seen": 1798542037.217264,
+    "ast_hash": "398dd865d72c7d306b193aec2c0323ed",
+    "semantic_hash": ""
+  },
+  "public/images/company/family.jpg": {
+    "mtime": 1798541823.9358492,
+    "seen": 1798542037.287413,
+    "ast_hash": "deffa3b556483ec4ec54641abdfe554a",
+    "semantic_hash": ""
+  },
+  "public/images/company/keys.jpg": {
+    "mtime": 1798541826.4822354,
+    "seen": 1798542037.287413,
+    "ast_hash": "358bbc50a77c5e77e7e5c9b2ded9808b",
+    "semantic_hash": ""
+  },
+  "public/images/company/lot.jpg": {
+    "mtime": 1798541956.0857189,
+    "seen": 1798542037.287413,
+    "ast_hash": "d223c2fa77b815bb239833f75f6c464b",
+    "semantic_hash": ""
+  },
+  "public/images/company/showroom.jpg": {
+    "mtime": 1798541822.7479715,
+    "seen": 1798542037.287413,
+    "ast_hash": "a37302d026dc09c5c6a27780c5bae3e4",
+    "semantic_hash": ""
+  },
+  "public/images/company/support.jpg": {
+    "mtime": 1798541827.6482975,
+    "seen": 1798542037.287413,
+    "ast_hash": "5b7203fbd708ec9b97198a5f570f905f",
+    "semantic_hash": ""
+  },
+  "public/images/company/workshop.jpg": {
+    "mtime": 1798541825.297745,
+    "seen": 1798542037.287413,
+    "ast_hash": "85764147b1751b306a494c068dfc74bd",
     "semantic_hash": ""
   },
   "package-lock.json": {

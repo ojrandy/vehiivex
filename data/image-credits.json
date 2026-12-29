@@ -173,5 +173,35 @@
     "source": "https://commons.wikimedia.org/wiki/File:17_Toyota_Corolla_LE.jpg",
     "photographer": "HJUdall",
     "license": "CC0"
+  },
+  "company-showroom": {
+    "source": "https://unsplash.com/photos/salesperson-shaking-hands-with-car-buyers-dDX_2W4Sa80",
+    "photographer": "Vitaly Gariev",
+    "license": "Unsplash License"
+  },
+  "company-family": {
+    "source": "https://unsplash.com/photos/family-in-a-car-dealership-Mg2O7I3m8Og",
+    "photographer": "Vitaly Gariev",
+    "license": "Unsplash License"
+  },
+  "company-workshop": {
+    "source": "https://unsplash.com/photos/mechanic-working-on-a-car-engine-in-a-workshop-XP8o9_Arwqg",
+    "photographer": "Dextar Studio",
+    "license": "Unsplash License"
+  },
+  "company-keys": {
+    "source": "https://unsplash.com/photos/person-holding-black-rectangular-device-EbpFjy7tYhE",
+    "photographer": "angga",
+    "license": "Unsplash License"
+  },
+  "company-support": {
+    "source": "https://unsplash.com/photos/a-smiling-woman-wearing-a-headset-at-a-computer-wnpf3Q5pkXA",
+    "photographer": "BaljkanN4 📸",
+    "license": "Unsplash License"
+  },
+  "company-lot": {
+    "source": "https://unsplash.com/photos/several-new-cars-parked-in-a-showroom-AmFj7Xn9x_k",
+    "photographer": "Portafolio fotográfico automotriz",
+    "license": "Unsplash License"
   }
 }

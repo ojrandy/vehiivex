@@ -135,9 +135,12 @@ export const MOBILE_NAV: NavItem[] = [
   { label: "Research", href: "/research/" },
   { label: "Financing", href: "/financing/" },
   { label: "Blog", href: "/blog/" },
+  { label: "About Us", href: "/about-us/" },
+  { label: "Contact Us", href: "/contact-us/" },
 ];
 
 export const UTILITY_NAV: NavLink[] = [
+  { label: "About Us", href: "/about-us/" },
   { label: "Sell My Car", href: "/sell-my-car/" },
   { label: "Financing", href: "/financing/" },
   { label: "Research", href: "/research/" },

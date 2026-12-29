@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutIntro } from "@/components/company/about-intro";
 import { CategoryGrid } from "@/components/shop/category-grid";
 import { PageHero } from "@/components/shop/page-hero";
 import { ShopCard } from "@/components/shop/shop-card";
@@ -36,6 +37,9 @@ export default async function ShopPage() {
             </ul>
           </>
         )}
+      </div>
+      <div className="mb-16">
+        <AboutIntro />
       </div>
     </>
   );

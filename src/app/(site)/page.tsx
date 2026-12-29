@@ -7,6 +7,8 @@ import { CarCard } from "@/components/cars/car-card";
 import { CarRail } from "@/components/cars/car-rail";
 import { CarSearch } from "@/components/cars/car-search";
 import { TopPicks } from "@/components/cars/top-picks";
+import { AboutIntro } from "@/components/company/about-intro";
+import { MissionVision } from "@/components/company/mission-vision";
 import { CategoryShowcase } from "@/components/home/category-showcase";
 import { HeroSlider } from "@/components/home/hero-slider";
 import { CategoryGrid } from "@/components/shop/category-grid";
@@ -198,6 +200,8 @@ export default async function Home() {
         </p>
       </section>
 
+      <AboutIntro />
+
       {showcases.slice(0, 2)}
 
       <CarSection title="Recent Price Drops" cars={drops} />
@@ -246,6 +250,8 @@ export default async function Home() {
           <Link href="/golf-cart-accessories/" className={redLink}>Browse golf cart accessories <CircleArrowRight aria-hidden="true" className="size-4" /></Link>
         </p>
       </section>
+
+      <MissionVision />
 
       <section aria-labelledby="brands-heading" className={`${wrap} mt-16`}>
         <h2 id="brands-heading" className={h2}>Popular Brands</h2>

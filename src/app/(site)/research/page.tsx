@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/shop/page-hero";
 
 export const metadata: Metadata = {
   title: "Used Car Buying Advice",
@@ -17,8 +18,9 @@ const GUIDES = [
 
 export default function Research() {
   return (
+    <>
+    <PageHero image="/images/company/workshop.jpg" title="Car Buying Tips & Advice" text="Budget, body style, history, test drive and payment." />
     <div className="mx-auto max-w-[900px] px-6 py-10">
-      <h1 className="headline text-3xl text-dark md:text-4xl">Car Buying Tips &amp; Advice</h1>
       {GUIDES.map((g) => (
         <section key={g.title} className="mt-6 border border-line p-6 shadow-card">
           <h2 className="headline text-xl text-dark">{g.title}</h2>
@@ -31,5 +33,6 @@ export default function Research() {
         <Link href="/cars-for-sale/" className="font-bold text-brand-red hover:underline">Shop all cars</Link>
       </p>
     </div>
+    </>
   );
 }

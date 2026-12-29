@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/shop/page-hero";
 import { SiteForm } from "@/components/forms/site-form";
 
 export const metadata: Metadata = {
@@ -15,9 +16,10 @@ const STEPS = [
 
 export default function SellMyCar() {
   return (
+    <>
+    <PageHero image="/images/company/keys.jpg" title="Sell My Car" text="Tell us about your car and we will get back to you about the next step." />
     <div className="mx-auto max-w-[900px] px-6 py-10">
-      <h1 className="headline text-3xl text-dark md:text-4xl">Sell My Car</h1>
-      <ol className="mt-8 grid gap-4 md:grid-cols-3">
+      <ol className="grid gap-4 md:grid-cols-3">
         {STEPS.map((s, i) => (
           <li key={s.title} className="border border-line p-5 shadow-card">
             <p aria-hidden="true" className="headline text-3xl text-brand-red">{i + 1}</p>
@@ -29,5 +31,6 @@ export default function SellMyCar() {
       <h2 className="headline mt-10 text-2xl text-dark">Your car</h2>
       <SiteForm kind="contact" defaults={{ message: "I want to sell my car.\nYear:\nMake:\nModel:\nMileage:\nCondition:" }} />
     </div>
+    </>
   );
 }

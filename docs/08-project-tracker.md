@@ -250,3 +250,8 @@ Departs from live-site parity on purpose.
 - Checked on a local production build at 390 / 768 / 1024 / 1568: no horizontal overflow, no broken images, no console errors.
 - Photos: `public/media/` (530 MB, gitignored) copied from `../volta/media-small/public/media`. ☐ Upload it to the host with the deploy, or product photos will be missing there.
 - Not imported: 5 parts marked Draft in the export and 1 duplicate listing (`data/shop-import-report.md`).
+
+## About, mission, vision and company photos (2026-12-29)
+- ☑ Home: short About Us and Mission / Vision blocks (`components/company/`). Shop hub: About block. About Us page: banner plus both blocks under the editable page text.
+- ☑ Photo banners on About, Contact, Help, Financing, Book a Visit, Returns, Sell My Car and Research. Six Unsplash photos in `public/images/company/`, credited in `data/image-credits.json`.
+- ☐ Client to approve the mission, vision and values wording (drafted here), and to replace the stock photos with real ones of the business when available.
