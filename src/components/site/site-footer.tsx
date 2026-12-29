@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, ChevronRight, Mail } from "lucide-react";
+import { ArrowUp, ChevronRight, LayoutGrid, Mail } from "lucide-react";
 import { SITE_EMAIL, SITE_NAME } from "@/lib/brand";
 import { SHOP_CATEGORIES } from "@/lib/shop-categories";
 import { getShowcase } from "@/lib/showcase";
@@ -26,7 +26,7 @@ export async function SiteFooter() {
               Shop everything <ChevronRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11">
+          <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-12">
             {SHOP_CATEGORIES.map((c) => (
               <li key={c.slug} data-reveal="up">
                 <Link href={c.slug === "cars" ? "/cars-for-sale/" : `/shop/${c.slug}/`} className={`group block text-center ${focus}`}>
@@ -38,6 +38,16 @@ export async function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {/* Twelfth tile: 12 fills every row at 3, 4, 6 and 12 columns. */}
+            <li data-reveal="up">
+              <Link href="/shop/" className={`group block text-center ${focus}`}>
+                <span className="mx-auto grid size-[72px] place-items-center rounded-full border-2 border-brand-red bg-brand-red/15 transition-colors group-hover:bg-brand-red">
+                  <LayoutGrid aria-hidden="true" className="size-6" />
+                </span>
+                <span className="mt-2 block text-[13px] leading-[17px] font-bold">All listings</span>
+                <span className="block text-xs text-paper/60">{total}</span>
+              </Link>
+            </li>
           </ul>
         </div>
       </section>

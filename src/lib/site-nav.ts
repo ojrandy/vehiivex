@@ -148,6 +148,7 @@ export const UTILITY_NAV: NavLink[] = [
   { label: "Help", href: "/help/" },
 ];
 
+/** Every column holds the same number of links, so the rows line up: keep it that way. */
 export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   {
     title: "Vehicles",
@@ -157,19 +158,18 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
       { label: "Electric bikes", href: "/shop/electric-bikes/" },
       { label: "Dirt bikes", href: "/shop/dirt-bikes/" },
       { label: "ATVs & UTVs", href: "/shop/atvs-utvs/" },
-      { label: "Banshees", href: "/shop/banshees/" },
-      { label: "Mini bikes & go-karts", href: "/shop/mini-bikes-go-karts/" },
       { label: "Scooters", href: "/shop/scooters/" },
     ],
   },
   {
-    title: "Parts & accessories",
+    title: "Rides & parts",
     links: [
+      { label: "Banshees", href: "/shop/banshees/" },
+      { label: "Mini bikes & go-karts", href: "/shop/mini-bikes-go-karts/" },
       { label: "Car parts", href: "/shop/car-parts/" },
       { label: "Golf cart parts", href: "/shop/golf-cart-parts/" },
       { label: "Powersports parts", href: "/shop/powersports-parts/" },
       { label: "Cart accessories", href: "/golf-cart-accessories/" },
-      { label: "All categories", href: "/shop/" },
     ],
   },
   {
@@ -190,6 +190,8 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
       { label: "Returns and refunds", href: "/returns-and-refunds/" },
       { label: "Product registration", href: "/product-registration/" },
       { label: "Car advice", href: "/research/" },
+      { label: "Compare golf carts", href: "/compare-golf-carts/" },
+      { label: "Your cart", href: "/cart/" },
     ],
   },
 ];
