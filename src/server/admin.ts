@@ -1,10 +1,14 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import { auth } from "@/auth";
 
 /** The session, read once per request and shared by the page, the sidebar badge and the user card. */
-export const getSession = cache(async () => auth());
+export const getSession = cache(async () => {
+  await connection(); // a session is per request: Auth.js draws random values, which prerendering forbids
+  return auth();
+});
 
 /**
  * Session check for every /admin page, route handler and Server Action (CLAUDE.md rule 6).

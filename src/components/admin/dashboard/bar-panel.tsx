@@ -16,9 +16,10 @@ export function BarPanel({ title, hint, unit, rows, horizontal, empty, className
     const category = {
       grid: { display: false },
       border: { display: false },
-      ticks: { color: INK.text, autoSkip: false, maxRotation: 0, callback(this: { getLabelForValue: (v: number) => string }, v: string | number) {
+      ticks: { color: INK.text, autoSkip: false, maxRotation: 0, callback(this: { getLabelForValue: (v: number) => string; chart: { width: number } }, v: string | number) {
         const text = this.getLabelForValue(Number(v));
-        return horizontal && text.length > 26 ? `${text.slice(0, 25)}…` : text;
+        const room = this.chart.width < 440 ? 16 : 26;
+        return horizontal && text.length > room ? `${text.slice(0, room - 1)}…` : text;
       } },
     };
     return {

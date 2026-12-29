@@ -1,5 +1,6 @@
 import { LogOut } from "lucide-react";
 import { db } from "@/lib/db";
+import { UNPRICED_DELIVERY } from "@/lib/order-shared";
 import { getSession } from "@/server/admin";
 import { logout } from "@/server/actions/admin/auth";
 
@@ -15,11 +16,11 @@ export async function NewLeadsBadge() {
   return <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground tabular-nums">{n > 99 ? "99+" : n}</span>;
 }
 
-/** Orders that need an action: new ones and receipts waiting for a check. */
+/** Orders that need an action: new ones, receipts to check, and paid deliveries still to be priced. */
 export async function OrdersBadge() {
   const session = await getSession();
   if (!session?.user) return null;
-  const n = await db.order.count({ where: { status: { in: ["NEW", "PROOF_SUBMITTED"] } } }).catch(() => 0);
+  const n = await db.order.count({ where: { OR: [{ status: { in: ["NEW", "PROOF_SUBMITTED"] } }, UNPRICED_DELIVERY] } }).catch(() => 0);
   if (!n) return null;
   return <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground tabular-nums">{n > 99 ? "99+" : n}</span>;
 }

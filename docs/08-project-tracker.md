@@ -264,5 +264,5 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 - [x] 2. Admin Payments: typed fields, QR, password check, change log, search (2026-12-29; browser-checked at 390 and 1440, not 768; alert email not tested; order page already lists the typed fields)
 - [x] 3. Checkout: reserve on order, full/deposit choice, expiry release (2026-12-29)
 - [x] 4. Order page: typed details with copy buttons, QR, upload (2026-12-29; end to end on a production build: deposit order, second buyer refused, proof approved, expiry frees the car; emails not tested)
-- [ ] 5. Admin orders: set delivery fee, waiting-receipt badge, dispatch rule
+- [x] 5. Admin orders: set delivery fee, waiting-receipt badge, dispatch rule (2026-12-29; tested end to end on a production build)
 - [ ] 6. Emails, terms and refund wording, end-to-end test at 390 / 768 / 1440

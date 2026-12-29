@@ -59,7 +59,7 @@ export function RangeBrush({ today, values, range, onChange }: { today: string; 
         <g ref={layer} />
       </svg>
       <div className="mt-1 flex justify-between text-[11px] text-muted-foreground">
-        <span>{dayText(today, FIRST)}</span>
+        <span>12 months ago</span>
         <span className="hidden sm:inline">Drag to choose a period</span>
         <span>Today</span>
       </div>

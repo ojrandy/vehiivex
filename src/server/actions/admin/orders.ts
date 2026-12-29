@@ -5,7 +5,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import type { FormState } from "@/lib/form-state";
 import { HOLD_HOURS } from "@/lib/order-shared";
-import { confirmOrderSchema, moveOrderSchema, orderNoteSchema, reviewProofSchema } from "@/lib/order-validators";
+import { confirmOrderSchema, deliveryFeeSchema, moveOrderSchema, orderNoteSchema, reviewProofSchema } from "@/lib/order-validators";
 import { failed, invalid, pick, saved } from "@/server/admin-form";
 import { requireAdmin } from "@/server/admin";
 import { mailCustomer } from "@/server/orders";
@@ -61,6 +61,35 @@ export async function confirmOrder(_prev: FormState, formData: FormData): Promis
   const sent = await mailCustomer(order, "payment details ready", `Your order is confirmed. Total: $${order.total}. Amount due now: $${order.depositDue}. The payment details are on your order page. Your order is held for ${HOLD_HOURS} hours.`);
   expire(d.id);
   return saved(sent ? "Confirmed. The customer was emailed." : "Confirmed. No email was sent: copy the customer link and send it yourself.");
+}
+
+/** Delivery is priced after the customer has started paying: the total moves, and so may the status. */
+export async function setDeliveryFee(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireAdmin();
+  const raw = pick(deliveryFeeSchema, formData);
+  const parsed = deliveryFeeSchema.safeParse(raw);
+  if (!parsed.success) return invalid(parsed.error, raw);
+  const { id, deliveryFee } = parsed.data;
+  let order;
+  try {
+    order = await db.$transaction(async (tx) => {
+      const current = await tx.order.findUniqueOrThrow({ where: { id } });
+      if (current.fulfilment !== "DELIVERY" || !["AWAITING_PAYMENT", "PROOF_SUBMITTED", "DEPOSIT_PAID", "PAID"].includes(current.status)) throw new Refused("The delivery fee can no longer be changed.");
+      const total = current.subtotal - current.discount + deliveryFee;
+      if (total < current.amountPaid) throw new Refused(`The customer already paid $${current.amountPaid}. The total cannot be lower than that.`);
+      let status = current.status;
+      if (status === "PAID" && total > current.amountPaid) status = "DEPOSIT_PAID";
+      else if (status === "DEPOSIT_PAID" && total <= current.amountPaid) status = "PAID";
+      if (status === "PAID") await setAvailability(tx, id, "SOLD");
+      return tx.order.update({ where: { id, status: current.status }, data: { deliveryFee, deliverySet: true, total, status } });
+    });
+  } catch (e) {
+    return explain(e, raw);
+  }
+  const balance = order.total - order.amountPaid;
+  const sent = await mailCustomer(order, "delivery cost confirmed", `Delivery: $${order.deliveryFee}. Order total: $${order.total}. ${balance > 0 ? `Still to pay: $${balance}. You can see it on your order page.` : "Nothing more to pay."}`);
+  expire(id);
+  return saved(sent ? "Saved. The customer was emailed." : "Saved. No email was sent: send the customer link yourself.");
 }
 
 export async function reviewProof(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -120,6 +149,7 @@ export async function moveOrder(_prev: FormState, formData: FormData): Promise<F
       const current = await tx.order.findUniqueOrThrow({ where: { id } });
       const s = current.status;
       if (to === "DISPATCHED" && !(s === "PAID" || (s === "DEPOSIT_PAID" && override))) throw new Refused(s === "DEPOSIT_PAID" ? "A balance is still due. Tick the box to dispatch anyway." : "The order is not paid yet.");
+      if (to === "DISPATCHED" && current.fulfilment === "DELIVERY" && !current.deliverySet) throw new Refused("Set the delivery fee first (0 if delivery is free).");
       if (to === "DELIVERED" && s !== "DISPATCHED") throw new Refused("Dispatch the order first.");
       if (to === "CANCELLED" && (s === "CANCELLED" || s === "DELIVERED")) throw new Refused("This order can no longer be cancelled.");
       if (to === "DISPATCHED") await setAvailability(tx, id, "SOLD");

@@ -38,6 +38,7 @@ const dollars = z.preprocess((v) => (v === "" || v == null ? undefined : Number(
 const orderId = z.string().min(1).max(40);
 
 export const confirmOrderSchema = z.object({ id: orderId, deliveryFee: dollars, depositDue: dollars, paymentMethodId: z.string().min(1, "Choose a payment method").max(80), message: blank(2000) });
+export const deliveryFeeSchema = z.object({ id: orderId, deliveryFee: dollars });
 export const reviewProofSchema = z.object({ id: orderId, proofId: orderId, decision: z.enum(["approve", "reject"]), amountReceived: z.string().max(12).optional().default(""), reason: z.string().trim().max(500).optional().default("").transform((s) => (s === "" ? null : s)), checked: checkbox });
 export const moveOrderSchema = z.object({ id: orderId, to: z.enum(["DISPATCHED", "DELIVERED", "CANCELLED"]), override: checkbox });
 export const orderNoteSchema = z.object({ id: orderId, adminNote: blank(4000) });

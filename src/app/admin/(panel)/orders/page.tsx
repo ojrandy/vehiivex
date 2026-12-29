@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { db } from "@/lib/db";
-import { STATUS_LABEL } from "@/lib/order-shared";
+import { STATUS_LABEL, UNPRICED_DELIVERY } from "@/lib/order-shared";
 import type { OrderStatus, Prisma } from "@/generated/prisma/client";
 import { requireAdmin } from "@/server/admin";
 import { releaseExpired } from "@/server/order-expiry";
@@ -34,10 +34,12 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   await releaseExpired();
   const status = STATUSES.find((s) => s === sp.status);
+  const delivery = sp.delivery === "unpriced" ? "unpriced" : undefined;
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 100) : "";
   const page = Math.min(10_000, Math.max(1, Number(sp.page) || 1));
   const where: Prisma.OrderWhereInput = {
     ...(status ? { status } : {}),
+    ...(delivery ? UNPRICED_DELIVERY : {}),
     ...(q ? { OR: [{ number: { contains: q, mode: "insensitive" } }, { name: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] } : {}),
   };
   const [rows, total, groups] = await Promise.all([
@@ -52,18 +54,19 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <PageHeader title="Orders" description="Confirm availability, check receipts, mark sold, dispatch." />
-      <StatusTabs items={[{ label: "All", count: all, href: href(), active: !status }, ...STATUSES.map((s) => ({ label: STATUS_LABEL[s], count: count(s), href: href(s), active: status === s }))]} />
+      <PageHeader title="Orders" description={delivery ? "Paid orders that still need a delivery fee. Choose All to see everything." : "Check receipts, set delivery fees, dispatch."} />
+      <StatusTabs items={[{ label: "All", count: all, href: href(), active: !status && !delivery }, ...STATUSES.map((s) => ({ label: STATUS_LABEL[s], count: count(s), href: href(s), active: status === s }))]} />
       <TableCard
         toolbar={
           <form method="get" action="/admin/orders/" className="flex flex-1 flex-wrap items-center gap-2">
             <Input name="q" defaultValue={q} placeholder="Order number, name or email" aria-label="Search orders" className="w-64" />
             {status && <input type="hidden" name="status" value={status} />}
+            {delivery && <input type="hidden" name="delivery" value={delivery} />}
             <Button type="submit">Search</Button>
             {q && <Button asChild variant="ghost"><Link href={href(status)}>Clear</Link></Button>}
           </form>
         }
-        footer={<Pager base="/admin/orders/" params={{ status, q }} page={page} pageSize={PAGE_SIZE} total={total} />}
+        footer={<Pager base="/admin/orders/" params={{ status, delivery, q }} page={page} pageSize={PAGE_SIZE} total={total} />}
       >
         <Table>
           <TableHeader>

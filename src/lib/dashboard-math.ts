@@ -42,7 +42,7 @@ export type DashboardData = {
   prices: number[];
   availability: { AVAILABLE: number; RESERVED: number; SOLD: number };
   health: { live: number; drafts: number; noPrice: number; noPhoto: number; posts: number; locations: number };
-  queue: { newOrders: number; receipts: number; expiredHolds: number; newLeads: number; failedEmails: number };
+  queue: { newOrders: number; receipts: number; unpriced: number; expiredHolds: number; newLeads: number; failedEmails: number };
 };
 
 export type Range = [number, number]; // inclusive day indexes

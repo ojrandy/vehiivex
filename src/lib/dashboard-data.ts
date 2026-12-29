@@ -1,3 +1,4 @@
+import { UNPRICED_DELIVERY } from "@/lib/order-shared";
 import "server-only";
 import { HISTORY_DAYS, type CategoryStock, type DashboardData } from "@/lib/dashboard-math";
 import { db } from "@/lib/db";
@@ -25,7 +26,7 @@ export async function dashboardData(): Promise<DashboardData> {
     };
   };
 
-  const [orders, leads, products, categories, posts, locations, newOrders, receipts, expiredHolds, newLeads, failedEmails] = await Promise.all([
+  const [orders, leads, products, categories, posts, locations, newOrders, receipts, expiredHolds, newLeads, failedEmails, unpriced] = await Promise.all([
     db.order.findMany({
       where: { createdAt: { gte: since } },
       orderBy: { createdAt: "desc" },
@@ -47,6 +48,7 @@ export async function dashboardData(): Promise<DashboardData> {
     db.order.count({ where: { status: "AWAITING_PAYMENT", holdUntil: { lt: now } } }),
     db.submission.count({ where: { status: "NEW" } }),
     db.submission.count({ where: { emailSent: false, status: "NEW" } }),
+    db.order.count({ where: UNPRICED_DELIVERY }),
   ]);
 
   const stock = new Map<string, CategoryStock>(categories.map((c) => [c.id, { id: c.id, name: c.name, group: GROUPS[c.kind] ?? c.kind, count: 0, value: 0 }]));
@@ -78,6 +80,6 @@ export async function dashboardData(): Promise<DashboardData> {
     prices,
     availability,
     health: { live, drafts: products.length - live, noPrice, noPhoto, posts, locations },
-    queue: { newOrders, receipts, expiredHolds, newLeads, failedEmails },
+    queue: { newOrders, receipts, unpriced, expiredHolds, newLeads, failedEmails },
   };
 }

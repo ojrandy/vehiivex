@@ -7,7 +7,7 @@ import { countryName } from "@/lib/countries";
 import { db } from "@/lib/db";
 import { DEPOSIT_PERCENT, STATUS_LABEL } from "@/lib/order-shared";
 import { SITE_URL } from "@/lib/brand";
-import { confirmOrder, moveOrder, reviewProof, saveOrderNote } from "@/server/actions/admin/orders";
+import { confirmOrder, moveOrder, reviewProof, saveOrderNote, setDeliveryFee } from "@/server/actions/admin/orders";
 import { requireAdmin } from "@/server/admin";
 import { releaseExpired } from "@/server/order-expiry";
 import { orderPath } from "@/server/orders";
@@ -28,6 +28,8 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const pending = order.proofs.find((p) => p.status === "PENDING");
   const canConfirm = order.status === "NEW" || (order.status === "AWAITING_PAYMENT" && order.amountPaid === 0);
   const balance = order.total - order.amountPaid;
+  const canPrice = order.fulfilment === "DELIVERY" && !canConfirm && ["AWAITING_PAYMENT", "PROOF_SUBMITTED", "DEPOSIT_PAID", "PAID"].includes(order.status);
+  const unpriced = order.fulfilment === "DELIVERY" && !order.deliverySet;
   const link = `${SITE_URL}${orderPath(order.id)}`;
   const defaultDeposit = Math.ceil(((order.subtotal - order.discount + order.deliveryFee) * DEPOSIT_PERCENT) / 100);
   const preferred = methods.find((m) => m.id === order.paymentMethodId);
@@ -131,6 +133,15 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                 <input type="hidden" name="proofId" value={pending.id} />
                 <input type="hidden" name="decision" value="reject" />
                 <TextField name="reason" label="Reason shown to the customer" />
+              </FormShell>
+            </Section>
+          )}
+
+          {canPrice && (
+            <Section title={unpriced ? "Set the delivery fee" : "Delivery fee"}>
+              <FormShell action={setDeliveryFee} submit="Save fee">
+                <input type="hidden" name="id" value={order.id} />
+                <TextField name="deliveryFee" label="Delivery fee (whole dollars)" type="number" min={0} step={1} defaultValue={unpriced ? "" : order.deliveryFee} required hint="The customer is emailed the new total and balance." />
               </FormShell>
             </Section>
           )}

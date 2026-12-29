@@ -12,7 +12,7 @@ export const STATUS_LABEL = {
   NEW: "Order received",
   AWAITING_PAYMENT: "Awaiting payment",
   PROOF_SUBMITTED: "Receipt under review",
-  DEPOSIT_PAID: "Deposit paid",
+  DEPOSIT_PAID: "Balance due",
   PAID: "Paid",
   DISPATCHED: "On its way",
   DELIVERED: "Delivered",
@@ -20,6 +20,9 @@ export const STATUS_LABEL = {
 } as const;
 
 export const depositFor = (total: number) => Math.ceil((total * DEPOSIT_PERCENT) / 100);
+
+/** Money approved on a delivery order whose fee staff have not set yet. A plain Prisma filter. */
+export const UNPRICED_DELIVERY = { fulfilment: "DELIVERY" as const, deliverySet: false, status: { in: ["DEPOSIT_PAID" as const, "PAID" as const] } };
 
 export type Availability = "AVAILABLE" | "RESERVED" | "SOLD";
 

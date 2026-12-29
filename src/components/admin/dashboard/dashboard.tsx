@@ -58,7 +58,7 @@ export function Dashboard({ data, greeting }: { data: DashboardData; greeting: s
     const booked = orders.filter((o) => o.status !== "CANCELLED");
     const value = sum(booked.map((o) => o.total));
     const note =
-      m === "booked" ? (booked.length ? `${usdShort(value / booked.length)} average order` : "No orders yet")
+      m === "booked" ? (booked.length ? `${usd(value / booked.length)} average order` : "No orders yet")
       : m === "collected" ? (value ? `${Math.round((sum(booked.map((o) => o.paid)) / value) * 100)}% of booked` : "Paid against orders")
       : m === "orders" ? `${booked.filter((o) => o.status === "PAID" || o.status === "DISPATCHED" || o.status === "DELIVERED").length} fully paid`
       : `${leads.filter((l) => l.status === "NEW").length} still new`;
@@ -95,6 +95,7 @@ export function Dashboard({ data, greeting }: { data: DashboardData; greeting: s
   const q = data.queue;
   const tasks = [
     { n: q.receipts, one: "receipt to check", many: "receipts to check", href: "/admin/orders/?status=PROOF_SUBMITTED" },
+    { n: q.unpriced, one: "paid order needs a delivery fee", many: "paid orders need a delivery fee", href: "/admin/orders/?delivery=unpriced" },
     { n: q.newOrders, one: "new order to confirm", many: "new orders to confirm", href: "/admin/orders/?status=NEW" },
     { n: q.expiredHolds, one: "expired hold", many: "expired holds", href: "/admin/orders/?status=AWAITING_PAYMENT" },
     { n: q.newLeads, one: "lead waiting for a reply", many: "leads waiting for a reply", href: "/admin/leads/?status=NEW" },
@@ -185,7 +186,7 @@ export function Dashboard({ data, greeting }: { data: DashboardData; greeting: s
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <StockTreemap className="xl:col-span-2" stock={data.stock} />
-        <BarPanel title="Price spread" hint="Live listings by price" unit="Listings" rows={priceBands} empty="No priced products yet." />
+        <BarPanel horizontal title="Price spread" hint="Live listings by price" unit="Listings" rows={priceBands} empty="No priced products yet." />
       </div>
 
       <section aria-label="Catalog health" className="admin-panel grid grid-cols-2 gap-px overflow-hidden bg-border md:grid-cols-4">
