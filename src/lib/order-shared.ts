@@ -1,7 +1,7 @@
 /** Order rules shared by the browser and the server (docs/10). No server-only imports here. */
 import type { PriceInfo } from "./catalog-types";
 
-export const TERMS_VERSION = "2026-12-16-draft";
+export const TERMS_VERSION = "2026-12-29";
 export const DEPOSIT_PERCENT = 30;
 export const HOLD_HOURS = 24;
 /** Unpaid orders one email address may hold at a time. */
