@@ -1,66 +1,82 @@
-// Header / footer links. Golf cart and accessory labels/hrefs come from the live site (docs/02), the rest is the multi-category shop.
-// The header menu with its products is assembled in src/lib/nav-menu.ts.
+// Header, mobile drawer and footer links. Cars come first; the rest of the shop sits under "More".
 
 export type NavLink = { label: string; href: string };
-export type MenuProduct = { slug: string; name: string; price: number | null; image: string };
-/** One column of a dropdown: a list of links, or products followed by a "view all" link. */
-export type MenuColumn = { heading?: string; links?: NavLink[]; products?: MenuProduct[]; note?: string; viewAll?: NavLink };
-export type NavItem = { label: string; href: string; columns?: MenuColumn[] };
+export type NavItem = NavLink & { links?: NavLink[] };
 
-/** Company pages: top row of the desktop header, "More" in the mobile drawer. */
-export const UTILITY_NAV: NavLink[] = [
-  { label: "Compare Carts", href: "/compare-carts/" },
-  { label: "Compare Bikes", href: "/compare-bikes/" },
-  { label: "Financing", href: "/financing/" },
-  { label: "About Us", href: "/about-us/" },
-  { label: "Blog", href: "/blog/" },
-  { label: "Contact Us", href: "/contact-us/" },
-];
-
-/** Footer columns. Keep them the same length so the grid stays even. */
-export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
+export const MAIN_NAV: NavItem[] = [
   {
-    title: "Vehicles",
+    label: "Cars for Sale",
+    href: "/cars-for-sale/",
     links: [
-      { label: "Golf Carts", href: "/shop-all/" },
-      { label: "Electric Bikes", href: "/shop/electric-bikes/" },
-      { label: "Dirt Bikes", href: "/shop/dirt-bikes/" },
-      { label: "Banshees", href: "/shop/banshees/" },
-      { label: "ATVs & UTVs", href: "/shop/atvs-utvs/" },
-      { label: "Mini Bikes & Go-Karts", href: "/shop/mini-bikes-go-karts/" },
+      { label: "All used cars", href: "/cars-for-sale/" },
+      { label: "Used sedans", href: "/cars-for-sale/?body=Sedan" },
+      { label: "Used SUVs", href: "/cars-for-sale/?body=SUV" },
+      { label: "Used trucks", href: "/cars-for-sale/?body=Truck" },
+      { label: "Cars under $10,000", href: "/cars-for-sale/?max=10000" },
     ],
   },
+  { label: "Sell My Car", href: "/sell-my-car/" },
+  { label: "Research", href: "/research/" },
+  { label: "Financing", href: "/financing/" },
   {
-    title: "Cars & Parts",
+    label: "More Vehicles",
+    href: "/shop/",
     links: [
-      { label: "Cars", href: "/shop/cars/" },
-      { label: "Car Parts", href: "/shop/car-parts/" },
-      { label: "Golf Cart Parts", href: "/shop/golf-cart-parts/" },
-      { label: "Powersports Parts", href: "/shop/powersports-parts/" },
-      { label: "Golf Cart Accessories", href: "/golf-cart-accessories/" },
-      { label: "All Categories", href: "/shop/" },
+      { label: "Golf carts", href: "/shop-all/" },
+      { label: "Electric bikes", href: "/shop/electric-bikes/" },
+      { label: "Dirt bikes", href: "/shop/dirt-bikes/" },
+      { label: "Banshees", href: "/shop/banshees/" },
+      { label: "ATVs & UTVs", href: "/shop/atvs-utvs/" },
+      { label: "Mini bikes & go-karts", href: "/shop/mini-bikes-go-karts/" },
+      { label: "Scooters", href: "/shop/scooters/" },
+      { label: "Car parts", href: "/shop/car-parts/" },
+      { label: "All categories", href: "/shop/" },
+    ],
+  },
+];
+
+export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { label: "Search Cars", href: "/cars-for-sale/" },
+      { label: "Sell Your Car", href: "/sell-my-car/" },
+      { label: "Car Advice", href: "/research/" },
+      { label: "Financing", href: "/financing/" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "Home", href: "/" },
       { label: "About Us", href: "/about-us/" },
+      { label: "Contact Us", href: "/contact-us/" },
       { label: "Blog", href: "/blog/" },
-      { label: "Locations", href: "/locations/" },
-      { label: "Compare Carts", href: "/compare-carts/" },
-      { label: "Sitemap", href: "/sitemap/" },
+      { label: "Book a Visit", href: "/request-appointment/" },
     ],
   },
   {
-    title: "Customer Service",
+    title: "Resources",
     links: [
-      { label: "Contact Us", href: "/contact-us/" },
-      { label: "Financing", href: "/financing/" },
-      { label: "Returns and Refunds", href: "/returns-and-refunds/" },
-      { label: "Book an Appointment", href: "/request-appointment/" },
-      { label: "Product Registration", href: "/product-registration/" },
       { label: "Help", href: "/help/" },
+      { label: "Returns and Refunds", href: "/returns-and-refunds/" },
+      { label: "Product Registration", href: "/product-registration/" },
+      { label: "All Categories", href: "/shop/" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Terms of Use", href: "/terms-of-use/" },
+      { label: "Privacy Policy", href: "/privacy-policy/" },
+    ],
+  },
+  {
+    title: "Quick Searches",
+    links: [
+      { label: "Used Cars for Sale", href: "/cars-for-sale/" },
+      { label: "Used Trucks", href: "/cars-for-sale/?body=Truck" },
+      { label: "Cars Under $10,000", href: "/cars-for-sale/?max=10000" },
+      { label: "Golf Carts", href: "/shop-all/" },
     ],
   },
 ];

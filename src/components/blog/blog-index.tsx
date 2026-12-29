@@ -44,8 +44,8 @@ export async function BlogIndex({ page }: { page: number }) {
               Load more articles <Pointer aria-hidden className="size-[18px]" />
             </Link>
           )}
-          {page > 1 && <Link href={href(page - 1)} className="text-brand-blue">Newer articles</Link>}
-          <a href="#main" className="text-brand-blue">Back to top</a>
+          {page > 1 && <Link href={href(page - 1)} className="text-brand-red">Newer articles</Link>}
+          <a href="#main" className="text-brand-red">Back to top</a>
         </nav>
       </div>
     </>

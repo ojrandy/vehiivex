@@ -29,7 +29,7 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
     url: `/product/${item.slug}/`,
     ...(item.price != null && { offers: { "@type": "Offer", priceCurrency: "USD", price: item.price, availability: item.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/SoldOut", url: `/product/${item.slug}/` } }),
   };
-  const link = "hover:text-brand-blue hover:underline";
+  const link = "hover:text-brand-red hover:underline";
 
   return (
     <div className="mx-auto max-w-[1201px] px-5 md:px-8">
@@ -55,7 +55,7 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
           )}
         </div>
         <div>
-          {item.brand !== "Other" && <p className="text-sm font-semibold tracking-wide text-brand-blue uppercase">{item.brand}</p>}
+          {item.brand !== "Other" && <p className="text-sm font-semibold tracking-wide text-brand-red uppercase">{item.brand}</p>}
           <h1 className="mt-1 text-[28px] leading-[1.25] font-bold md:text-[34px]">{item.name}</h1>
           <p className="mt-4 font-price text-[36px] leading-none font-bold">
             {item.price == null ? "Call for price" : money(item.price)}
@@ -64,10 +64,10 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
           {item.summary && <p className="copy mt-4 text-base leading-6 text-charcoal">{item.summary}</p>}
           <div className="mt-6 flex flex-wrap gap-3">
             {item.price != null && <AddToCart slug={item.slug} name={item.name} image={item.image} price={item.price} oneOff={item.oneOff} availability={item.availability} className="flex-1" />}
-            <a href="#enquire" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full border border-ink px-8 font-bold whitespace-nowrap uppercase hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+            <a href="#enquire" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full border border-ink px-8 font-bold whitespace-nowrap uppercase hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
               Get a quote
             </a>
-            <a href={`mailto:${SITE_EMAIL}`} className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-ink px-6 font-bold whitespace-nowrap hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+            <a href={`mailto:${SITE_EMAIL}`} className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-ink px-6 font-bold whitespace-nowrap hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
               <Phone aria-hidden className="size-4" />
               Email us
             </a>

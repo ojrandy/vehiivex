@@ -12,18 +12,23 @@
   --font-price: var(--font-archivo), Arial, sans-serif;
   --font-tab: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
 
-  /* golfcarts.com brand tokens (docs/05, measured on live site) */
+  /* Brand tokens: red and white, from the VehiiveX logo */
   --color-ink: #000000;
+  --color-dark: #22201e;
+  --color-line: #b4b5b4;
+  --color-panel: #f4f4f4;
+  --color-muted-ink: #6b6b6b;
+  --shadow-card: 0 6px 6px -4px rgba(0, 0, 0, 0.1);
   --color-paper: #ffffff;
-  --color-promo-bar: #ddc15d;
+  --color-promo-bar: #e00a0a;
   --color-promo-btn-from: #ffffff;
-  --color-promo-btn-to: #aa6f0a;
-  --color-promo-btn-shadow: #b8a568;
-  --color-pill-from: #ababab;
-  --color-pill-to: #000000;
+  --color-promo-btn-to: #8f0a10;
+  --color-promo-btn-shadow: #6d070c;
+  --color-pill-from: #e8141c;
+  --color-pill-to: #8f0a10;
   --color-charcoal: #3e3e3e;
-  --color-brand-blue: #2873b6;
-  --color-footer-blue: #1d7db9;
+  --color-brand-red: #e00a0a;
+  --color-brand-red-dark: #a3080e;
   --color-footer-black: #1a1a1a;
   --color-tab-muted: #929292;
   --color-card-muted: #7a7a7a;
@@ -33,7 +38,7 @@
   --color-clearance-green: #1d7a4a;
   --color-nav-ink: #1a1a1a;
   --color-menu-bg: #f6f6f6;
-  --color-link-blue: #3b82f6;
+  --color-link-blue: #e00a0a;
   --color-footer-muted: #b5b5b5;
   --color-footer-rule: #333333;
   --color-price-muted: #aaaaaa;
@@ -41,7 +46,7 @@
   --color-label-muted: #888888;
   --color-coupon-green: #4a7c59;
   --color-option-border: #c4c4c4;
-  --color-compare-navy: #0a1f6e;
+  --color-compare-navy: #7a060b;
   --color-compare-row: #f3f3f3;
   --shadow-header: 0 3px 10px 0 rgba(0, 0, 0, 0.12);
   --shadow-menu: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
@@ -64,10 +69,10 @@
   --text-promo-btn--line-height: 27px;
 
   /* gradients */
-  --background-image-pill: linear-gradient(18.62deg, #ababab -20.65%, #000000 89.41%);
-  --background-image-promo-btn: linear-gradient(to right, #ffffff, #aa6f0a);
-  --background-image-promo-btn-inner: linear-gradient(12.48deg, #a76a02 19.8%, #ffe1ae 92.38%);
-  --shadow-promo-btn: 0 1px 9px #b8a568;
+  --background-image-pill: linear-gradient(#e00a0a, #e00a0a);
+  --background-image-promo-btn: linear-gradient(to right, #ffffff, #8f0a10);
+  --background-image-promo-btn-inner: linear-gradient(12.48deg, #8f0a10 19.8%, #e8141c 92.38%);
+  --shadow-promo-btn: 0 1px 9px #6d070c;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -198,7 +203,7 @@
 .rich h2 { font-size: 32px; margin-top: 1.5em; }
 .rich h3 { font-size: 24px; margin-top: 1.25em; }
 .rich h4 { font-size: 20px; margin-top: 1.25em; }
-.rich a { color: var(--color-brand-blue); text-decoration: underline; }
+.rich a { color: var(--color-brand-red); text-decoration: underline; }
 .rich ul { list-style: disc; padding-left: 1.5em; }
 .rich ol { list-style: decimal; padding-left: 1.5em; }
 .rich img { max-width: 100%; height: auto; }
@@ -347,3 +352,22 @@ body:has(.admin) [role="dialog"] h2 { font-family: var(--font-barlow), var(--fon
 @media (prefers-reduced-motion: reduce) {
   .type-letter { animation: none; }
 }
+
+/* ───────── VehiiveX public style (reference: usedcars.com layout) ───────── */
+/* Wide, heavy italic headlines and prices. */
+.headline { font-family: var(--font-archivo), Arial, sans-serif; font-style: italic; font-weight: 900; font-stretch: 112%; letter-spacing: -0.01em; }
+/* Slanted boxes: the parallelogram used by the hero search card, its fields and the search button. */
+@utility slant { clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+@utility slant-lg { clip-path: polygon(44px 0, 100% 0, calc(100% - 44px) 100%, 0 100%); }
+/* Listing photos are optional: the silhouette shows when a photo is missing or fails to load. */
+.car-photo { background: var(--color-panel) url("/images/car-placeholder.svg") center / 55% no-repeat; }
+/* A missing photo would draw the browser's broken-image icon: cover it with the same silhouette. */
+.car-photo > img::after { content: ""; position: absolute; inset: 0; background: var(--color-panel) url("/images/car-placeholder.svg") center / 55% no-repeat; }
+/* Horizontal card rail. */
+.rail { scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail > * { scroll-snap-align: start; }
+.rail::-webkit-scrollbar { display: none; }
+/* One look across the older catalog pages too: italic headlines and square red buttons, as on the car pages. */
+#main h1 { font-family: var(--font-archivo), Arial, sans-serif; font-style: italic; font-weight: 900; font-stretch: 112%; }
+.bg-pill, .bg-pill.rounded-full { border-radius: 2px; box-shadow: none; border-color: transparent; }
+.bg-pill:hover { background-image: none; background-color: var(--color-brand-red-dark); }

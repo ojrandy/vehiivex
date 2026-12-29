@@ -10,10 +10,11 @@ const SITE = SITE_URL;
 
 /** Routes that own a folder under (site)/ (docs/02). /cart/ and /checkout/ are noindex and left out. */
 const LISTINGS = [
+  "cars-for-sale", "sell-my-car", "research",
   "shop-all", "specialty-carts", "2-4-seater-golf-carts", "6-seater-golf-carts", "performance-series", "cloud-series", "vision-series",
   "beast-series", "compare-beast-carts", "compare-bikes", "compare-carts", "compare-golf-carts", "inventory-golf-carts", "new-inventory-golf-carts",
   "pre-owned-inventory-golf-carts", "golf-cart-accessories", "baskets", "batteries", "covers", "cupholders", "mounts", "seats", "tires", "windshields",
-  "locations", "blog", "shop", ...SHOP_CATEGORIES.map((c) => `shop/${c.slug}`),
+  "locations", "blog", "shop", ...SHOP_CATEGORIES.filter((c) => c.slug !== "cars").map((c) => `shop/${c.slug}`),
 ];
 
 /** Every public URL, trailing slash included. Reads the same loaders as the pages, so dashboard edits and unpublishing show up. */

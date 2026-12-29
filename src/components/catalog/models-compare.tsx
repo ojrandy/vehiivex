@@ -26,7 +26,7 @@ export function ModelsCompare({ models }: { models: ModelCard[] }) {
                 aria-pressed={on}
                 disabled={!on && picked.length >= 3}
                 onClick={() => toggle(m.name)}
-                className="mt-3 min-h-[40px] rounded-full bg-pill px-6 text-sm font-bold text-paper uppercase disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                className="mt-3 min-h-[40px] rounded-full bg-pill px-6 text-sm font-bold text-paper uppercase disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
               >
                 {on ? "Remove model" : "Add model +"}
               </button>

@@ -229,3 +229,15 @@ Departs from live-site parity on purpose.
 - ✔ 2026-12-17 scooters: new SHOP category `scooters` (menu after Go-Karts, `/shop/scooters/`, home band `ScooterFeature` before Parts). Unsplash photos credited in data/image-credits.json. No listings yet, so the category page shows the quote form; run `npm run seed` to create the category row in the DB. Not live-site parity (new product line).
 
 - ✔ 2026-12-18 category grid (`src/components/shop/category-grid.tsx`, home + `/shop/`): bento layout instead of 5 equal columns, because 11 tiles left an orphan. 11 categories + a "Shop all" tile = 12 = 1 large (Golf Carts, 2×2) + 1 wide (Mini Bikes & Go-Karts, 2×1) + 10 small, a gap-free 4×4 at lg and 2 columns below. Checked tile geometry at 1280 container and 2-col 692 px (no gaps); 390 px only simulated, not on a real device. Decision: did not split Mini Bikes & Go-Karts into two categories (URL `/shop/mini-bikes-go-karts/` and product data are shared with the Go-Karts nav link). Not live-site parity (client asked).
+
+## 2026-12-28: rebrand to VehiiveX Used Cars (requested by the project owner)
+- Replaces the golfcarts.com parity goal for design: the reference is now https://www.usedcars.com/ (layout and style; own name, logo, copy and photos).
+- Inventory: cars first (home, nav, search); golf carts, bikes and parts under "More Vehicles".
+- ✔ Home, `/cars-for-sale/` filters, car detail page, `/sell-my-car/`, `/research/`, header, footer, red/white tokens. Compared with usedcars.com in Chrome (desktop); 390/768/1440 checked for sideways scroll with headless Chrome.
+- ✔ Removed the old business's offers: coupons, Wells Fargo / APR text, "employee-owned", Tennessee badge; rewrote About, Contact, Help, Financing, Returns; 301s in `src/lib/redirects.ts`.
+- ✔ Dashboard: car fields (model, body, fuel, mileage, transmission, drivetrain, color) on the product form.
+- ✔ Local database replaced by `prisma dev -n vehiivex`; admin login, payment methods and one submission carried over. Backup of the old one: `../vehiivexusedcars-old-db-backup-2026-12-28.json`. No production database was touched.
+- Car photos done: one per listing in `public/images/cars/` (public domain/CC0 from Wikimedia Commons, credited in `data/image-credits.json`; each listing says it shows the model, not the actual vehicle). Open: other catalog photos (`public/media` is not on this machine); the 6 car listings are samples with no mileage; confirm return terms; `/locations/` still lists the old golf cart dealers; golf cart pages still describe Whisper carts.
+
+- ✔ 2026-12-28 home rebuilt again against usedcars.com: slanted search card, 10 body-style tabs, card rails with page dots, price-limit rail, sell banner, brand grid with Show More, stacked featured slider, photo tips, popular searches with Show More. Checked at 390 / 768 / 1440. Open: brand logos.
+- ✔ 2026-12-29 hero is now a 3-slide crossfade slider (autoplay, arrows, dots, pause, no autoplay with reduced motion) with the search card fixed over it; road photo public domain (NPS) in `data/image-credits.json`; brand grid is name tiles.

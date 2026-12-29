@@ -223,10 +223,10 @@ export async function InventoryListing({ title, trail, condition }: { title: str
                 {p.condition && <>Condition: {p.condition}</>}
               </p>
               <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                <Link href={`/product/${p.slug}/`} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-pill px-5 text-sm font-bold text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+                <Link href={`/product/${p.slug}/`} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-pill px-5 text-sm font-bold text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
                   Details <Pointer aria-hidden className="size-4" />
                 </Link>
-                <Link href="/financing/" className="inline-flex min-h-[40px] items-center rounded-full border border-ink px-5 text-sm font-bold uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+                <Link href="/financing/" className="inline-flex min-h-[40px] items-center rounded-full border border-ink px-5 text-sm font-bold uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
                   Finance now
                 </Link>
               </div>

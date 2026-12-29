@@ -17,7 +17,8 @@ const roboto = Roboto({
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  axes: ["wdth"],
 });
 
 // Admin only. Not preloaded, so public pages never download them.
@@ -27,8 +28,8 @@ const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: [
 export const metadata: Metadata = {
   // Resolves every relative canonical and Open Graph URL against the real domain.
   metadataBase: new URL(SITE_URL),
-  title: `Golf Carts for Sale | ${SITE_NAME}`,
-  description: "Factory-direct Whisper golf carts with 60 months 0% APR financing and 90+ stores nationwide.",
+  title: `Used Cars for Sale | ${SITE_NAME}`,
+  description: "Search quality used cars, SUVs and trucks, ask about any vehicle and reserve it online.",
   applicationName: SITE_NAME,
   formatDetection: { telephone: false },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },

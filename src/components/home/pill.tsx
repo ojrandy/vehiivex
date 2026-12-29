@@ -16,7 +16,7 @@ export function Pill({ href, children, variant = "dark", large, className }: Pro
     <Link
       href={href}
       className={[
-        "inline-flex min-h-[66px] items-center justify-center gap-2 rounded-full border border-paper px-3 text-center md:px-6 font-bold text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue",
+        "inline-flex min-h-[66px] items-center justify-center gap-2 rounded-full border border-paper px-3 text-center md:px-6 font-bold text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red",
         large ? "text-base leading-6" : "text-pill",
         variant === "dark" ? "bg-pill" : "bg-transparent",
         className,

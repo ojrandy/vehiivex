@@ -197,7 +197,8 @@ async function main() {
   report.push(priceGaps.length ? `price fields missing after parsing the displayed block:\n  ${priceGaps.join("\n  ")}` : "price fields: all carts parsed");
 
   // ── multi-category shop (data/shop-products.json, built by scripts/import-shop.mjs)
-  type RawShop = { condition?: string; slug: string; name: string; category: string; brand: string; price: number | null; was: number | null; summary: string; body: string; featured: boolean; date: string; images: { url: string; alt: string }[] };
+  type RawShop = {
+    car?: Record<string, string | number>; condition?: string; slug: string; name: string; category: string; brand: string; price: number | null; was: number | null; summary: string; body: string; featured: boolean; date: string; images: { url: string; alt: string }[] };
   const shopId = new Map<string, string>();
   for (const [sort, c] of SHOP_CATEGORIES.entries()) {
     const slug = c.slug;
@@ -214,7 +215,7 @@ async function main() {
     factoryPrice: p.price,
     msrp: p.was,
     description: p.body,
-    specs: { shop: { summary: p.summary, featured: p.featured, date: p.date }, categories: [p.category] },
+    specs: { shop: { summary: p.summary, featured: p.featured, date: p.date, ...(p.car && { car: p.car }) }, categories: [p.category] },
     images: p.images,
     published: true,
     oneOff: SHOP_CATEGORIES.find((c) => c.slug === p.category)?.group === "vehicles",
@@ -278,7 +279,7 @@ async function main() {
 
   // ── settings
   await db.setting.upsert({ where: { key: "home" }, update: keep({ value: home as unknown as Json }), create: { key: "home", value: home as unknown as Json } });
-  const announcement = { title: "December Clearance Event", offer: "Up to $1300 Off!", buttonLabel: "Get Coupon Now", href: "/coupon/" };
+  const announcement = { title: "", offer: "", buttonLabel: "", href: "/cars-for-sale/", enabled: false };
   await db.setting.upsert({ where: { key: "announcement" }, update: keep({ value: announcement }), create: { key: "announcement", value: announcement } });
   report.push("settings: home, announcement");
 

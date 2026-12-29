@@ -77,7 +77,8 @@ function parsePrice(pb: string[]): PriceInfo {
   const offIdx = at(/^\$[\d,]+ OFF$/);
   const couponPrice = offIdx >= 0 ? toInt(pb[offIdx + 1]) : null;
   const promo = pb.find((s) => /EVENT/i.test(s));
-  const legal = pb.find((s) => /APR for/i.test(s) && s.length > 80) ?? null;
+  // The previous business's financing terms in the crawled data are not ours to offer.
+  const legal = null;
   return {
     msrp,
     save,

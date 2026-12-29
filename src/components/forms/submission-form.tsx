@@ -4,9 +4,9 @@ import { useActionState } from "react";
 import type { Field } from "@/lib/form-defs";
 import { idle, type FormState } from "@/lib/form-state";
 
-const input = "h-11 w-full border border-option-border bg-paper px-3 text-base font-normal focus-visible:outline-2 focus-visible:outline-brand-blue aria-invalid:border-destructive";
+const input = "h-11 w-full border border-option-border bg-paper px-3 text-base font-normal focus-visible:outline-2 focus-visible:outline-brand-red aria-invalid:border-destructive";
 const pill =
-  "inline-flex min-h-[48px] items-center justify-center rounded-full border border-paper bg-pill px-8 font-bold text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:opacity-60";
+  "inline-flex min-h-[48px] items-center justify-center rounded-full border border-paper bg-pill px-8 font-bold text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red disabled:opacity-60";
 
 export function SubmissionForm({ id, action, fields, submit, defaults }: { defaults?: Record<string, string>; id: string; action: (prev: FormState, data: FormData) => Promise<FormState>; fields: readonly Field[]; submit: string }) {
   const [state, formAction, pending] = useActionState(action, idle);

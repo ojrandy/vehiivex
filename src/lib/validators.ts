@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_TYPES, FUEL_TYPES } from "./car-types";
 
 /** Product configurator: ADD TO CART and GET MY LOCAL COUPON both save this as a QUOTE Submission. */
 export const configurationSchema = z.object({
@@ -76,7 +77,7 @@ const decimal = (min: number, max: number) =>
 const checkbox = z.preprocess((v) => v === "on" || v === "true", z.boolean());
 const blank = (max: number) => z.string().trim().max(max).transform((s) => (s === "" ? null : s));
 /** Our own media or an uploaded Blob file; never a data: or javascript: URL. */
-const mediaUrl = z.string().trim().max(500).regex(/^(\/media\/|https:\/\/)/, "Use an uploaded image");
+const mediaUrl = z.string().trim().max(500).regex(/^(\/media\/|\/images\/|https:\/\/)/, "Use an uploaded image");
 const json = <T extends z.ZodType>(schema: T) =>
   z.string().transform((s, ctx) => {
     try {
@@ -137,6 +138,13 @@ export const productSchema = z.object({
   availability: z.enum(["AVAILABLE", "RESERVED", "SOLD"]),
   images: json(z.array(z.object({ url: mediaUrl, alt: z.string().trim().max(300) })).max(100)),
   options: json(z.array(optionGroup).max(40)),
+  carModel: blank(80),
+  carBody: z.enum(["", ...BODY_TYPES]).optional().default(""),
+  carFuel: z.enum(["", ...FUEL_TYPES]).optional().default(""),
+  carMileage: wholeNumber(2_000_000),
+  carTransmission: blank(40),
+  carDrivetrain: blank(20),
+  carColor: blank(40),
 });
 
 export const postSchema = z.object({

@@ -16,7 +16,7 @@ export function QuoteLanding({ heading }: { heading: string }) {
         </p>
       </CouponOnly>
       <p className="copy mt-3 text-base leading-6">
-        Prefer to write? Email customer service at <a className="text-brand-blue underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+        Prefer to write? Email customer service at <a className="text-brand-red underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
       </p>
       <h2 id="quote" className="mt-10 text-2xl font-bold">Request your quote</h2>
       <SiteForm kind="quote" />

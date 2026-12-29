@@ -22,7 +22,7 @@ export const FORMS = {
   help: { submit: "Submit", fields: [...person, { name: "message", label: "How can we help?", type: "textarea", required: true }] },
   quote: {
     submit: "Request my quote",
-    fields: [...person, zip, { name: "interest", label: "Cart or accessory you are interested in", half: true }, { name: "message", label: "Message", type: "textarea" }] satisfies Field[],
+    fields: [...person, zip, { name: "interest", label: "Vehicle you are interested in", half: true }, { name: "message", label: "Message", type: "textarea" }] satisfies Field[],
   },
   finance: {
     submit: "Apply now",
@@ -42,7 +42,7 @@ export const FORMS = {
           { value: "none", label: "No credit" },
         ],
       },
-      { name: "interest", label: "Cart you are interested in" },
+      { name: "interest", label: "Vehicle you are interested in" },
       { name: "message", label: "Anything else we should know?", type: "textarea" },
     ] satisfies Field[],
   },

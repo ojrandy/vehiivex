@@ -1,202 +1,177 @@
 {
- "slide-electric": {
-  "source": "https://unsplash.com/photos/a-person-riding-a-motorcycle-Wv-1GlYP2Uw",
-  "photographer": "Nick van der Vegt",
-  "license": "Unsplash License"
- },
- "slide-cars": {
-  "source": "https://unsplash.com/photos/black-sports-car-tck12YHwl2Q",
-  "photographer": "Chelsea fern",
-  "license": "Unsplash License"
- },
- "shop-hero": {
-  "source": "https://unsplash.com/photos/man-on-black-cruiser-motorcycle-in-highway-zGzXsJUBQfs",
-  "photographer": "Harley-Davidson",
-  "license": "Unsplash License"
- },
- "golf-carts": {
-  "source": "https://unsplash.com/photos/white-and-black-golf-cart-on-green-grass-field-during-daytime-jLEX2-83COI",
-  "photographer": "Cristina Anne Costello",
-  "license": "Unsplash License"
- },
- "golf-cart-parts": {
-  "source": "https://unsplash.com/photos/a-golf-cart-with-a-golf-bag-dKyxz8eozlE",
-  "photographer": "Reiley Costa",
-  "license": "Unsplash License"
- },
- "banshees": {
-  "source": "https://unsplash.com/photos/person-riding-an-atv-on-a-snowy-road-FowsnC0M26I",
-  "photographer": "Vladut Anton",
-  "license": "Unsplash License"
- },
- "atvs-utvs": {
-  "source": "https://unsplash.com/photos/a-white-four-wheeler-parked-on-the-side-of-the-road-WHiXRafPVXY",
-  "photographer": "Tyler Delgado",
-  "license": "Unsplash License"
- },
- "dirt-bikes": {
-  "source": "https://unsplash.com/photos/a-man-riding-a-dirt-bike-on-top-of-a-dirt-field-HShi0iFaNBY",
-  "photographer": "Jordan Andrews",
-  "license": "Unsplash License"
- },
- "mini-bikes-go-karts": {
-  "source": "https://unsplash.com/photos/a-person-riding-a-go-kart-on-a-race-track-nCrQ8sMa0c8",
-  "photographer": "Appic",
-  "license": "Unsplash License"
- },
- "powersports-parts": {
-  "source": "https://unsplash.com/photos/man-wiping-motorcycle-helmet-by-motorcycle-g2N5xvtS1s8",
-  "photographer": "Garin Chadwick",
-  "license": "Unsplash License"
- },
- "cars": {
-  "source": "https://unsplash.com/photos/grey-porsche-sports-car-parked-outside-ZdLFPE0AZBU",
-  "photographer": "Kahl Orr",
-  "license": "Unsplash License"
- },
- "car-parts": {
-  "source": "https://unsplash.com/photos/car-engine-with-carbon-fiber-intake-7iOGhZCVdNI",
-  "photographer": "Camilo Ayala",
-  "license": "Unsplash License"
- },
- "cars-hero": {
-  "source": "https://unsplash.com/photos/red-ferrari-458-italia-parked-near-gray-building-Wl6OeSGyOf4",
-  "photographer": "Lance Asper",
-  "license": "Unsplash License"
- },
- "ebikes-hero": {
-  "source": "https://unsplash.com/photos/man-in-black-and-red-motorcycle-suit-riding-on-red-and-white-motocross-dirt-bike--_1U2XG7tEY",
-  "photographer": "Rafael Hoyos Weht",
-  "license": "Unsplash License"
- },
- "motorcycles-hero": {
-  "source": "https://unsplash.com/photos/person-riding-motorcycle-on-concrete-road-02tt7EvQKhw",
-  "photographer": "Harley-Davidson",
-  "license": "Unsplash License"
- },
- "scooters": {
-  "source": "https://unsplash.com/photos/black-vespa-motor-scooter-with-windshield-parked-near-the-building-Kazu2Eap8Yg",
-  "photographer": "see source page",
-  "license": "Unsplash License"
- },
- "scooter-white": {
-  "source": "https://unsplash.com/photos/white-motor-scooter-parked-near-building-MRWAGlY3VwQ",
-  "photographer": "see source page",
-  "license": "Unsplash License"
- },
- "scooters-hero": {
-  "source": "https://unsplash.com/photos/yellow-and-black-motor-scooter-parked-beside-gray-concrete-wall-f00Z4FBdWiI",
-  "photographer": "see source page",
-  "license": "Unsplash License"
- },
- "shop/2016-honda-civic-sedan/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Honda_Civic_Sedan.jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-honda-civic-sedan/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Honda_Civic_Sedan_(Galeries_D'Anjou).jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-toyota-rav4-hybrid/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Toyota_RAV4_Hybrid.jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-toyota-rav4-hybrid/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Toyota_RAV4_Hybrid_Neptune_Security.jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-nissan-altima/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Nissan_Altima.jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-nissan-altima/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Nissan_Altima_(MIAS_'16).jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-ford-f-150-crew-cab/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Ford_F-150_Crew_Cab_(Carrrfour_Angrignon).jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-ford-f-150-crew-cab/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Ford_F-150_Crew_Cab_(MIAS_'16).jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-ford-f-150-crew-cab/3": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Ford_F-150_Lariat_Crew_Cab_(Carrefour_Angrignon).jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2017-toyota-corolla/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:'17_Toyota_Corolla_(MIAS_'17).jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2017-toyota-corolla/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:'17_Toyota_Corolla_(MIAS_2017).jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2016-chevrolet-malibu/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:'16_Chevrolet_Malibu_(MIAS_'16).jpg",
-  "photographer": "Bull-Doser",
-  "license": "Public domain"
- },
- "shop/2022-vespa-primavera-125/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:Vespa_Primavera_125_2023.jpg",
-  "photographer": "2022mmbcu",
-  "license": "CC BY 4.0"
- },
- "shop/2022-vespa-primavera-125/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:Vespa_Primavera.JPG",
-  "photographer": "Vldx",
-  "license": "CC BY-SA 4.0"
- },
- "shop/2018-honda-metropolitan/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:Honda_Metropolitan.jpg",
-  "photographer": "Elvert Barnes",
-  "license": "CC BY-SA 2.0"
- },
- "shop/2018-honda-metropolitan/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:Honda_Metropolitan_front.jpg",
-  "photographer": "Tristan Smith",
-  "license": "CC BY-SA 2.0"
- },
- "shop/2018-honda-metropolitan/3": {
-  "source": "https://commons.wikimedia.org/wiki/File:Honda_Metropolitan_rear.jpg",
-  "photographer": "Rob Holland",
-  "license": "CC BY 2.0"
- },
- "shop/2019-genuine-buddy-125/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:Genuine_Buddy_125.jpg",
-  "photographer": "Dawn Endico",
-  "license": "CC BY-SA 2.0"
- },
- "shop/2019-genuine-buddy-125/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:Genuine_Buddy_00.jpg",
-  "photographer": "Travis Rigel Lukas Hornun",
-  "license": "CC BY 2.0"
- },
- "shop/2017-honda-ruckus/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:Honda_Ruckus_white.jpg",
-  "photographer": "Joe Tordiff",
-  "license": "CC BY-SA 2.0"
- },
- "shop/2013-vespa-lx-150/1": {
-  "source": "https://commons.wikimedia.org/wiki/File:Vespa_LX150_3V_2013_Front_Left.JPG",
-  "photographer": "Khaosaming",
-  "license": "CC BY-SA 3.0"
- },
- "shop/2013-vespa-lx-150/2": {
-  "source": "https://commons.wikimedia.org/wiki/File:Vespa_LX150_3V_2013_Left_Side.JPG",
-  "photographer": "Khaosaming",
-  "license": "CC BY-SA 3.0"
- }
+  "slide-electric": {
+    "source": "https://unsplash.com/photos/a-person-riding-a-motorcycle-Wv-1GlYP2Uw",
+    "photographer": "Nick van der Vegt",
+    "license": "Unsplash License"
+  },
+  "slide-cars": {
+    "source": "https://unsplash.com/photos/black-sports-car-tck12YHwl2Q",
+    "photographer": "Chelsea fern",
+    "license": "Unsplash License"
+  },
+  "shop-hero": {
+    "source": "https://unsplash.com/photos/man-on-black-cruiser-motorcycle-in-highway-zGzXsJUBQfs",
+    "photographer": "Harley-Davidson",
+    "license": "Unsplash License"
+  },
+  "golf-carts": {
+    "source": "https://unsplash.com/photos/white-and-black-golf-cart-on-green-grass-field-during-daytime-jLEX2-83COI",
+    "photographer": "Cristina Anne Costello",
+    "license": "Unsplash License"
+  },
+  "golf-cart-parts": {
+    "source": "https://unsplash.com/photos/a-golf-cart-with-a-golf-bag-dKyxz8eozlE",
+    "photographer": "Reiley Costa",
+    "license": "Unsplash License"
+  },
+  "banshees": {
+    "source": "https://unsplash.com/photos/person-riding-an-atv-on-a-snowy-road-FowsnC0M26I",
+    "photographer": "Vladut Anton",
+    "license": "Unsplash License"
+  },
+  "atvs-utvs": {
+    "source": "https://unsplash.com/photos/a-white-four-wheeler-parked-on-the-side-of-the-road-WHiXRafPVXY",
+    "photographer": "Tyler Delgado",
+    "license": "Unsplash License"
+  },
+  "dirt-bikes": {
+    "source": "https://unsplash.com/photos/a-man-riding-a-dirt-bike-on-top-of-a-dirt-field-HShi0iFaNBY",
+    "photographer": "Jordan Andrews",
+    "license": "Unsplash License"
+  },
+  "mini-bikes-go-karts": {
+    "source": "https://unsplash.com/photos/a-person-riding-a-go-kart-on-a-race-track-nCrQ8sMa0c8",
+    "photographer": "Appic",
+    "license": "Unsplash License"
+  },
+  "powersports-parts": {
+    "source": "https://unsplash.com/photos/man-wiping-motorcycle-helmet-by-motorcycle-g2N5xvtS1s8",
+    "photographer": "Garin Chadwick",
+    "license": "Unsplash License"
+  },
+  "cars": {
+    "source": "https://unsplash.com/photos/grey-porsche-sports-car-parked-outside-ZdLFPE0AZBU",
+    "photographer": "Kahl Orr",
+    "license": "Unsplash License"
+  },
+  "car-parts": {
+    "source": "https://unsplash.com/photos/car-engine-with-carbon-fiber-intake-7iOGhZCVdNI",
+    "photographer": "Camilo Ayala",
+    "license": "Unsplash License"
+  },
+  "cars-hero": {
+    "source": "https://unsplash.com/photos/red-ferrari-458-italia-parked-near-gray-building-Wl6OeSGyOf4",
+    "photographer": "Lance Asper",
+    "license": "Unsplash License"
+  },
+  "ebikes-hero": {
+    "source": "https://unsplash.com/photos/man-in-black-and-red-motorcycle-suit-riding-on-red-and-white-motocross-dirt-bike--_1U2XG7tEY",
+    "photographer": "Rafael Hoyos Weht",
+    "license": "Unsplash License"
+  },
+  "motorcycles-hero": {
+    "source": "https://unsplash.com/photos/person-riding-motorcycle-on-concrete-road-02tt7EvQKhw",
+    "photographer": "Harley-Davidson",
+    "license": "Unsplash License"
+  },
+  "scooters": {
+    "source": "https://unsplash.com/photos/black-vespa-motor-scooter-with-windshield-parked-near-the-building-Kazu2Eap8Yg",
+    "photographer": "see source page",
+    "license": "Unsplash License"
+  },
+  "scooter-white": {
+    "source": "https://unsplash.com/photos/white-motor-scooter-parked-near-building-MRWAGlY3VwQ",
+    "photographer": "see source page",
+    "license": "Unsplash License"
+  },
+  "scooters-hero": {
+    "source": "https://unsplash.com/photos/yellow-and-black-motor-scooter-parked-beside-gray-concrete-wall-f00Z4FBdWiI",
+    "photographer": "see source page",
+    "license": "Unsplash License"
+  },
+  "shop/2022-vespa-primavera-125/1": {
+    "source": "https://commons.wikimedia.org/wiki/File:Vespa_Primavera_125_2023.jpg",
+    "photographer": "2022mmbcu",
+    "license": "CC BY 4.0"
+  },
+  "shop/2022-vespa-primavera-125/2": {
+    "source": "https://commons.wikimedia.org/wiki/File:Vespa_Primavera.JPG",
+    "photographer": "Vldx",
+    "license": "CC BY-SA 4.0"
+  },
+  "shop/2018-honda-metropolitan/1": {
+    "source": "https://commons.wikimedia.org/wiki/File:Honda_Metropolitan.jpg",
+    "photographer": "Elvert Barnes",
+    "license": "CC BY-SA 2.0"
+  },
+  "shop/2018-honda-metropolitan/2": {
+    "source": "https://commons.wikimedia.org/wiki/File:Honda_Metropolitan_front.jpg",
+    "photographer": "Tristan Smith",
+    "license": "CC BY-SA 2.0"
+  },
+  "shop/2018-honda-metropolitan/3": {
+    "source": "https://commons.wikimedia.org/wiki/File:Honda_Metropolitan_rear.jpg",
+    "photographer": "Rob Holland",
+    "license": "CC BY 2.0"
+  },
+  "shop/2019-genuine-buddy-125/1": {
+    "source": "https://commons.wikimedia.org/wiki/File:Genuine_Buddy_125.jpg",
+    "photographer": "Dawn Endico",
+    "license": "CC BY-SA 2.0"
+  },
+  "shop/2019-genuine-buddy-125/2": {
+    "source": "https://commons.wikimedia.org/wiki/File:Genuine_Buddy_00.jpg",
+    "photographer": "Travis Rigel Lukas Hornun",
+    "license": "CC BY 2.0"
+  },
+  "shop/2017-honda-ruckus/1": {
+    "source": "https://commons.wikimedia.org/wiki/File:Honda_Ruckus_white.jpg",
+    "photographer": "Joe Tordiff",
+    "license": "CC BY-SA 2.0"
+  },
+  "shop/2013-vespa-lx-150/1": {
+    "source": "https://commons.wikimedia.org/wiki/File:Vespa_LX150_3V_2013_Front_Left.JPG",
+    "photographer": "Khaosaming",
+    "license": "CC BY-SA 3.0"
+  },
+  "shop/2013-vespa-lx-150/2": {
+    "source": "https://commons.wikimedia.org/wiki/File:Vespa_LX150_3V_2013_Left_Side.JPG",
+    "photographer": "Khaosaming",
+    "license": "CC BY-SA 3.0"
+  },
+  "home/hero-road": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pinto_Basin_Road_at_sunset_(51144210967).jpg",
+    "photographer": "NPS / Emily Hassell",
+    "license": "Public domain"
+  },
+  "cars/2016-honda-civic-sedan": {
+    "source": "https://commons.wikimedia.org/wiki/File:'16_Honda_Civic_Sedan.jpg",
+    "photographer": "Bull-Doser",
+    "license": "Public domain"
+  },
+  "cars/2016-nissan-altima": {
+    "source": "https://commons.wikimedia.org/wiki/File:'16_Nissan_Altima.jpg",
+    "photographer": "Bull-Doser",
+    "license": "Public domain"
+  },
+  "cars/2016-chevrolet-malibu": {
+    "source": "https://commons.wikimedia.org/wiki/File:'16_Chevrolet_Malibu_(MIAS_'16).jpg",
+    "photographer": "Bull-Doser",
+    "license": "Public domain"
+  },
+  "cars/2016-toyota-rav4-hybrid": {
+    "source": "https://commons.wikimedia.org/wiki/File:16_Toyota_RAV4_Hybrid_XLE.jpg",
+    "photographer": "HJUdall",
+    "license": "CC0"
+  },
+  "cars/2016-ford-f-150-crew-cab": {
+    "source": "https://commons.wikimedia.org/wiki/File:16_Ford_F-150_XLT.jpg",
+    "photographer": "HJUdall",
+    "license": "CC0"
+  },
+  "cars/2017-toyota-corolla": {
+    "source": "https://commons.wikimedia.org/wiki/File:17_Toyota_Corolla_LE.jpg",
+    "photographer": "HJUdall",
+    "license": "CC0"
+  }
 }

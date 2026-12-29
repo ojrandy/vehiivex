@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 
-const field = "h-12 rounded-full border border-option-border bg-paper px-5 text-base focus-visible:outline-2 focus-visible:outline-brand-blue";
+const field = "h-12 rounded-full border border-option-border bg-paper px-5 text-base focus-visible:outline-2 focus-visible:outline-brand-red";
 
 /** Plain GET form: filtering works without JavaScript and every result has its own URL. */
 export function ShopSearch({ action, q = "", sort = "", brand = "", brands = [] }: { action: string; q?: string; sort?: string; brand?: string; brands?: string[] }) {
@@ -21,7 +21,7 @@ export function ShopSearch({ action, q = "", sort = "", brand = "", brands = [] 
         <option value="price-desc">Price: high to low</option>
         <option value="name">Name A–Z</option>
       </select>
-      <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-pill px-8 font-bold text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+      <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-pill px-8 font-bold text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
         <Search aria-hidden className="size-4" />
         Search
       </button>

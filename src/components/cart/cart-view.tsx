@@ -12,7 +12,7 @@ export function CartView() {
     return (
       <p className="py-10 text-center">
         Your cart is empty.{" "}
-        <Link href="/shop/" className="font-semibold text-brand-blue underline">
+        <Link href="/shop/" className="font-semibold text-brand-red underline">
           Continue shopping
         </Link>
       </p>

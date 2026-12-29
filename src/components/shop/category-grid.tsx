@@ -12,7 +12,7 @@ import { SHOP_CATEGORIES } from "@/lib/shop-categories";
 const LARGE = 0; // Golf Carts, the flagship category
 const WIDE = 5; // Mini Bikes & Go-Karts, the longest name
 
-const tile = "group relative flex flex-col justify-end overflow-clip rounded-[20px] bg-footer-black p-5 text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+const tile = "group relative flex flex-col justify-end overflow-clip rounded-[20px] bg-footer-black p-5 text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
 
 export function CategoryGrid() {
   return (
@@ -41,7 +41,7 @@ export function CategoryGrid() {
         );
       })}
       <li className="reveal">
-        <Link href="/shop/" className={`${tile} h-full justify-between bg-brand-blue`}>
+        <Link href="/shop/" className={`${tile} h-full justify-between bg-brand-red`}>
           <span className="relative text-sm leading-5 font-semibold tracking-[0.15em] uppercase">Browse</span>
           <span className="relative flex items-center justify-between gap-2 text-base leading-6 font-bold sm:text-xl sm:leading-7">
             Shop all

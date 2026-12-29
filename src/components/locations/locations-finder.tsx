@@ -80,14 +80,14 @@ export function LocationsFinder({ stores }: { stores: FinderStore[] }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by Zip, State, or City"
-                className="h-[38px] w-full rounded-full border border-ink pr-3 pl-9 text-sm focus-visible:outline-2 focus-visible:outline-brand-blue"
+                className="h-[38px] w-full rounded-full border border-ink pr-3 pl-9 text-sm focus-visible:outline-2 focus-visible:outline-brand-red"
               />
             </label>
-            <button type="submit" className="size-11 shrink-0 rounded-full bg-brand-blue font-semibold text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+            <button type="submit" className="size-11 shrink-0 rounded-full bg-brand-red font-semibold text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
               Go
             </button>
           </form>
-          <button type="button" onClick={locate} className="mt-5 text-lg text-brand-blue underline lg:px-[48px]">
+          <button type="button" onClick={locate} className="mt-5 text-lg text-brand-red underline lg:px-[48px]">
             Use my Current location
           </button>
           {geoError && (
@@ -115,7 +115,7 @@ export function LocationsFinder({ stores }: { stores: FinderStore[] }) {
                   ))}
                 </address>
                 {s.phone && (
-                  <a href={s.phoneHref} className="mt-4 block pl-12 text-lg text-brand-blue">
+                  <a href={s.phoneHref} className="mt-4 block pl-12 text-lg text-brand-red">
                     {s.phone}
                   </a>
                 )}

@@ -28,19 +28,25 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
     delete raw.options;
     return invalid(parsed.error, raw);
   }
-  const { id, slug, images, options, description, ...cols } = parsed.data;
+  const { id, slug, images, options, description, carModel, carBody, carFuel, carMileage, carTransmission, carDrivetrain, carColor, ...cols } = parsed.data;
+  // only the filled-in car fields are stored (specs.shop.car)
+  const car = Object.fromEntries(
+    Object.entries({ model: carModel, body: carBody, fuel: carFuel, mileage: carMileage, transmission: carTransmission, drivetrain: carDrivetrain, color: carColor }).filter(([, v]) => v != null && v !== ""),
+  );
   const data = { ...cols, description: clean(description), images: images as Prisma.InputJsonValue, options: options as Prisma.InputJsonValue };
 
   let target: string;
   try {
     if (id) {
-      const row = await db.product.update({ where: { id }, data, select: { slug: true } });
+      const old = await db.product.findUnique({ where: { id }, select: { specs: true } });
+      const specs = (old?.specs ?? {}) as { shop?: object };
+      const row = await db.product.update({ where: { id }, data: { ...data, specs: { ...specs, shop: { ...specs.shop, car } } }, select: { slug: true } });
       target = row.slug;
     } else {
       if (!slug) return { status: "error", message: "Please check the highlighted fields.", fields: { slug: "Enter a slug" } };
       const category = await db.category.findUnique({ where: { id: cols.categoryId }, select: { slug: true } });
       if (!category) return failed("Choose a category.");
-      const row = await db.product.create({ data: { ...data, slug, specs: { body: "", related: [], seo: {}, categories: [category.slug] } }, select: { slug: true } });
+      const row = await db.product.create({ data: { ...data, slug, specs: { body: "", related: [], seo: {}, categories: [category.slug], shop: { date: new Date().toISOString(), car } } }, select: { slug: true } });
       target = row.slug;
     }
   } catch (e) {

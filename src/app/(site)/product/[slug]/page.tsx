@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CarDetail } from "@/components/cars/car-detail";
 import { VideoLoader } from "@/components/home/video-loader";
 import { Pill } from "@/components/home/pill";
 import { Configurator } from "@/components/product/configurator";
@@ -66,7 +67,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   if (!p) {
     const item = await getShopItem(slug);
     if (!item) notFound();
-    return <ShopProduct item={item} />;
+    return item.category === "cars" ? <CarDetail item={item} /> : <ShopProduct item={item} />;
   }
 
   const related = p.related.map((s) => all.find((x) => x.slug === s)).filter((x): x is CatalogProduct => Boolean(x));

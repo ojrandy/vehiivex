@@ -13,7 +13,7 @@ export function ProductTabs({ tabs }: { tabs: BodyTab[] }) {
           <Tabs.Trigger
             key={t.title}
             value={t.title}
-            className="px-5 py-3 text-sm font-medium text-label-muted focus-visible:outline-2 focus-visible:outline-brand-blue data-[state=active]:border-b-2 data-[state=active]:border-ink data-[state=active]:text-ink"
+            className="px-5 py-3 text-sm font-medium text-label-muted focus-visible:outline-2 focus-visible:outline-brand-red data-[state=active]:border-b-2 data-[state=active]:border-ink data-[state=active]:text-ink"
           >
             {t.title}
           </Tabs.Trigger>

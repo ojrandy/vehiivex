@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { Smartsupp } from "@/components/site/smartsupp";
 import { getAnnouncement } from "@/lib/settings";
 
+/** Off by default; the dashboard can switch a message on. */
 async function Announcement() {
   const a = await getAnnouncement();
   if (a.enabled === false || !a.title.trim()) return null;

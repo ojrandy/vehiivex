@@ -10,7 +10,7 @@ import { placeOrder } from "@/server/actions/orders";
 import type { PaymentOption } from "@/server/payment-options";
 import { CartLines } from "./cart-lines";
 
-const input = "h-11 w-full border border-option-border bg-paper px-3 font-normal focus-visible:outline-2 focus-visible:outline-brand-blue";
+const input = "h-11 w-full border border-option-border bg-paper px-3 font-normal focus-visible:outline-2 focus-visible:outline-brand-red";
 
 export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; blocked: string[] }) {
   const lines = useCart();
@@ -32,7 +32,7 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
     return (
       <p className="py-10 text-center">
         Your cart is empty.{" "}
-        <Link href="/shop/" className="font-semibold text-brand-blue underline">
+        <Link href="/shop/" className="font-semibold text-brand-red underline">
           Continue shopping
         </Link>
       </p>

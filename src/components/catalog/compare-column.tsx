@@ -4,7 +4,7 @@ import { Ban, Pointer } from "lucide-react";
 import type { Column } from "@/lib/listings";
 
 const goldPill =
-  "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-promo-btn-inner px-8 text-sm font-bold text-paper uppercase shadow-promo-btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+  "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-promo-btn-inner px-8 text-sm font-bold text-paper uppercase shadow-promo-btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
 
 /** One cart in a comparison: photo, price, More Info, then Colors / Dimensions / Load Capacity / Core Features rows. */
 export function CompareColumn({ c, swatches }: { c: Column; swatches?: { src: string; alt: string }[] }) {
@@ -37,7 +37,7 @@ export function CompareColumn({ c, swatches }: { c: Column; swatches?: { src: st
               <ul>
                 {s.rows.map((r, i) => (
                   <li key={i} className={`flex min-h-[34px] items-center justify-center px-2 py-1 text-center text-xs ${i % 2 ? "bg-compare-row" : ""}`}>
-                    {r ?? <Ban aria-label="Not included" className="size-5 text-brand-blue" />}
+                    {r ?? <Ban aria-label="Not included" className="size-5 text-brand-red" />}
                   </li>
                 ))}
               </ul>

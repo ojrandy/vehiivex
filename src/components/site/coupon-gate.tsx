@@ -8,9 +8,9 @@ function subscribe(onChange: () => void) {
   return () => clearInterval(id);
 }
 
-/** Checked in the browser so cached pages still switch off on time; the server render assumes active. */
+/** Checked in the browser so cached pages still switch off on time; the server render assumes off. */
 export function useCouponsActive() {
-  return useSyncExternalStore(subscribe, couponsActive, () => true);
+  return useSyncExternalStore(subscribe, couponsActive, () => false);
 }
 
 export function CouponOnly({ children, fallback = null }: { children: React.ReactNode; fallback?: React.ReactNode }) {

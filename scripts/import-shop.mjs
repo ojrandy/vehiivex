@@ -37,7 +37,7 @@ const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").
 const plain = (html) => tidy(sanitize(html.replace(/<\/(p|li|h\d|div)>|<br\s*\/?>/gi, " "), { allowedTags: [], allowedAttributes: {} }).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;|&gt;/g, " "));
 
 /** Contact details of the source stores. A sentence or list item holding any of these is dropped. */
-const CONTACT = /[\w.+-]+@[\w-]+\.\w+|\(?\b\d{3}\)?[-. ]\d{3}[-.]\d{4}\b|femoto|whats\s?app|fe[\s-]*(motor|power)\s*sports?|voltacresteshop|partspro|https?:\/\/|www\./i;
+const CONTACT = /[\w.+-]+@[\w-]+\.\w+|\(?\b\d{3}\)?[-. ]\d{3}[-.]\d{4}\b|femoto|whats\s?app|fe[\s-]*(motor|power)\s*sports?|voltacresteshop|vehiivex|partspro|https?:\/\/|www\./i;
 const BLOCK = /^<\/?(p|ul|ol|li|h\d|table|thead|tbody|tr)\b/;
 const ALLOWED = { allowedTags: ["h2", "h3", "h4", "p", "br", "strong", "b", "em", "i", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td"], allowedAttributes: {}, transformTags: { h1: "h2" }, nonTextTags: ["script", "style", "textarea", "option"] };
 

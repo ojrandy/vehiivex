@@ -33,7 +33,7 @@ export function BikeCompare({ bikes, rows, defaults }: { bikes: CompareBike[]; r
                 aria-label={`Bike ${i + 1}`}
                 value={picked[i]}
                 onChange={(e) => setPicked((s) => s.map((x, j) => (j === i ? e.target.value : x)))}
-                className="h-10 w-full border border-option-border bg-paper px-1 text-xs focus-visible:outline-2 focus-visible:outline-brand-blue md:text-sm"
+                className="h-10 w-full border border-option-border bg-paper px-1 text-xs focus-visible:outline-2 focus-visible:outline-brand-red md:text-sm"
               >
                 {groups.map((g) => (
                   <optgroup key={g} label={g}>
@@ -49,7 +49,7 @@ export function BikeCompare({ bikes, rows, defaults }: { bikes: CompareBike[]; r
                 ))}
               </select>
               {b.image && <Image src={b.image} alt={b.name} width={400} height={300} sizes="(min-width: 768px) 320px, 30vw" className="mt-3 aspect-[4/3] w-full object-cover" />}
-              <Link href={`/product/${b.slug}/`} className="mt-2 block font-bold hover:text-brand-blue hover:underline">
+              <Link href={`/product/${b.slug}/`} className="mt-2 block font-bold hover:text-brand-red hover:underline">
                 {b.name}
               </Link>
             </th>

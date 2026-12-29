@@ -27,7 +27,7 @@ type Props = {
 };
 
 const pillBase =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-paper bg-pill px-6 font-bold text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-paper bg-pill px-6 font-bold text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
 const label = "font-price text-[11px] leading-[1.2] font-semibold tracking-[0.18em] uppercase text-label-muted";
 
 type Intent = "coupon";
@@ -170,7 +170,7 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
                       autoComplete="postal-code"
                       aria-label="ZIP code"
                       placeholder="Enter ZIP code"
-                      className="h-[31px] w-[120px] border border-option-border px-2 font-price text-[11px] focus-visible:outline-2 focus-visible:outline-brand-blue"
+                      className="h-[31px] w-[120px] border border-option-border px-2 font-price text-[11px] focus-visible:outline-2 focus-visible:outline-brand-red"
                     />
                     <button type="submit" disabled={locating} className="h-[31px] w-[60px] bg-ink font-price text-[11px] font-semibold tracking-[0.14em] text-paper uppercase disabled:opacity-60">
                       Find
@@ -207,14 +207,14 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
               <button
                 type="button"
                 onClick={() => setIntent("coupon")}
-                className="mt-4 h-[46px] w-full bg-ink font-price text-xs font-semibold tracking-[0.18em] text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                className="mt-4 h-[46px] w-full bg-ink font-price text-xs font-semibold tracking-[0.18em] text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
               >
                 Get my local coupon{price.couponValue ? ` — ${money(price.couponValue)} value` : ""}
               </button>
             )}
             <Link
               href="/financing/"
-              className="mt-2 flex h-[46px] w-full flex-col items-center justify-center bg-charcoal font-price text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              className="mt-2 flex h-[46px] w-full flex-col items-center justify-center bg-charcoal font-price text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
             >
               <span className="text-xs font-semibold tracking-[0.18em]">Finance now</span>
               <span className="text-[10px] normal-case">In-House Financing · 100% Approval Rate</span>
@@ -264,7 +264,7 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
                 value={qty}
                 onChange={(e) => setQty(Math.min(20, Math.max(1, Number(e.target.value) || 1)))}
                 aria-label={`${name} quantity`}
-                className="h-10 w-12 text-center text-sm focus-visible:outline-2 focus-visible:outline-brand-blue"
+                className="h-10 w-12 text-center text-sm focus-visible:outline-2 focus-visible:outline-brand-red"
               />
             )}
             <button type="button" disabled={Boolean(gone) || adding} onClick={(e) => addToCart(e.currentTarget)} className={`${pillBase} min-h-[48px] text-[13px] transition-transform active:scale-95 disabled:opacity-60`}>
@@ -308,7 +308,7 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
 function OptionField({ g, selected, onChoose, salesperson, onSalesperson }: { g: OptionGroup; selected: string[]; onChoose: (l: string) => void; salesperson: string; onSalesperson: (v: string) => void }) {
   const legend = (
     <legend className="mt-5 mb-2 text-base leading-6 font-medium">
-      {g.required && <span aria-hidden className="mr-2 text-brand-blue">*</span>}
+      {g.required && <span aria-hidden className="mr-2 text-brand-red">*</span>}
       {g.label}
     </legend>
   );
@@ -320,7 +320,7 @@ function OptionField({ g, selected, onChoose, salesperson, onSalesperson }: { g:
           id={`opt-${g.key}`}
           value={salesperson}
           onChange={(e) => onSalesperson(e.target.value)}
-          className="h-[66px] w-full border border-option-border bg-paper px-4 text-base focus-visible:outline-2 focus-visible:outline-brand-blue"
+          className="h-[66px] w-full border border-option-border bg-paper px-4 text-base focus-visible:outline-2 focus-visible:outline-brand-red"
         >
           <option value="">{g.label}</option>
           {g.choices.map((c) => (
@@ -340,7 +340,7 @@ function OptionField({ g, selected, onChoose, salesperson, onSalesperson }: { g:
               <input type="radio" name={g.key} checked={selected[0] === c.label} onChange={() => onChoose(c.label)} className="peer sr-only" />
               <span className="sr-only">{c.label}</span>
               {c.swatch ? (
-                <Image src={c.swatch} alt="" width={64} height={64} className="size-[64px] rounded-full object-cover peer-checked:ring-2 peer-checked:ring-ink peer-checked:ring-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-blue" />
+                <Image src={c.swatch} alt="" width={64} height={64} className="size-[64px] rounded-full object-cover peer-checked:ring-2 peer-checked:ring-ink peer-checked:ring-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-brand-red" />
               ) : (
                 <span className="block size-[64px] rounded-full bg-menu-bg peer-checked:ring-2 peer-checked:ring-ink" />
               )}
@@ -360,7 +360,7 @@ function OptionField({ g, selected, onChoose, salesperson, onSalesperson }: { g:
           return (
             <label
               key={c.label}
-              className={`flex min-h-[66px] cursor-pointer items-center border px-6 py-3 text-base leading-6 font-medium has-focus-visible:outline-2 has-focus-visible:outline-brand-blue ${on ? "border-ink bg-menu-bg" : "border-option-border"}`}
+              className={`flex min-h-[66px] cursor-pointer items-center border px-6 py-3 text-base leading-6 font-medium has-focus-visible:outline-2 has-focus-visible:outline-brand-red ${on ? "border-ink bg-menu-bg" : "border-option-border"}`}
             >
               <input type={g.type === "checkbox" ? "checkbox" : "radio"} name={g.key} checked={on} onChange={() => onChoose(c.label)} className="sr-only" />
               {c.label}
@@ -434,7 +434,7 @@ function ConfirmDialog({ intent, slug, name, qty, sel, salesperson, zip, total, 
                 autoComplete={k === "phone" ? "tel" : k}
                 required={k !== "phone"}
                 aria-invalid={Boolean(fields[k])}
-                className="h-10 border border-option-border px-3 font-normal focus-visible:outline-2 focus-visible:outline-brand-blue"
+                className="h-10 border border-option-border px-3 font-normal focus-visible:outline-2 focus-visible:outline-brand-red"
               />
               {fields[k] && <span role="alert" className="text-xs text-destructive">{fields[k]}</span>}
             </label>

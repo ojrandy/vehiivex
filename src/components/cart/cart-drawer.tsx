@@ -6,7 +6,7 @@ import { cartTotal, setDrawer, useCart, useDrawerOpen } from "@/lib/cart";
 import { money } from "@/lib/catalog-types";
 import { CartLines } from "./cart-lines";
 
-const pill = "inline-flex min-h-[48px] items-center justify-center rounded-full px-6 font-bold uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+const pill = "inline-flex min-h-[48px] items-center justify-center rounded-full px-6 font-bold uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
 
 /** Slides in after "Add to cart": check out or keep shopping. */
 export function CartDrawer() {

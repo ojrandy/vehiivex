@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import type { CarAttrs } from "./car-types";
 import baseJson from "../../data/shop-products.json";
 import extraJson from "../../data/shop-extra.json";
 
@@ -21,9 +22,9 @@ export type ShopCardData = {
   featured: boolean;
   date: string;
 };
-export type ShopItem = ShopCardData & { images: { url: string; alt: string }[]; summary: string; body: string; oneOff: boolean; availability: "AVAILABLE" | "RESERVED" | "SOLD" };
+export type ShopItem = ShopCardData & { images: { url: string; alt: string }[]; summary: string; body: string; oneOff: boolean; availability: "AVAILABLE" | "RESERVED" | "SOLD"; car?: CarAttrs };
 
-type Specs = { shop?: { summary?: string; featured?: boolean; date?: string } };
+type Specs = { shop?: { summary?: string; featured?: boolean; date?: string; car?: CarAttrs } };
 
 const fromJson = (j: (typeof itemsJson)[number]): ShopItem => ({
   slug: j.slug,
@@ -40,6 +41,7 @@ const fromJson = (j: (typeof itemsJson)[number]): ShopItem => ({
   date: j.date,
   oneOff: j.category === "cars" || j.category === "scooters",
   availability: "AVAILABLE",
+  car: (j as { car?: CarAttrs }).car,
 });
 
 const card = ({ slug, name, category, brand, price, was, image, featured, date }: ShopItem): ShopCardData => ({ slug, name, category, brand, price, was, image, featured, date });
@@ -65,6 +67,7 @@ function fromRow(r: any): ShopItem {
     date: s.date ?? "",
     oneOff: r.oneOff ?? false,
     availability: r.availability ?? "AVAILABLE",
+    car: s.car,
   };
 }
 

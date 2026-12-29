@@ -19,7 +19,7 @@ export function SeriesTabs({ tabs }: Props) {
             key={t.label}
             value={t.label}
             style={{ order: i * 2 }}
-            className="flex h-[45px] w-full items-center border-b border-ink px-[10px] text-left font-tab text-tab font-semibold text-tab-muted uppercase last:border-b-0 focus-visible:outline-2 focus-visible:outline-brand-blue data-[state=active]:text-ink md:block md:h-auto md:w-auto md:border-b-0 md:border-l md:border-tab-muted md:px-3 md:py-[20.5px] md:text-center md:first:border-l-0 lg:px-[25px]"
+            className="flex h-[45px] w-full items-center border-b border-ink px-[10px] text-left font-tab text-tab font-semibold text-tab-muted uppercase last:border-b-0 focus-visible:outline-2 focus-visible:outline-brand-red data-[state=active]:text-ink md:block md:h-auto md:w-auto md:border-b-0 md:border-l md:border-tab-muted md:px-3 md:py-[20.5px] md:text-center md:first:border-l-0 lg:px-[25px]"
           >
             {t.label}
           </Tabs.Trigger>

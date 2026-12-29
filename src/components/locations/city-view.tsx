@@ -43,7 +43,7 @@ export function CityView({ city: c, stateExists, site }: { city: City; stateExis
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(cityJsonLd(c, site)).replace(/</g, "\\u003c") }} />
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 lg:px-[105px]">
-        <nav aria-label="Breadcrumb" className="pt-[40px] text-base text-brand-blue">
+        <nav aria-label="Breadcrumb" className="pt-[40px] text-base text-brand-red">
           <Link href="/shop-all/">Golf Carts</Link> » <Link href="/locations/">Locations</Link> »{" "}
           {stateExists && c.stateSlug && (
             <>
@@ -54,9 +54,9 @@ export function CityView({ city: c, stateExists, site }: { city: City; stateExis
             {c.city}, {c.state}
           </span>
         </nav>
-        <p className="mt-1 text-base font-semibold tracking-[3px] text-brand-blue uppercase">Store Details</p>
+        <p className="mt-1 text-base font-semibold tracking-[3px] text-brand-red uppercase">Store Details</p>
         <h1 className="mt-6 max-w-[620px] text-[40px] leading-[1.25] font-bold">{c.h1}</h1>
-        <address className="mt-8 text-base leading-6 not-italic text-brand-blue">
+        <address className="mt-8 text-base leading-6 not-italic text-brand-red">
           {c.addressLines.map((l) => (
             <span key={l} className="block">
               {l}
@@ -64,11 +64,11 @@ export function CityView({ city: c, stateExists, site }: { city: City; stateExis
           ))}
         </address>
         {c.phone && (
-          <a href={c.phoneHref} className="mt-6 block text-base text-brand-blue">
+          <a href={c.phoneHref} className="mt-6 block text-base text-brand-red">
             {c.phone}
           </a>
         )}
-        <h2 className="mt-8 text-base font-semibold tracking-[3px] text-brand-blue uppercase">Hours of Operation</h2>
+        <h2 className="mt-8 text-base font-semibold tracking-[3px] text-brand-red uppercase">Hours of Operation</h2>
         <dl className="mt-6 grid max-w-[300px] grid-cols-[130px_1fr] gap-y-0 text-base leading-6">
           {DAYS.map((d) => (
             <div key={d} className="contents">

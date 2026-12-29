@@ -15,7 +15,7 @@ export function CompareBuilder({ names, defaults, columns }: { names: string[]; 
               aria-label={`Cart ${i + 1}`}
               value={p}
               onChange={(e) => setPicked((s) => s.map((x, j) => (j === i ? e.target.value : x)))}
-              className="m-0 h-[34px] w-[calc(100%-24px)] border-0 bg-paper px-2 text-xs focus-visible:outline-2 focus-visible:outline-brand-blue"
+              className="m-0 h-[34px] w-[calc(100%-24px)] border-0 bg-paper px-2 text-xs focus-visible:outline-2 focus-visible:outline-brand-red"
             >
               {names.map((n) => (
                 <option key={n}>{n}</option>

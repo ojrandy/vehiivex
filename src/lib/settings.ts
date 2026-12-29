@@ -10,12 +10,7 @@ export type Announcement = {
   enabled?: boolean;
 };
 
-export const DEFAULT_ANNOUNCEMENT: Announcement = {
-  title: "December Clearance Event",
-  offer: "Up to $1300 Off!",
-  buttonLabel: "Get Coupon Now",
-  href: "/coupon/",
-};
+export const DEFAULT_ANNOUNCEMENT: Announcement = { title: "", offer: "", buttonLabel: "", href: "/cars-for-sale/", enabled: false };
 
 function isAnnouncement(v: unknown): v is Announcement {
   if (typeof v !== "object" || v === null) return false;
@@ -25,7 +20,7 @@ function isAnnouncement(v: unknown): v is Announcement {
   );
 }
 
-/** Setting `announcement`; an empty `title` hides the bar. Falls back to the default if the DB is unreachable. */
+/** Setting `announcement`; an empty `title` hides the bar. Stays off if the DB is unreachable. */
 export async function getAnnouncement(): Promise<Announcement> {
   "use cache";
   cacheTag("settings");
@@ -35,7 +30,7 @@ export async function getAnnouncement(): Promise<Announcement> {
     const row = await db.setting.findUnique({ where: { key: "announcement" } });
     if (row && isAnnouncement(row.value)) return row.value;
   } catch {
-    // DB not reachable: the site still renders with the default text.
+    // DB not reachable: the site renders without a bar.
   }
   return DEFAULT_ANNOUNCEMENT;
 }

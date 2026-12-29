@@ -1,13 +1,13 @@
 /**
- * Rewrites the old store's name, domain and phone number to Volta Creste in data/*.json and in the database.
+ * Rewrites the old store's name, domain and phone number to VehiiveX Used Cars in data/*.json and in the database.
  * Image paths, crawl source URLs, slugs and the "Whisper" cart model names are left as they are.
  * Safe to run again. Run: `node scripts/rebrand.mjs` (add --no-db to only rewrite the JSON files).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
-const NAME = "Volta Creste";
-const EMAIL = "info@voltacresteshop.com";
-const DOMAIN = "voltacresteshop.com";
+const NAME = "VehiiveX Used Cars";
+const EMAIL = "info@vehiivexusedcars.com";
+const DOMAIN = "vehiivexusedcars.com";
 /** Old-company merger announcement: it cannot be renamed into a sentence that makes sense. */
 const DROPPED_POST = "golfcarts-com-is-now-part-of-whisper-outdoor";
 
@@ -19,9 +19,11 @@ const re = (s, f = "gi") => new RegExp(s, f);
 const KEEP = /(https?:\/\/(?:www\.)?golfcarts\.com\/wp-content\/[^\s"'<>)]*|\/(?:media|wp-content)\/[^\s"'<>)]*)/i;
 
 const RULES = [
-  // earlier spelling of the new name (the logo says "Creste")
-  [/\bVolta Crest\b/g, NAME],
-  [/\bVOLTA CREST\b/g, NAME.toUpperCase()],
+  // the previous brand (Volta Creste, also spelt "Crest")
+  [/info@voltacresteshop\.com/gi, EMAIL],
+  [/voltacresteshop\.com/gi, DOMAIN],
+  [/\bVOLTA CRESTE?\b(?: SHOP)?/g, NAME.toUpperCase()],
+  [/\bVolta Creste?\b(?: Shop)?/gi, NAME],
   // phone number -> email
   [re(`<a [^>]*href="tel:[^"]*?423[-. ]?722[-. ]?5789"[^>]*>[\\s\\S]*?</a>(?:\\s*\\(10AM\\s*-\\s*5PM ET\\))?`), MAIL_LINK],
   [re(`need to speak with Customer Service call `), "need Customer Service, email "],

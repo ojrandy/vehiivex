@@ -58,7 +58,7 @@ async function Results({ slug, searchParams }: { slug: string; searchParams: Pro
     const qs = new URLSearchParams(Object.entries({ q, brand, sort, page: n > 1 ? String(n) : "" }).filter(([, v]) => v)).toString();
     return `/shop/${slug}/${qs ? `?${qs}` : ""}`;
   };
-  const pagerLink = "inline-flex min-h-11 items-center rounded-full border border-option-border px-6 font-bold hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-brand-blue";
+  const pagerLink = "inline-flex min-h-11 items-center rounded-full border border-option-border px-6 font-bold hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-brand-red";
 
   return (
     <>
@@ -68,7 +68,7 @@ async function Results({ slug, searchParams }: { slug: string; searchParams: Pro
       </p>
       {found.length === 0 ? (
         <p className="py-10 text-center">
-          Nothing matches that search. <Link href={`/shop/${slug}/`} className="text-brand-blue underline">Clear the filters</Link>
+          Nothing matches that search. <Link href={`/shop/${slug}/`} className="text-brand-red underline">Clear the filters</Link>
         </p>
       ) : (
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
@@ -94,7 +94,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
   const { category } = await params;
   const c = lookup(category);
   if (!c) notFound();
-  const chip = "inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-brand-blue";
+  const chip = "inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-brand-red";
 
   return (
     <>

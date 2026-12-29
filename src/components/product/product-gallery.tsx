@@ -16,7 +16,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
     strip.current?.children[next]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
   };
   const arrow =
-    "absolute top-1/2 flex size-[26px] -translate-y-1/2 items-center justify-center rounded-full border border-brand-blue bg-paper text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+    "absolute top-1/2 flex size-[26px] -translate-y-1/2 items-center justify-center rounded-full border border-brand-red bg-paper text-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
   return (
     <div aria-roledescription="carousel" aria-label={`${name} photos`}>
       <div className="relative aspect-[4/3] w-full">
@@ -49,7 +49,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
                 onClick={() => go(n)}
                 aria-label={`Show photo ${n + 1}`}
                 aria-current={n === i}
-                className={`block w-[66px] focus-visible:outline-2 focus-visible:outline-brand-blue ${n === i ? "" : "opacity-60 grayscale"}`}
+                className={`block w-[66px] focus-visible:outline-2 focus-visible:outline-brand-red ${n === i ? "" : "opacity-60 grayscale"}`}
               >
                 <Image src={img.url} alt="" width={66} height={50} sizes="66px" className="h-[50px] w-[66px] object-contain" />
               </button>

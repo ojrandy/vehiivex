@@ -1,281 +1,259 @@
-import { SITE_NAME } from "@/lib/brand";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CouponOnly } from "@/components/site/coupon-gate";
 import Link from "next/link";
-import { Fragment } from "react";
+import { ChevronDown, ChevronRight, CircleArrowRight } from "lucide-react";
+import { BodyTabs } from "@/components/cars/body-tabs";
+import { CarCard } from "@/components/cars/car-card";
+import { CarRail } from "@/components/cars/car-rail";
+import { CarSearch } from "@/components/cars/car-search";
+import { TopPicks } from "@/components/cars/top-picks";
 import { HeroSlider } from "@/components/home/hero-slider";
-import { ModelShowroom } from "@/components/home/model-showroom";
-import { CategoryGrid } from "@/components/shop/category-grid";
-import { FaqAccordion } from "@/components/home/faq-accordion";
-import { Pill } from "@/components/home/pill";
-import { ProductCard } from "@/components/home/product-card";
-import { ScooterFeature } from "@/components/home/scooter-feature";
-import { ScrollReveal } from "@/components/home/scroll-reveal";
-import { SeriesTabs } from "@/components/home/series-tabs";
-import { Showcase } from "@/components/home/showcase";
-import { getHome, getTabs } from "@/lib/home";
-import { getShopCards } from "@/lib/shop";
-import { findCategory } from "@/lib/shop-categories";
-import { SHOP_PICKS } from "@/lib/shop-picks";
+import { SITE_NAME } from "@/lib/brand";
+import { POPULAR_MAKES } from "@/lib/car-types";
+import { getCars, makesAndModels, type Car } from "@/lib/cars";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { seo } = await getHome();
-  return { title: seo.title, description: seo.description, alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  title: `Used Cars for Sale | ${SITE_NAME}`,
+  description: "Search quality used cars, SUVs and trucks, ask about any vehicle and reserve it online.",
+  alternates: { canonical: "/" },
+};
+
+const wrap = "mx-auto max-w-[1218px] px-6";
+const h2 = "headline text-2xl text-dark md:text-[28px]";
+const redLink = "inline-flex items-center gap-2 font-bold text-brand-red hover:underline focus-visible:outline-2 focus-visible:outline-brand-red";
+
+const HERO_SLIDES = [
+  { image: "/images/home/hero-road.jpg", position: "50% 75%", title: "Find your next drive", text: "Quality used cars, SUVs and trucks, ready for the road.", href: "/cars-for-sale/", cta: "Shop all cars" },
+  { image: "/images/shop/slide-cars.jpg", position: "50% 65%", title: "Ready to sell your car?", text: "Tell us about it and we will get back to you with the next step.", href: "/sell-my-car/", cta: "Sell my car" },
+  { image: "/images/shop/cars-hero.jpg", position: "50% 70%", title: "Seen one you like?", text: "Ask about any vehicle, or reserve it online in a few steps.", href: "/cars-for-sale/", cta: "View listings" },
+];
+
+const TIPS = [
+  { label: "Budget", title: "Set the full budget first: price, insurance, fuel and upkeep", image: "/images/shop/cars.jpg" },
+  { label: "Buying", title: "Check the VIN, service records and open recalls before you commit", image: "/images/shop/car-parts.jpg" },
+  { label: "Buying", title: "See it in daylight and test drive it on city streets and at speed", image: "/images/shop/cars-hero.jpg" },
+];
+
+const BODY_TABS: { label: string; match: (c: Car) => boolean }[] = [
+  { label: "Sedans", match: (c) => c.body === "Sedan" },
+  { label: "SUVs", match: (c) => c.body === "SUV" },
+  { label: "Trucks", match: (c) => c.body === "Truck" },
+  { label: "Hatchbacks", match: (c) => c.body === "Hatchback" },
+  { label: "Electric", match: (c) => c.fuel === "Electric" },
+  { label: "Hybrid", match: (c) => c.fuel === "Hybrid" },
+  { label: "Convertibles", match: (c) => c.body === "Convertible" },
+  { label: "Coupes", match: (c) => c.body === "Coupe" },
+  { label: "Vans", match: (c) => c.body === "Van" },
+  { label: "Wagons", match: (c) => c.body === "Wagon" },
+];
+
+// [shown, behind "Show More"]
+const SEARCH_LISTS = [
+  { title: "Popular Used Sedans", models: [["Toyota", "Camry"], ["Honda", "Accord"], ["Honda", "Civic"], ["Toyota", "Corolla"], ["Nissan", "Altima"], ["Chevrolet", "Malibu"], ["Nissan", "Sentra"]], more: [["Hyundai", "Elantra"], ["Hyundai", "Sonata"], ["Kia", "Forte"], ["Mazda", "Mazda3"]] },
+  { title: "Popular Used SUVs", models: [["Toyota", "RAV4"], ["Honda", "CR-V"], ["Ford", "Explorer"], ["Jeep", "Wrangler"], ["Nissan", "Rogue"], ["Mazda", "CX-5"], ["Jeep", "Grand Cherokee"]], more: [["Ford", "Escape"], ["Chevrolet", "Equinox"], ["Subaru", "Outback"], ["Toyota", "Highlander"]] },
+  { title: "Popular Used Trucks", models: [["Ford", "F-150"], ["Chevrolet", "Silverado"], ["Ram", "1500"], ["Toyota", "Tacoma"], ["GMC", "Sierra"], ["Toyota", "Tundra"], ["Ram", "2500"]], more: [["Ford", "Ranger"], ["Nissan", "Frontier"], ["Chevrolet", "Colorado"], ["GMC", "Canyon"]] },
+];
+
+const MORE_MAKES = ["Mazda", "Volkswagen", "Ram", "Dodge", "BMW", "Mercedes-Benz", "Lexus", "Audi", "Acura", "Tesla"];
+
+const showMore = "mx-auto flex w-fit cursor-pointer list-none items-center gap-2 font-bold text-brand-red hover:underline focus-visible:outline-2 focus-visible:outline-brand-red [&::-webkit-details-marker]:hidden";
+
+function MakeGrid({ makes }: { makes: string[] }) {
+  return (
+    <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
+      {makes.map((make) => (
+        <li key={make}>
+          <Link href={`/cars-for-sale/?make=${make}`} className="headline flex h-20 items-center justify-center border border-line bg-paper px-2 text-lg text-dark transition hover:border-brand-red hover:text-brand-red hover:shadow-card focus-visible:outline-2 focus-visible:outline-brand-red">
+            {make}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-const heroLine = "font-black uppercase text-paper";
-// Side padding measured on the live site: 20 (390), 38 (768), container (1280) at lg.
-const wrap = "mx-auto max-w-[1280px] px-5 md:px-[38px] lg:px-0";
+function SearchLinks({ models }: { models: string[][] }) {
+  return (
+    <ul>
+      {models.map(([make, model]) => (
+        <li key={model}>
+          <Link href={`/cars-for-sale/?make=${make}&model=${model}`} className="flex min-h-9 items-center text-[15px] text-dark hover:text-brand-red hover:underline focus-visible:outline-2 focus-visible:outline-brand-red">
+            Used {make} {model}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-const SLIDES = [
-  {
-    eyebrow: "Electric & dirt bikes",
-    title: "Ride beyond the pavement",
-    text: "Sur-Ron, Talaria and E-Ride electric bikes, plus motocross bikes for every level.",
-    image: "/images/shop/slide-electric.jpg",
-    focus: "object-[60%_center]",
-    href: "/shop/electric-bikes/",
-    cta: "Shop bikes",
-  },
-  {
-    eyebrow: "Cars · Parts · Powersports",
-    title: "Everything that moves",
-    text: "Car parts, Banshees, ATVs, go-karts and golf carts, all in one place.",
-    image: "/images/shop/slide-cars.jpg",
-    focus: "object-[65%_center]",
-    href: "/shop/",
-    cta: "Shop all",
-  },
-];
+function ModelGrid({ cars }: { cars: Car[] }) {
+  return (
+    <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+      {cars.map((c) => (
+        <li key={c.slug} className="border border-line">
+          <Link href={`/cars-for-sale/?make=${encodeURIComponent(c.make)}&model=${encodeURIComponent(c.model)}`} className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-brand-red">
+            <span className="car-photo relative block aspect-[4/3]">
+              {c.image && <Image src={c.image} alt="" fill sizes="(min-width: 1024px) 225px, 50vw" className="object-cover" />}
+            </span>
+            <span className="flex min-h-[72px] items-center gap-2 px-3 text-base font-bold text-dark group-hover:text-brand-red">
+              {c.make} {c.model}
+              <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center rounded-full bg-dark text-paper group-hover:bg-brand-red">
+                <ChevronRight className="size-3" />
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-// Home-page product bands, after the golf cart lineup (picks: src/lib/shop-picks.ts).
-const SHOWCASES = [
-  {
-    category: "electric-bikes",
-    title: "Electric Bikes",
-    cta: "Shop e-bikes",
-  },
-  {
-    category: "dirt-bikes",
-    title: "Dirt Bikes",
-    cta: "Shop dirt bikes",
-  },
-  {
-    category: "banshees",
-    title: "Banshees",
-    cta: "Shop Banshees",
-  },
-  {
-    category: "atvs-utvs",
-    title: "ATVs & UTVs",
-    cta: "Shop ATVs",
-  },
-  {
-    category: "mini-bikes-go-karts",
-    title: "Mini Bikes & Go-Karts",
-    cta: "Shop go-karts",
-  },
-];
-
-const PARTS_PICKS = ["golf-cart-parts", "car-parts", "powersports-parts"].flatMap((c) => SHOP_PICKS[c]);
+function CarSection({ title, cars }: { title: string; cars: Car[] }) {
+  if (cars.length === 0) return null;
+  return (
+    <section aria-label={title} className={`${wrap} mt-16`}>
+      <h2 className={`${h2} mb-5`}>{title}</h2>
+      <CarRail label={title}>
+        {cars.map((c) => (
+          <li key={c.slug}>
+            <CarCard car={c} />
+          </li>
+        ))}
+      </CarRail>
+    </section>
+  );
+}
 
 export default async function Home() {
-  const [home, tabs, shop] = await Promise.all([getHome(), getTabs(), getShopCards()]);
-  const bySlug = new Map(shop.map((p) => [p.slug, p]));
-  const pick = (slugs: string[]) => slugs.flatMap((s) => bySlug.get(s) ?? []);
-  // One element per card, reused by every tab that lists it: React serializes a repeated element once, which keeps the page payload small.
-  const cards = new Map<string, React.ReactNode>();
-  const cardFor = (c: (typeof tabs)[number]["cards"][number]) => {
-    const k = `${c.slug}|${c.name}`;
-    if (!cards.has(k)) cards.set(k, <ProductCard {...c} />);
-    return cards.get(k);
-  };
-  const cta = home.hero.cta.href.endsWith("/") ? home.hero.cta.href : `${home.hero.cta.href}/`;
+  const cars = await getCars();
+  const available = cars.filter((c) => c.availability !== "SOLD");
+  const newest = [...available].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
+  const drops = available.filter((c) => c.was != null).slice(0, 12);
+  // one card per model
+  const models = [...new Map(available.map((c) => [`${c.make} ${c.model}`, c])).values()];
+  const deals = available.filter((c) => c.price != null && c.price <= 15000).slice(0, 12);
+  // featured cars first
+  const picks = [...available].filter((c) => c.image).sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 10);
 
   return (
     <>
-      <ScrollReveal />
-      {/* 1 · Hero slider: the original offer first, then the two multi-category slides */}
-      <HeroSlider labels={["0% APR golf cart offer", ...SLIDES.map((x) => x.title)]}>
-        <div className="relative flex h-full items-center">
-          <div className="parallax-hero absolute inset-0">
-            <div className="hero-zoom relative h-full w-full">
-              <Image src={home.hero.image} alt="" fill priority sizes="100vw" className="object-cover object-[80%_center] md:object-[92%_center] lg:object-center" />
-            </div>
-          </div>
-          <div className="hero-copy relative ml-10 w-[218px] md:ml-0 md:w-full md:max-w-[653px] md:p-10 md:pt-16 lg:ml-10 lg:pt-10 lg:pb-[62px]">
-            <p className={`${heroLine} text-[32px] leading-[45px] md:mb-[35px] md:text-hero-1`}>60 Months 0% APR</p>
-            <p className={`${heroLine} text-hero-2`}>For a limited time</p>
-            <p className={`${heroLine} max-w-[262px] text-hero-2`}>90+ Stores Nationwide</p>
-            <div className="mt-[60px]">
-              <Pill href={cta} variant="outline" className="min-h-[62px] w-[200px]">
-                {home.hero.cta.text}
-              </Pill>
-            </div>
-          </div>
+      <HeroSlider slides={HERO_SLIDES}>
+        <div className="bg-linear-to-b from-paper to-paper/90 px-5 py-6 shadow-header md:slant-lg md:px-[68px]">
+          <h1 id="hero-heading" className="headline text-center text-2xl text-dark md:text-[32px]">Shop for Cars, Your Way</h1>
+          <CarSearch makes={makesAndModels(available)} />
         </div>
-        {SLIDES.map((x) => (
-          <div key={x.title} className="relative flex h-full items-center">
-            <div className="parallax-hero absolute inset-0">
-              <div className="hero-zoom relative h-full w-full">
-                <Image src={x.image} alt="" fill sizes="100vw" className={`object-cover ${x.focus}`} />
-              </div>
-            </div>
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent" />
-            <div className="hero-copy relative mx-auto w-full max-w-[1280px] px-10 text-paper">
-              <p className="text-sm font-bold tracking-[0.2em] uppercase md:text-base">{x.eyebrow}</p>
-              <p className="mt-3 max-w-[640px] text-[36px] leading-[1.1] font-black uppercase md:text-[56px] lg:text-[68px]">{x.title}</p>
-              <p className="mt-4 max-w-[500px] text-base leading-6 md:text-xl md:leading-8">{x.text}</p>
-              <div className="mt-8">
-                <Pill href={x.href} large variant="outline" className="min-h-[62px] w-[230px]">
-                  {x.cta}
-                </Pill>
-              </div>
-            </div>
-          </div>
-        ))}
       </HeroSlider>
 
-      {/* Shop by category */}
-      <section aria-labelledby="categories-heading" className={`${wrap} pt-14`}>
-        <h2 data-reveal="" id="categories-heading" className="mb-8 text-center text-[32px] leading-[1.2] font-bold md:text-[48px]">Shop Everything</h2>
-        <CategoryGrid />
+      <section aria-labelledby="models-heading" className={`${wrap} mt-16`}>
+        <h2 id="models-heading" className={h2}>Popular Models</h2>
+        <BodyTabs
+          tabs={BODY_TABS.map(({ label, match }) => {
+            const found = models.filter(match).slice(0, 10);
+            return {
+              label,
+              content: found.length ? (
+                <ModelGrid cars={found} />
+              ) : (
+                <p className="mt-5 border border-line p-6 text-dark">
+                  No {label === "SUVs" ? label : label.toLowerCase()} in stock right now. <Link href="/cars-for-sale/" className="font-bold text-brand-red underline">Tell us what you are looking for</Link>.
+                </p>
+              ),
+            };
+          })}
+        />
+        <p className="mt-6">
+          <Link href="/cars-for-sale/" className={redLink}>Shop All Cars <CircleArrowRight aria-hidden="true" className="size-4" /></Link>
+        </p>
       </section>
 
-      {/* 2 · Lineup */}
-      <section aria-labelledby="lineup-heading" className="pt-14">
-        <h1
-          id="lineup-heading"
-          className={`${wrap} text-center text-[38px] leading-[57px] font-bold md:text-[48px] md:leading-[72px] lg:text-h2 lg:leading-[90px]`}
-        >
-          {home.intro.heading}
-        </h1>
-        <p data-reveal="" className={`${wrap} mt-8 text-center`}>{home.intro.sub}</p>
-        <ul className={`${wrap} mt-[52px] flex flex-col items-center gap-5 lg:flex-row lg:flex-wrap lg:justify-center`}>
-          {home.pills.map((p) => (
-            <li data-reveal="" key={p.text} className="w-full max-w-[318px] md:max-w-[221px]">
-              <Pill href={p.href} className="w-full uppercase lg:min-h-[66px]">
-                {p.text}
-              </Pill>
+      <CarSection title="Just Listed" cars={newest} />
+      <CarSection title="Recent Price Drops" cars={drops} />
+      <CarSection title="Great Deals Under $15,000" cars={deals} />
+
+      <section aria-labelledby="sell-heading" className={`${wrap} mt-16`}>
+        <div className="grid overflow-hidden border border-line bg-dark md:grid-cols-[2fr_3fr]">
+          <div className="relative min-h-[200px]">
+            <Image src="/images/shop/cars-hero.jpg" alt="" fill sizes="(min-width: 768px) 470px, 100vw" className="object-cover" />
+          </div>
+          <div className="flex flex-col items-center justify-center gap-5 px-6 py-9 text-center">
+            <h2 id="sell-heading" className="headline text-2xl leading-9 text-paper md:text-[28px]">
+              Ready to <span className="slant inline-block bg-brand-red px-5">Sell your Car?</span>
+              <br />
+              Let&apos;s find its next owner!
+            </h2>
+            <Link href="/sell-my-car/" className="slant inline-flex h-12 items-center gap-2 bg-paper px-10 font-bold text-brand-red uppercase hover:bg-panel focus-visible:underline">
+              Sell my car <ChevronRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="brands-heading" className={`${wrap} mt-16`}>
+        <h2 id="brands-heading" className={h2}>Popular Brands</h2>
+        <MakeGrid makes={POPULAR_MAKES} />
+        <details className="group mt-8">
+          <summary className={showMore}>
+            <span className="group-open:hidden">Show More</span>
+            <span className="hidden group-open:inline">Show Less</span>
+            <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
+          </summary>
+          <MakeGrid makes={MORE_MAKES} />
+        </details>
+      </section>
+
+      {picks.length > 0 && (
+        <section aria-labelledby="picks-heading" className={`${wrap} mt-16`}>
+          <h2 id="picks-heading" className={`${h2} mb-5`}>Featured Car List</h2>
+          <TopPicks cars={picks.map((c) => ({ slug: c.slug, name: c.name, image: c.image!, summary: c.summary }))} />
+          <p className="mt-6 text-center">
+            <Link href="/cars-for-sale/" className={redLink}>See All Cars for Sale <CircleArrowRight aria-hidden="true" className="size-4" /></Link>
+          </p>
+        </section>
+      )}
+
+      <section aria-labelledby="tips-heading" className={`${wrap} mt-16`}>
+        <h2 id="tips-heading" className={h2}>Car Buying Tips &amp; Advice</h2>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          {TIPS.map((t) => (
+            <li key={t.title}>
+              <Link href="/research/" className="group block focus-visible:outline-2 focus-visible:outline-brand-red">
+                <span className="relative block aspect-[7/3] md:aspect-[7/4]">
+                  <Image src={t.image} alt="" fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
+                </span>
+                <span className="mt-4 block text-[13px] font-bold text-muted-ink">{t.label}</span>
+                <span className="mt-1.5 block text-base leading-6 font-bold text-dark group-hover:text-brand-red">{t.title}</span>
+              </Link>
             </li>
           ))}
         </ul>
-        <SeriesTabs
-          tabs={tabs.map((t) => ({
-            label: t.tab,
-            content: (
-              <ul className="relative mx-auto grid max-w-[256px] grid-cols-1 md:max-w-[1100px] gap-y-[22px] md:w-[min(80vw,1100px)] md:gap-y-[35px] lg:gap-y-[41px] md:grid-cols-4 lg:-left-[7px]">
-                {t.cards.map((c, i) => (
-                  <Fragment key={`${c.slug}-${i}`}>{cardFor(c)}</Fragment>
-                ))}
-              </ul>
-            ),
-          }))}
-        />
+        <p className="mt-8 text-center">
+          <Link href="/research/" className={redLink}>Find More Tips <CircleArrowRight aria-hidden="true" className="size-4" /></Link>
+        </p>
       </section>
 
-      {/* Product bands for the rest of the shop */}
-      <div className="mt-14">
-        {SHOWCASES.map((x, i) => (
-          <Showcase
-            key={x.category}
-            id={`${x.category}-heading`}
-            title={x.title}
-            text={findCategory(x.category)?.blurb ?? ""}
-            href={`/shop/${x.category}/`}
-            cta={x.cta}
-            items={pick(SHOP_PICKS[x.category])}
-            tinted={i % 2 === 0}
-          />
-        ))}
-        <ScooterFeature />
-        <Showcase id="parts-heading" title="Parts & Accessories" text="Golf cart, car and powersports parts." href="/shop/" cta="Shop parts" items={pick(PARTS_PICKS)} />
-      </div>
-
-      {/* 3 · Rebate + About */}
-      <section className={`${wrap} mt-[60px] grid md:mt-[42px] lg:mt-[106px] gap-10 xl:grid-cols-[854px_1fr] xl:gap-0`}>
-        {/* The rebate offer ends with the coupons; the photo keeps the layout. */}
-        <CouponOnly fallback={<Image src="/media/home/rebate/cta-img.jpg" alt="" width={854} height={446} className="hidden h-full max-h-[446px] w-full rounded-[20px] object-cover md:block" />}>
-          <div data-reveal="" className="grid overflow-hidden rounded-[20px] bg-footer-black text-paper min-h-[369px] md:min-h-[428px] md:grid-cols-[338px_1fr] lg:min-h-[446px] lg:grid-cols-[427px_1fr]">
-            <Image src="/media/home/rebate/cta-img.jpg" alt="" width={427} height={446} className="hidden h-full w-full object-cover md:block" />
-            <div className="flex flex-col items-start justify-center p-10 text-left md:items-center md:text-center lg:pb-14">
-              <p className="font-semibold uppercase">{home.rebate.eyebrow}</p>
-              <h2 className="mt-5 text-[30px] leading-[33px] font-bold md:text-[32px] md:leading-[35px] lg:text-[40px] lg:leading-11">{home.rebate.heading}</h2>
-              <Pill href="/coupon/" large variant="outline" className="mt-[54px] min-h-[74px] w-full max-w-[316px]">
-                {home.rebate.cta.text}
-              </Pill>
+      <section aria-labelledby="searches-heading" className={`${wrap} mt-16 mb-16`}>
+        <h2 id="searches-heading" className={h2}>Popular Searches</h2>
+        <div className="mt-6 grid gap-10 md:grid-cols-3">
+          {SEARCH_LISTS.map((list) => (
+            <div key={list.title}>
+              <h3 className="headline mb-3 text-xl text-dark">{list.title}</h3>
+              <SearchLinks models={list.models} />
             </div>
-          </div>
-        </CouponOnly>
-        <div data-reveal="" className="flex flex-col items-start text-left md:px-14 lg:px-0 xl:pt-[15px] xl:pl-[73px]">
-          <h2 className="text-[17px] leading-5 font-semibold tracking-[0.12em] text-brand-blue uppercase">{home.about.heading}</h2>
-          <Image src={home.about.badge} alt="Made in Tennessee" width={110} height={116} className="h-[116px] w-[110px]" />
-          <p className="mt-[17px] md:max-w-[564px] lg:max-w-[284px]">{home.about.paragraph}</p>
-          <Pill href={home.about.cta.href} className="mt-10 min-h-[62px] w-[259px]">
-            {home.about.cta.text}
-          </Pill>
+          ))}
         </div>
-      </section>
-
-      {/* 4 · Brand band */}
-      <section aria-labelledby="brand-heading" className={`${wrap} mt-[70px] lg:mt-[51px]`}>
-        <div className="grid items-center gap-8 overflow-clip rounded-[20px] bg-footer-black px-5 py-10 text-paper md:p-12 lg:grid-cols-[400px_1fr]">
-          <div data-reveal="" className="text-center lg:text-left">
-            <p className="text-sm font-semibold tracking-[0.12em] uppercase">{SITE_NAME}</p>
-            <h2 id="brand-heading" className="mt-4 text-[34px] leading-[1.15] font-bold md:text-[44px]">
-              Built for every ride
-            </h2>
-            <p className="mt-4">Golf carts, e-bikes, powersports and parts from one team, with 90+ stores nationwide.</p>
-            <Pill href="/shop/" large variant="outline" className="mt-8 min-h-[62px] w-[230px]">
-              Shop all
-            </Pill>
+        <details className="group mt-6">
+          <summary className={showMore}>
+            <span className="group-open:hidden">Show More</span>
+            <span className="hidden group-open:inline">Show Less</span>
+            <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
+          </summary>
+          <div className="mt-4 grid gap-10 md:grid-cols-3">
+            {SEARCH_LISTS.map((list) => (
+              <SearchLinks key={list.title} models={list.more} />
+            ))}
           </div>
-          <div data-reveal="" data-effect="zoom">
-            <Image src="/images/home/brand-lineup.png" alt="Lineup of Whisper golf carts" width={1600} height={819} sizes="(min-width: 1024px) 760px, 100vw" className="h-auto w-full" />
-          </div>
-        </div>
+        </details>
       </section>
-
-      {/* 5 · Models */}
-      <ModelShowroom models={home.banners} />
-
-      {/* 6 · Outlet finder */}
-      <section aria-labelledby="outlet-heading" className="mt-3 bg-outlet-bg pt-12 pb-12 [contain-intrinsic-size:auto_812px] [content-visibility:auto] lg:min-h-[520px] lg:[contain-intrinsic-size:auto_520px]">
-        <div className={`${wrap} grid gap-10 xl:grid-cols-[640px_1fr]`}>
-          <div data-reveal="">
-            <p className="text-[17px] leading-5 font-semibold tracking-wide text-brand-blue uppercase">{home.outletFinder.eyebrow}</p>
-            <h2 id="outlet-heading" className="mt-6 text-[34px] leading-[37px] font-bold md:text-[41px] md:leading-[45px] lg:text-[50px] lg:leading-[55px]">
-              {home.outletFinder.heading}
-            </h2>
-            <p className="copy mt-4 max-w-[571px]">{home.outletFinder.text[2]}</p>
-            <p className="mt-5 text-lg leading-7 text-card-muted">{home.outletFinder.text[3]}</p>
-            <Pill href="/locations/" className="mt-4">{home.outletFinder.text[4]}</Pill>
-          </div>
-          <div data-reveal="" className="rounded-[14px] bg-footer-black p-5 text-paper md:mx-4 md:p-10 lg:mx-0 lg:mt-7 lg:w-[540px] lg:justify-self-end">
-            <h3 className="text-center text-[26px] leading-[39px] font-bold md:text-[30px] md:leading-[45px]">{home.outletFinder.text[5]}</h3>
-            <ul className="grid grid-cols-2 gap-x-10 gap-y-8 py-4 lg:px-8">
-              {home.outletFinder.links.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="flex min-h-[89px] items-center justify-center rounded-2xl border border-paper px-4 py-[31px] text-center text-base leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
-                  >
-                    {l.text}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 7 · FAQ */}
-      <section aria-labelledby="faq-heading" className="[contain-intrinsic-size:auto_1000px] [content-visibility:auto] mx-auto max-w-[1140px] px-7 pt-14 pb-[42px] md:px-12 lg:px-0">
-        <h2 data-reveal="" id="faq-heading" className="mb-[25px] text-center text-4xl leading-[46px] font-extrabold lg:text-[40px] lg:leading-[50px]">FAQs</h2>
-        <FaqAccordion items={home.faqs.map((f) => ({ question: f.question, answer: f.answerText }))} />
-      </section>
-      {/* 8 · Blue financing band and 9 · footer render in the site layout. */}
     </>
   );
 }

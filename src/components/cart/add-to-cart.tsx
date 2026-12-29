@@ -52,7 +52,7 @@ export function AddToCart({ slug, name, image, price, oneOff, availability: cach
         await addWithAnimation({ key: slug, slug, name, image, unitPrice: pricing.unit, quantity: 1, oneOff, selection: {}, summary: [] }, button);
         setBusy(false);
       }}
-      className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-pill px-8 font-bold whitespace-nowrap text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue active:scale-95 disabled:opacity-60 ${className}`}
+      className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-pill px-8 font-bold whitespace-nowrap text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red active:scale-95 disabled:opacity-60 ${className}`}
     >
       <ShoppingCart aria-hidden className="size-4" />
       {gone ?? "Add to cart"}
