@@ -9,8 +9,8 @@ export function PageHero({ image, title, text }: { image: string; title: string;
       </div>
       <div aria-hidden className="absolute inset-0 bg-ink/55" />
       <div className="relative mx-auto max-w-[900px] px-5">
-        <h1 className="text-[36px] leading-[1.15] font-black uppercase md:text-[56px]">{title}</h1>
-        <p className="mt-3 text-base leading-6 md:text-xl md:leading-8">{text}</p>
+        <h1 className="enter-down text-[36px] leading-[1.15] font-black uppercase md:text-[56px]">{title}</h1>
+        <p className="enter-up mt-3 text-base leading-6 md:text-xl md:leading-8">{text}</p>
       </div>
     </section>
   );

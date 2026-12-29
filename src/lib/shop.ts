@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { CarAttrs } from "./car-types";
+import { getProducts } from "./catalog";
 import baseJson from "../../data/shop-products.json";
 import extraJson from "../../data/shop-extra.json";
 
@@ -71,6 +72,20 @@ function fromRow(r: any): ShopItem {
   };
 }
 
+/** The golf cart category lists this many: the store export first, topped up from the older cart catalog. */
+const GOLF_CARTS_LISTED = 250;
+
+async function withCatalogCarts(cards: ShopCardData[]): Promise<ShopCardData[]> {
+  const room = Math.max(0, GOLF_CARTS_LISTED - cards.filter((c) => c.category === "golf-carts").length);
+  const extra = (await getProducts())
+    .filter((p) => p.kind !== "accessory" && p.published && p.availability !== "SOLD" && p.images.length > 0)
+    // current models before individual inventory units
+    .sort((a, b) => Number(a.kind !== "cart") - Number(b.kind !== "cart") || a.slug.localeCompare(b.slug))
+    .slice(0, room)
+    .map((p) => ({ slug: p.slug, name: p.name, category: "golf-carts", brand: "Whisper", price: p.price.price ?? p.price.cash, was: null, image: p.images[0].url, featured: false, date: "" }));
+  return [...cards, ...extra];
+}
+
 /** Card data for every published shop product. */
 export async function getShopCards(): Promise<ShopCardData[]> {
   "use cache";
@@ -82,11 +97,11 @@ export async function getShopCards(): Promise<ShopCardData[]> {
       where: { published: true, category: { kind: "SHOP" } },
       select: { slug: true, name: true, brand: true, factoryPrice: true, msrp: true, images: true, specs: true, category: { select: { slug: true } } },
     });
-    if (rows.length > 0) return rows.map((r) => card(fromRow(r)));
+    if (rows.length > 0) return withCatalogCarts(rows.map((r) => card(fromRow(r))));
   } catch {
     // DB not reachable: use the import file.
   }
-  return itemsJson.map((j) => card(fromJson(j)));
+  return withCatalogCarts(itemsJson.map((j) => card(fromJson(j))));
 }
 
 export async function getShopItem(slug: string): Promise<ShopItem | null> {

@@ -1,56 +1,72 @@
 import Link from "next/link";
-import { ChevronDown, Mail } from "lucide-react";
+import { Mail, Search } from "lucide-react";
 import { CartLink } from "@/components/cart/cart-link";
-import { MAIN_NAV } from "@/lib/site-nav";
+import { SITE_EMAIL } from "@/lib/brand";
+import { money } from "@/lib/catalog-types";
+import { findCategory } from "@/lib/shop-categories";
+import { getShowcase } from "@/lib/showcase";
+import { MENUS, MOBILE_NAV, UTILITY_NAV } from "@/lib/site-nav";
+import { MegaMenu, type MegaPanel } from "./mega-menu";
 import { MobileDrawer } from "./mobile-drawer";
 import { Wordmark } from "./wordmark";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
+const icon = `flex size-11 items-center justify-center text-dark hover:text-brand-red ${focus}`;
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const { counts, picks } = await getShowcase(3);
+  const panels: MegaPanel[] = MENUS.map((m) => ({
+    label: m.label,
+    href: m.href,
+    columns: m.columns,
+    tiles: m.categories.flatMap((slug) => {
+      const c = findCategory(slug);
+      return c ? [{ slug, name: c.name, href: slug === "cars" ? "/cars-for-sale/" : `/shop/${slug}/`, image: c.image, count: counts[slug] ?? 0 }] : [];
+    }),
+    featured: (picks[m.featured] ?? []).map((p) => ({ slug: p.slug, name: p.name, image: p.image!, price: money(p.price!) })),
+  }));
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="mx-auto flex h-[60px] max-w-[1218px] items-center px-2 lg:px-6">
-        <div className="lg:hidden">
-          <MobileDrawer nav={MAIN_NAV} />
-        </div>
-        <Link href="/" className={`mx-auto shrink-0 lg:mx-0 ${focus}`}>
-          <Wordmark className="h-[46px] lg:h-[52px]" />
-        </Link>
-
-        <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
-          <ul className="flex items-center gap-10 xl:gap-[50px]">
-            {MAIN_NAV.map((item) => (
-              <li key={item.label} className="group relative flex h-[60px] items-center">
-                <Link href={item.href} className={`flex items-center gap-1 text-sm font-bold text-dark hover:text-brand-red ${focus}`}>
-                  {item.label}
-                  {item.links && <ChevronDown aria-hidden="true" className="size-3.5" />}
-                </Link>
-                {item.links && (
-                  // Opens on hover and keyboard focus, no JavaScript.
-                  <ul className="invisible absolute top-full left-1/2 w-56 -translate-x-1/2 border border-line bg-paper py-2 opacity-0 shadow-header transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    {item.links.map((l) => (
-                      <li key={l.href}>
-                        <Link href={l.href} className={`block px-4 py-2 text-sm text-dark hover:bg-panel hover:text-brand-red ${focus}`}>{l.label}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link href="/contact-us/" className={`hidden h-[42px] items-center rounded-full border border-line pr-4 text-sm font-bold text-dark hover:border-dark lg:flex ${focus}`}>
-            <span className="mr-3 flex h-full items-center rounded-full bg-dark px-3 text-paper">
-              <Mail aria-hidden="true" className="size-5" />
-            </span>
-            Contact us
-          </Link>
-          <CartLink />
+    <>
+      <div className="hidden bg-dark text-[13px] text-paper lg:block">
+        <div className="mx-auto flex h-9 max-w-[1218px] items-center justify-between px-6">
+          <a href={`mailto:${SITE_EMAIL}`} className={`flex items-center gap-2 hover:underline ${focus}`}>
+            <Mail aria-hidden="true" className="size-3.5" />
+            {SITE_EMAIL}
+          </a>
+          <nav aria-label="Secondary">
+            <ul className="flex gap-6">
+              {UTILITY_NAV.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={`hover:underline ${focus}`}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
-    </header>
+      <header className="sticky top-0 z-40 border-b border-line bg-paper">
+        <div className="mx-auto flex h-[60px] max-w-[1218px] items-center px-2 lg:h-[68px] lg:px-6">
+          <div className="lg:hidden">
+            <MobileDrawer nav={MOBILE_NAV} />
+          </div>
+          <Link href="/" className={`mx-auto shrink-0 lg:mx-0 ${focus}`}>
+            <Wordmark className="h-[46px] lg:h-[52px]" />
+          </Link>
+
+          <MegaMenu panels={panels} />
+
+          <div className="flex items-center gap-1">
+            <Link href="/shop/all/" aria-label="Search all products" className={icon}>
+              <Search aria-hidden="true" className="size-5" />
+            </Link>
+            <Link href="/contact-us/" className={`hidden h-10 items-center bg-brand-red px-5 text-sm font-bold whitespace-nowrap text-paper slant hover:bg-brand-red-dark xl:flex ${focus}`}>
+              Contact us
+            </Link>
+            <CartLink />
+          </div>
+        </div>
+      </header>
+    </>
   );
 }

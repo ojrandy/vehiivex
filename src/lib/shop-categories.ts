@@ -18,7 +18,7 @@ export const SHOP_CATEGORIES: ShopCategory[] = [
   { slug: "dirt-bikes", name: "Dirt Bikes", blurb: "Motocross and trail bikes for every level.", image: img("dirt-bikes"), hero: img("motorcycles-hero"), group: "vehicles" },
   { slug: "mini-bikes-go-karts", name: "Mini Bikes & Go-Karts", blurb: "Mini bikes, go-karts and mini jeeps.", image: img("mini-bikes-go-karts"), hero: img("shop-hero"), group: "vehicles" },
   { slug: "scooters", name: "Scooters", blurb: "City scooters for commuting, errands and weekend rides.", image: img("scooters"), hero: img("scooters-hero"), group: "vehicles" },
-  { slug: "cars", name: "Cars", blurb: "Tell us which car you are looking for.", image: img("cars"), hero: img("cars-hero"), group: "vehicles" },
+  { slug: "cars", name: "Cars", blurb: "Used sedans, SUVs and trucks.", image: img("cars"), hero: img("cars-hero"), group: "vehicles" },
   { slug: "car-parts", name: "Car Parts", blurb: "Engines, interiors, wheels, brakes and body parts.", image: img("car-parts"), hero: img("cars-hero"), group: "parts" },
   { slug: "golf-cart-parts", name: "Golf Cart Parts", blurb: "Batteries, motors, seats, lights and more.", image: img("golf-cart-parts"), hero: img("golf-carts"), group: "parts" },
   { slug: "powersports-parts", name: "Powersports Parts", blurb: "OEM and performance parts for bikes and quads.", image: img("powersports-parts"), hero: img("motorcycles-hero"), group: "parts" },

@@ -241,3 +241,12 @@ Departs from live-site parity on purpose.
 
 - ✔ 2026-12-28 home rebuilt again against usedcars.com: slanted search card, 10 body-style tabs, card rails with page dots, price-limit rail, sell banner, brand grid with Show More, stacked featured slider, photo tips, popular searches with Show More. Checked at 390 / 768 / 1440. Open: brand logos.
 - ✔ 2026-12-29 hero is now a 3-slide crossfade slider (autoplay, arrows, dots, pause, no autoplay with reduced motion) with the search card fixed over it; road photo public domain (NPS) in `data/image-credits.json`; brand grid is name tiles.
+
+## All products on the site, mega menu, motion (2026-12-29)
+- ☑ Header: utility bar plus mega menu (Cars, Golf Carts, Powersports, Parts, All Products) with photo tiles, counts and featured items; mobile drawer and footer rebuilt on the same data (`src/lib/site-nav.ts`, `src/lib/showcase.ts`).
+- ☑ Home: category grid with counts, a showcase band per category, parts columns, extra hero slides.
+- ☑ Motion: `components/site/scroll-reveal.tsx` (left / right / up / down on scroll, all public pages) and a page fade in `(site)/template.tsx`. Off under reduced motion.
+- ☑ Golf Carts lists 250: the 191 from the store export plus 59 from the older cart catalog (brand "Whisper").
+- Checked on a local production build at 390 / 768 / 1024 / 1568: no horizontal overflow, no broken images, no console errors.
+- Photos: `public/media/` (530 MB, gitignored) copied from `../volta/media-small/public/media`. ☐ Upload it to the host with the deploy, or product photos will be missing there.
+- Not imported: 5 parts marked Draft in the export and 1 duplicate listing (`data/shop-import-report.md`).

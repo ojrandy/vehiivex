@@ -7,14 +7,19 @@ import { CarCard } from "@/components/cars/car-card";
 import { CarRail } from "@/components/cars/car-rail";
 import { CarSearch } from "@/components/cars/car-search";
 import { TopPicks } from "@/components/cars/top-picks";
+import { CategoryShowcase } from "@/components/home/category-showcase";
 import { HeroSlider } from "@/components/home/hero-slider";
+import { CategoryGrid } from "@/components/shop/category-grid";
+import { ShopCard } from "@/components/shop/shop-card";
 import { SITE_NAME } from "@/lib/brand";
 import { POPULAR_MAKES } from "@/lib/car-types";
 import { getCars, makesAndModels, type Car } from "@/lib/cars";
+import { findCategory } from "@/lib/shop-categories";
+import { getShowcase } from "@/lib/showcase";
 
 export const metadata: Metadata = {
-  title: `Used Cars for Sale | ${SITE_NAME}`,
-  description: "Search quality used cars, SUVs and trucks, ask about any vehicle and reserve it online.",
+  title: `Used Cars, Golf Carts, Powersports & Parts | ${SITE_NAME}`,
+  description: "Shop used cars, golf carts, electric and dirt bikes, ATVs, Banshees, go-karts, scooters and parts. Ask about any listing and reserve it online.",
   alternates: { canonical: "/" },
 };
 
@@ -24,6 +29,8 @@ const redLink = "inline-flex items-center gap-2 font-bold text-brand-red hover:u
 
 const HERO_SLIDES = [
   { image: "/images/home/hero-road.jpg", position: "50% 75%", title: "Find your next drive", text: "Quality used cars, SUVs and trucks, ready for the road.", href: "/cars-for-sale/", cta: "Shop all cars" },
+  { image: "/images/shop/golf-carts.jpg", position: "50% 60%", title: "Golf carts for every road", text: "New, used and lifted builds, limos and utility carts.", href: "/shop/golf-carts/", cta: "Shop golf carts" },
+  { image: "/images/shop/slide-electric.jpg", position: "50% 55%", title: "Built to ride", text: "Electric bikes, dirt bikes, ATVs, Banshees, go-karts and scooters.", href: "/shop/", cta: "Shop powersports" },
   { image: "/images/shop/slide-cars.jpg", position: "50% 65%", title: "Ready to sell your car?", text: "Tell us about it and we will get back to you with the next step.", href: "/sell-my-car/", cta: "Sell my car" },
   { image: "/images/shop/cars-hero.jpg", position: "50% 70%", title: "Seen one you like?", text: "Ask about any vehicle, or reserve it online in a few steps.", href: "/cars-for-sale/", cta: "View listings" },
 ];
@@ -33,6 +40,18 @@ const TIPS = [
   { label: "Buying", title: "Check the VIN, service records and open recalls before you commit", image: "/images/shop/car-parts.jpg" },
   { label: "Buying", title: "See it in daylight and test drive it on city streets and at speed", image: "/images/shop/cars-hero.jpg" },
 ];
+
+// [category, line under the name]
+const SHOWCASES: [string, string][] = [
+  ["golf-carts", "New and used carts, lifted builds, limos and utility carts."],
+  ["electric-bikes", "Sur-Ron, Talaria and E-Ride electric dirt bikes."],
+  ["dirt-bikes", "Motocross and trail bikes for every level."],
+  ["atvs-utvs", "Sport quads, kids ATVs and side-by-sides."],
+  ["banshees", "Two-stroke Yamaha Banshee sport quads."],
+  ["mini-bikes-go-karts", "Mini bikes, go-karts and mini jeeps."],
+  ["scooters", "City scooters for commuting, errands and weekend rides."],
+];
+const PART_CATEGORIES = ["car-parts", "golf-cart-parts", "powersports-parts"];
 
 const BODY_TABS: { label: string; match: (c: Car) => boolean }[] = [
   { label: "Sedans", match: (c) => c.body === "Sedan" },
@@ -125,7 +144,7 @@ function CarSection({ title, cars }: { title: string; cars: Car[] }) {
 }
 
 export default async function Home() {
-  const cars = await getCars();
+  const [cars, { counts, picks, total }] = await Promise.all([getCars(), getShowcase(4)]);
   const available = cars.filter((c) => c.availability !== "SOLD");
   const newest = [...available].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
   const drops = available.filter((c) => c.was != null).slice(0, 12);
@@ -133,7 +152,12 @@ export default async function Home() {
   const models = [...new Map(available.map((c) => [`${c.make} ${c.model}`, c])).values()];
   const deals = available.filter((c) => c.price != null && c.price <= 15000).slice(0, 12);
   // featured cars first
-  const picks = [...available].filter((c) => c.image).sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 10);
+  const carPicks = [...available].filter((c) => c.image).sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 10);
+
+  const showcases = SHOWCASES.flatMap(([slug, text], i) => {
+    const category = findCategory(slug);
+    return category && picks[slug]?.length ? [<CategoryShowcase key={slug} category={category} text={text} count={counts[slug]} products={picks[slug]} flip={i % 2 === 1} />] : [];
+  });
 
   return (
     <>
@@ -143,6 +167,14 @@ export default async function Home() {
           <CarSearch makes={makesAndModels(available)} />
         </div>
       </HeroSlider>
+
+      <section aria-labelledby="categories-heading" className={`${wrap} mt-16`}>
+        <h2 id="categories-heading" className={h2}>Shop {total} Listings by Category</h2>
+        <p className="mt-2 mb-6 text-dark" data-reveal="right">Cars come first, and there is much more: carts, bikes, quads, karts, scooters and parts.</p>
+        <CategoryGrid counts={counts} />
+      </section>
+
+      <CarSection title="Just Listed" cars={newest} />
 
       <section aria-labelledby="models-heading" className={`${wrap} mt-16`}>
         <h2 id="models-heading" className={h2}>Popular Models</h2>
@@ -166,16 +198,19 @@ export default async function Home() {
         </p>
       </section>
 
-      <CarSection title="Just Listed" cars={newest} />
+      {showcases.slice(0, 2)}
+
       <CarSection title="Recent Price Drops" cars={drops} />
+      {showcases.slice(2, 4)}
+
       <CarSection title="Great Deals Under $15,000" cars={deals} />
 
       <section aria-labelledby="sell-heading" className={`${wrap} mt-16`}>
         <div className="grid overflow-hidden border border-line bg-dark md:grid-cols-[2fr_3fr]">
-          <div className="relative min-h-[200px]">
+          <div data-reveal="left" className="relative min-h-[200px]">
             <Image src="/images/shop/cars-hero.jpg" alt="" fill sizes="(min-width: 768px) 470px, 100vw" className="object-cover" />
           </div>
-          <div className="flex flex-col items-center justify-center gap-5 px-6 py-9 text-center">
+          <div data-reveal="right" className="flex flex-col items-center justify-center gap-5 px-6 py-9 text-center">
             <h2 id="sell-heading" className="headline text-2xl leading-9 text-paper md:text-[28px]">
               Ready to <span className="slant inline-block bg-brand-red px-5">Sell your Car?</span>
               <br />
@@ -186,6 +221,30 @@ export default async function Home() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {showcases.slice(4)}
+
+      <section aria-labelledby="parts-heading" className={`${wrap} mt-16`}>
+        <h2 id="parts-heading" className={h2}>Parts &amp; Accessories</h2>
+        <div className="mt-6 grid gap-10 lg:grid-cols-3 lg:gap-5">
+          {PART_CATEGORIES.map((slug, i) => (
+            <div key={slug} data-reveal={["left", "up", "right"][i]}>
+              <div className="mb-3 flex items-baseline justify-between gap-3">
+                <h3 className="headline text-xl text-dark">{findCategory(slug)?.name}</h3>
+                <Link href={`/shop/${slug}/`} className={`${redLink} text-sm`}>All {counts[slug] ?? 0} <ChevronRight aria-hidden="true" className="size-4" /></Link>
+              </div>
+              <ul className="grid grid-cols-2 gap-3">
+                {(picks[slug] ?? []).slice(0, 2).map((p) => (
+                  <ShopCard key={p.slug} item={p} />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6">
+          <Link href="/golf-cart-accessories/" className={redLink}>Browse golf cart accessories <CircleArrowRight aria-hidden="true" className="size-4" /></Link>
+        </p>
       </section>
 
       <section aria-labelledby="brands-heading" className={`${wrap} mt-16`}>
@@ -201,10 +260,10 @@ export default async function Home() {
         </details>
       </section>
 
-      {picks.length > 0 && (
+      {carPicks.length > 0 && (
         <section aria-labelledby="picks-heading" className={`${wrap} mt-16`}>
           <h2 id="picks-heading" className={`${h2} mb-5`}>Featured Car List</h2>
-          <TopPicks cars={picks.map((c) => ({ slug: c.slug, name: c.name, image: c.image!, summary: c.summary }))} />
+          <TopPicks cars={carPicks.map((c) => ({ slug: c.slug, name: c.name, image: c.image!, summary: c.summary }))} />
           <p className="mt-6 text-center">
             <Link href="/cars-for-sale/" className={redLink}>See All Cars for Sale <CircleArrowRight aria-hidden="true" className="size-4" /></Link>
           </p>
@@ -235,7 +294,7 @@ export default async function Home() {
         <h2 id="searches-heading" className={h2}>Popular Searches</h2>
         <div className="mt-6 grid gap-10 md:grid-cols-3">
           {SEARCH_LISTS.map((list) => (
-            <div key={list.title}>
+            <div key={list.title} data-reveal="up">
               <h3 className="headline mb-3 text-xl text-dark">{list.title}</h3>
               <SearchLinks models={list.models} />
             </div>

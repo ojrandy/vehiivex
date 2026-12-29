@@ -242,27 +242,32 @@
    Parents must use overflow: clip (not hidden), or they become the scroll container. */
 @keyframes parallax-hero { to { transform: translate3d(0, 22%, 0); } }
 @keyframes parallax-band { from { transform: translate3d(0, -9%, 0); } to { transform: translate3d(0, 9%, 0); } }
-@keyframes reveal { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .parallax-hero { animation: parallax-hero linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
     /* the layer is taller than its box so the movement never shows an edge */
     .parallax-band { top: -12%; bottom: -12%; animation: parallax-band linear both; animation-timeline: view(); }
-    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
   }
 }
-/* Triggered entrance animations. <ScrollReveal> flips data-reveal from "wait" to "in" on scroll. */
+/* Entrance on load. Scroll entrances are in components/site/scroll-reveal.tsx. */
 @keyframes rise-in { from { opacity: 0; translate: 0 32px; } }
-@keyframes zoom-in-soft { from { opacity: 0; scale: 0.92; } }
+@keyframes slide-left { from { opacity: 0; translate: -48px 0; } }
+@keyframes slide-right { from { opacity: 0; translate: 48px 0; } }
+@keyframes drop-in { from { opacity: 0; translate: 0 -32px; } }
+@keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
+  /* opacity only: a transform here would break fixed elements inside the page */
+  .page-in { animation: fade-in 0.45s ease backwards; }
   /* cards of a newly selected series tab */
   .tab-panel li { animation: rise-in 0.5s ease backwards; }
-  [data-reveal="wait"] { opacity: 0; }
-  [data-reveal="in"] { animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-  [data-reveal="in"][data-effect="zoom"] { animation-name: zoom-in-soft; animation-duration: 1s; }
-  li[data-reveal="in"]:nth-child(4n + 2), .tab-panel li:nth-child(4n + 2) { animation-delay: 0.09s; }
-  li[data-reveal="in"]:nth-child(4n + 3), .tab-panel li:nth-child(4n + 3) { animation-delay: 0.18s; }
-  li[data-reveal="in"]:nth-child(4n), .tab-panel li:nth-child(4n) { animation-delay: 0.27s; }
+  .tab-panel li:nth-child(4n + 2) { animation-delay: 0.09s; }
+  .tab-panel li:nth-child(4n + 3) { animation-delay: 0.18s; }
+  .tab-panel li:nth-child(4n) { animation-delay: 0.27s; }
+  .enter-down { animation: drop-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .enter-up { animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards; }
+  .mega-in-left { animation: slide-left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .mega-in-up { animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s backwards; }
+  .mega-in-right { animation: slide-right 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards; }
 }
 /* Site logo: soft entrance on load, gentle lift on hover. */
 @keyframes logo-in { from { opacity: 0; scale: 0.9; translate: -12px 0; filter: blur(4px); } }
