@@ -9,6 +9,7 @@ import { clean } from "@/lib/sanitize";
 import type { ShopItem } from "@/lib/shop";
 import { CarCard } from "./car-card";
 import { CarRail } from "./car-rail";
+import { MakeLogo } from "./make-logo";
 
 const h2 = "headline text-2xl text-dark";
 
@@ -96,6 +97,7 @@ export async function CarDetail({ item }: { item: ShopItem }) {
 
         <div className="space-y-5 border border-line p-6">
           <div>
+            <MakeLogo make={car.make} className="mb-3 h-12 w-16" />
             <h1 className="headline text-[22px] leading-7 text-dark">{car.name}</h1>
             <p className="headline mt-3 text-[30px] leading-none text-dark">
               {car.price == null ? "Call for price" : money(car.price)}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fuel, Gauge, Settings2, TrendingDown } from "lucide-react";
 import type { Car } from "@/lib/cars";
 import { money } from "@/lib/catalog-types";
+import { MakeLogo } from "./make-logo";
 
 export function CarCard({ car, priority }: { car: Car; priority?: boolean }) {
   const href = `/product/${car.slug}/`;
@@ -28,9 +29,10 @@ export function CarCard({ car, priority }: { car: Car; priority?: boolean }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-base leading-5 font-bold text-dark">
+          <MakeLogo make={car.make} className="size-8" />
+          <h3 className="mr-auto text-base leading-5 font-bold text-dark">
             <Link href={href} className="hover:text-brand-red focus-visible:outline-2 focus-visible:outline-brand-red">
-              {car.year} {car.make} {car.model}
+              {car.year} {car.make} {car.model.replace(/-/g, "\u2011")}
             </Link>
           </h3>
           <p className="headline shrink-0 text-right text-lg leading-5 text-dark">

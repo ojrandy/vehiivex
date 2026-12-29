@@ -272,3 +272,6 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 - Decisions: chart colours are a validated five-colour set led by brand red; "Collected" means money paid on orders created in the period (orders carry no payment date).
 - ✔ Checked on a production build with sample data (throwaway database): sign-in and wrong password, presets, brush, filters, drill-down, table view, CSV, Ctrl+K; no sideways scroll at 390 / 768 / 1440; no console errors.
 - [ ] 6. partly done 2026-12-29: orders, payments and refunds policy approved by the owner and published at /returns-and-refunds/ (local DB, seed data, migration). Open: email setup, lawyer review, business name and governing law.
+
+## Car make logos (2026-12-29)
+- ✔ Manufacturer logos in `public/images/makes/` (source: filippofilip95/car-logos-dataset, trimmed) via `MakeLogo`: Popular Brands tiles, Popular Models, car cards, car detail. Checked at 390 / 768 / 1440 on a production build, no sideways scroll.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronDown, ChevronRight, CircleArrowRight } from "lucide-react";
 import { BodyTabs } from "@/components/cars/body-tabs";
 import { CarCard } from "@/components/cars/car-card";
+import { MakeLogo } from "@/components/cars/make-logo";
 import { CarRail } from "@/components/cars/car-rail";
 import { CarSearch } from "@/components/cars/car-search";
 import { TopPicks } from "@/components/cars/top-picks";
@@ -84,7 +85,8 @@ function MakeGrid({ makes }: { makes: string[] }) {
     <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
       {makes.map((make) => (
         <li key={make}>
-          <Link href={`/cars-for-sale/?make=${make}`} className="headline flex h-20 items-center justify-center border border-line bg-paper px-2 text-lg text-dark transition hover:border-brand-red hover:text-brand-red hover:shadow-card focus-visible:outline-2 focus-visible:outline-brand-red">
+          <Link href={`/cars-for-sale/?make=${make}`} className="headline flex h-28 flex-col items-center justify-center gap-2 border border-line bg-paper px-2 text-base text-dark transition hover:border-brand-red hover:text-brand-red hover:shadow-card focus-visible:outline-2 focus-visible:outline-brand-red">
+            <MakeLogo make={make} className="h-12 w-24" />
             {make}
           </Link>
         </li>
@@ -117,6 +119,7 @@ function ModelGrid({ cars }: { cars: Car[] }) {
               {c.image && <Image src={c.image} alt="" fill sizes="(min-width: 1024px) 225px, 50vw" className="object-cover" />}
             </span>
             <span className="flex min-h-[72px] items-center gap-2 px-3 text-base font-bold text-dark group-hover:text-brand-red">
+              <MakeLogo make={c.make} className="size-8" />
               {c.make} {c.model}
               <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center rounded-full bg-dark text-paper group-hover:bg-brand-red">
                 <ChevronRight className="size-3" />
