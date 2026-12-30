@@ -7,6 +7,10 @@ export type CarAttrs = {
   transmission?: string;
   drivetrain?: string;
   color?: string;
+  /** Affiliate partner listing: shown with credit, sold by the partner, never orderable here. */
+  source?: string;
+  sourceUrl?: string;
+  currency?: "USD" | "GBP";
 };
 
 export const BODY_TYPES = ["Sedan", "SUV", "Truck", "Hatchback", "Coupe", "Convertible", "Van", "Wagon"] as const;

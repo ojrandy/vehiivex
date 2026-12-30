@@ -22,8 +22,8 @@ export function ShopCard({ item, reveal }: { item: ShopCardData; reveal?: boolea
           </Link>
         </h3>
         <p className="mt-auto pt-3 font-price text-lg font-bold md:text-xl">
-          {item.price == null ? "Call for price" : money(item.price)}
-          {item.was != null && <s className="ml-2 text-sm font-normal text-card-muted">{money(item.was)}</s>}
+          {item.price == null ? "Call for price" : money(item.price, item.currency)}
+          {item.was != null && <s className="ml-2 text-sm font-normal text-card-muted">{money(item.was, item.currency)}</s>}
         </p>
       </div>
     </li>

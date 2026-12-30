@@ -72,7 +72,7 @@ export type CatalogProduct = {
   availability: "AVAILABLE" | "RESERVED" | "SOLD";
 };
 
-export const money = (n: number | null | undefined) => (n == null ? "" : `$${n.toLocaleString("en-US")}`);
+export const money = (n: number | null | undefined, currency?: "USD" | "GBP") => (n == null ? "" : `${currency === "GBP" ? "£" : "$"}${n.toLocaleString("en-US")}`);
 
 /** Selection state: group key -> selected choice labels */
 export type Selection = Record<string, string[]>;

@@ -39,7 +39,8 @@ export async function CarDetail({ item }: { item: ShopItem }) {
     image: car.images.map((i) => i.url),
     description: car.summary,
     url: `/product/${car.slug}/`,
-    ...(car.price != null && { offers: { "@type": "Offer", priceCurrency: "USD", price: car.price, availability: car.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/SoldOut" } }),
+    itemCondition: "https://schema.org/UsedCondition",
+    ...(car.price != null && { offers: { "@type": "Offer", priceCurrency: car.currency ?? "USD", price: car.price, ...(car.sourceUrl && { url: car.sourceUrl }), availability: car.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/SoldOut" } }),
   };
 
   return (
@@ -71,7 +72,7 @@ export async function CarDetail({ item }: { item: ShopItem }) {
           </ul>
 
           <nav aria-label="Car details" className="mt-10 flex gap-8 overflow-x-auto border-b border-line text-base">
-            {[["#overview", "Overview"], ["#description", "Description"], ["#enquire", "Check Availability"]].map(([to, label]) => (
+            {[["#overview", "Overview"], ...(item.body ? [["#description", "Description"]] : []), ["#enquire", "Check Availability"]].map(([to, label]) => (
               <a key={to} href={to} className="border-b-4 border-transparent pb-3 whitespace-nowrap text-dark hover:border-brand-red">{label}</a>
             ))}
           </nav>
@@ -81,9 +82,9 @@ export async function CarDetail({ item }: { item: ShopItem }) {
             <p className="mt-3 leading-7">{car.summary}</p>
           </section>
 
-          {car.body && car.price != null && (
+          {car.price != null && (
             <p className="mt-6 border border-line bg-panel p-5 text-sm leading-6">
-              Price shown is for the vehicle. Ask us about taxes, registration and delivery before you reserve.
+              {car.source ? `Price and availability are set by ${car.source} and its seller, and may have changed. Check them there before you decide.` : "Price shown is for the vehicle. Ask us about taxes, registration and delivery before you reserve."}
             </p>
           )}
 
@@ -100,17 +101,29 @@ export async function CarDetail({ item }: { item: ShopItem }) {
             <MakeLogo make={car.make} className="mb-3 h-12 w-16" />
             <h1 className="headline text-[22px] leading-7 text-dark">{car.name}</h1>
             <p className="headline mt-3 text-[30px] leading-none text-dark">
-              {car.price == null ? "Call for price" : money(car.price)}
-              {car.was != null && <s className="ml-3 text-base font-medium text-muted-ink">{money(car.was)}</s>}
+              {car.price == null ? "Call for price" : money(car.price, car.currency)}
+              {car.was != null && <s className="ml-3 text-base font-medium text-muted-ink">{money(car.was, car.currency)}</s>}
             </p>
           </div>
-          {car.price != null && <AddToCart slug={car.slug} name={car.name} image={car.image} price={car.price} oneOff={car.oneOff} availability={car.availability} className="w-full" />}
-          <section id="enquire" aria-labelledby="enquire-h" className="scroll-mt-24 border-t border-line pt-5">
-            <h2 id="enquire-h" className="text-lg font-bold text-dark">Request Information</h2>
-            <div className="[&>div]:mt-3">
-              <SiteForm kind="quote" defaults={{ interest: car.name, message: `I'd like to know if the ${car.name} is still available.` }} />
-            </div>
-          </section>
+          {car.source && car.sourceUrl ? (
+            <section id="enquire" aria-labelledby="enquire-h" className="scroll-mt-24 border-t border-line pt-5">
+              <h2 id="enquire-h" className="text-lg font-bold text-dark">Sold through {car.source}</h2>
+              <a href={car.sourceUrl} target="_blank" rel="sponsored nofollow noopener" className="mt-3 flex min-h-12 items-center justify-center rounded-sm bg-brand-red px-4 text-sm font-bold text-paper uppercase hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
+                View this car on {car.source}
+              </a>
+              <p className="mt-3 text-sm leading-6 text-muted-ink">Affiliate listing: we may earn a commission if you use this link.</p>
+            </section>
+          ) : (
+            <>
+              {car.price != null && <AddToCart slug={car.slug} name={car.name} image={car.image} price={car.price} oneOff={car.oneOff} availability={car.availability} className="w-full" />}
+              <section id="enquire" aria-labelledby="enquire-h" className="scroll-mt-24 border-t border-line pt-5">
+                <h2 id="enquire-h" className="text-lg font-bold text-dark">Request Information</h2>
+                <div className="[&>div]:mt-3">
+                  <SiteForm kind="quote" defaults={{ interest: car.name, message: `I'd like to know if the ${car.name} is still available.` }} />
+                </div>
+              </section>
+            </>
+          )}
         </div>
       </div>
 

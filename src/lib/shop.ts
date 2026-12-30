@@ -4,9 +4,10 @@ import type { CarAttrs } from "./car-types";
 import { getProducts } from "./catalog";
 import baseJson from "../../data/shop-products.json";
 import extraJson from "../../data/shop-extra.json";
+import partnerJson from "../../data/partner-cars.json";
 
-/** Store exports plus the hand-written scooter and car listings. */
-const itemsJson: typeof baseJson = [...baseJson, ...extraJson] as typeof baseJson;
+/** Store exports, the hand-written scooter and car listings, and the affiliate partners' cars. */
+const itemsJson = [...baseJson, ...extraJson, ...partnerJson] as typeof baseJson;
 
 /**
  * Multi-category shop products (category kind SHOP). The database is the source of truth; the import
@@ -22,6 +23,7 @@ export type ShopCardData = {
   image: string | null;
   featured: boolean;
   date: string;
+  currency?: CarAttrs["currency"];
 };
 export type ShopItem = ShopCardData & { images: { url: string; alt: string }[]; summary: string; body: string; oneOff: boolean; availability: "AVAILABLE" | "RESERVED" | "SOLD"; car?: CarAttrs };
 
@@ -45,7 +47,7 @@ const fromJson = (j: (typeof itemsJson)[number]): ShopItem => ({
   car: (j as { car?: CarAttrs }).car,
 });
 
-const card = ({ slug, name, category, brand, price, was, image, featured, date }: ShopItem): ShopCardData => ({ slug, name, category, brand, price, was, image, featured, date });
+const card = ({ slug, name, category, brand, price, was, image, featured, date, car }: ShopItem): ShopCardData => ({ slug, name, category, brand, price, was, image, featured, date, currency: car?.currency });
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function fromRow(r: any): ShopItem {

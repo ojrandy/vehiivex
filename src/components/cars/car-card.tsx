@@ -36,8 +36,8 @@ export function CarCard({ car, priority }: { car: Car; priority?: boolean }) {
             </Link>
           </h3>
           <p className="headline shrink-0 text-right text-lg leading-5 text-dark">
-            {car.price == null ? "Call" : money(car.price)}
-            {car.was != null && <s className="mt-1 block text-xs font-medium text-muted-ink">{money(car.was)}</s>}
+            {car.price == null ? "Call" : money(car.price, car.currency)}
+            {car.was != null && <s className="mt-1 block text-xs font-medium text-muted-ink">{money(car.was, car.currency)}</s>}
           </p>
         </div>
         {car.body && <p className="mt-2 text-sm text-muted-ink">{car.body}</p>}
@@ -51,11 +51,11 @@ export function CarCard({ car, priority }: { car: Car; priority?: boolean }) {
         </ul>
         <div className="mt-auto pt-5">
           <Link
-            href={`${href}#enquire`}
-            aria-label={`Request info about the ${car.name}`}
+            href={car.source ? href : `${href}#enquire`}
+            aria-label={`${car.source ? "View details of" : "Request info about"} the ${car.name}`}
             className="flex min-h-[38px] items-center justify-center rounded-sm border border-brand-red text-sm font-bold text-brand-red uppercase transition-colors hover:bg-brand-red hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
           >
-            Request info
+            {car.source ? "View details" : "Request info"}
           </Link>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use server";
 
+import type { CarAttrs } from "@/lib/car-types";
 import { revalidatePath } from "next/cache";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
@@ -39,8 +40,10 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
   try {
     if (id) {
       const old = await db.product.findUnique({ where: { id }, select: { specs: true } });
-      const specs = (old?.specs ?? {}) as { shop?: object };
-      const row = await db.product.update({ where: { id }, data: { ...data, specs: { ...specs, shop: { ...specs.shop, car } } }, select: { slug: true } });
+      const specs = (old?.specs ?? {}) as { shop?: { car?: CarAttrs } };
+      // the form has no affiliate fields: keep them, or a partner car would become orderable
+      const { source, sourceUrl, currency } = specs.shop?.car ?? {};
+      const row = await db.product.update({ where: { id }, data: { ...data, specs: { ...specs, shop: { ...specs.shop, car: { ...car, ...(source && { source, sourceUrl, currency }) } } } }, select: { slug: true } });
       target = row.slug;
     } else {
       if (!slug) return { status: "error", message: "Please check the highlighted fields.", fields: { slug: "Enter a slug" } };

@@ -151,7 +151,7 @@ function CarSection({ title, cars }: { title: string; cars: Car[] }) {
 export default async function Home() {
   const [cars, { counts, picks, total }] = await Promise.all([getCars(), getShowcase(4)]);
   const available = cars.filter((c) => c.availability !== "SOLD");
-  const newest = [...available].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
+  const newest = [...available].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)) || b.date.localeCompare(a.date)).slice(0, 12);
   const drops = available.filter((c) => c.was != null).slice(0, 12);
   // one card per model
   const models = [...new Map(available.map((c) => [`${c.make} ${c.model}`, c])).values()];

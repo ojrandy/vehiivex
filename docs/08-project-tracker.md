@@ -281,3 +281,15 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 - ☑ Tested on a production build with a throwaway database: order to delivered, order status follows, 390 / 768 / 1440 without sideways scroll, no console errors, no email or address in the public page. Position maths checked by script.
 - ☑ Live place lookup, road routes and satellite tiles checked from the admin form to the customer page. ☐ Emails (no mail keys). ☐ Run `npx prisma migrate deploy` on the host database.
 - Decisions: updates posted by office staff; website and offline sales; domestic and export; no live GPS in this version.
+
+## 2026-12-30: affiliate partner cars (UsedCars.com up to 250, Autotrader up to 100)
+- ☑ Import: `data/feeds/` → `node scripts/import-feed.mjs` → `data/partner-cars.json` → `npm run seed` (see `data/feeds/README.md`). Cars gone from a feed are marked SOLD.
+- ☑ Partner cars are credited, link out (rel="sponsored"), show an affiliate notice, and cannot be added to cart or ordered (checked on the server).
+- ☑ SEO: own title and meta description built from the car's facts; Car JSON-LD with the right currency. Checked with one made-up car on a production build; not compared visually at 390/768/1440.
+- ☐ Waiting on the partners' feed files and affiliate links. No listings or photos were scraped: Autotrader's terms (13 Oct 2026) require express written permission to put its content on another site.
+- ☐ Decide before launch: price filter and sort compare USD and GBP numbers as they are.
+- ☐ Partner description text is shown as supplied, so it duplicates the partner's page; add our own copy to the listings that matter for search.
+- 2026-12-30 update: UsedCars.com file loaded (supplied by the project owner): 250 cars, 249 with a photo, linked from the image hosts named in the file (219 on images.autotrader.com). Loaded in the local DB only. Autotrader UK file still missing.
+- ☐ Confirm the right to show those photos; replace the plain listing links with affiliate tracking links; run `npm run seed` against the live DB.
+
+- ✔ 2026-12-30 Fix: cars with no body style showed their description HTML as the body style (cards, detail, JSON-LD). `toCar` no longer carries the description into `body`. Checked in built HTML of home, cars-for-sale and two car pages; no visual check.

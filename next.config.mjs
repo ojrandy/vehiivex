@@ -1,7 +1,20 @@
 // Plain JS on purpose: the cPanel host cannot compile TypeScript configs. Node strips the types from redirects.ts.
+import { readFileSync } from "node:fs";
 import { REDIRECTS } from "./src/lib/redirects.ts";
 
 const isDev = process.env.NODE_ENV !== "production";
+
+// Affiliate car photos are served from the partners' image hosts. The known ones are listed so a running server
+// has them; hosts new in a later feed are picked up from the imported file at the next start.
+const feedHosts = JSON.parse(readFileSync(new URL("./data/partner-cars.json", import.meta.url), "utf8")).flatMap((c) => c.images.map((i) => new URL(i.url).hostname));
+const partnerHosts = [...new Set([
+  "images.autotrader.com",
+  "cdnrs.inventoryrsc.com",
+  "cdn.inventoryrsc.com",
+  "audisotckimages.inventoryrsc.com",
+  "listings-prod.tcimg.net",
+  ...feedHosts,
+])];
 
 /**
  * CSP. Next inlines small hydration scripts, so script-src needs 'unsafe-inline' (a nonce would make every page dynamic,
@@ -15,7 +28,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${SS}${isDev ? " 'unsafe-eval'" : ""}`,
   `style-src 'self' 'unsafe-inline' ${SS}`,
-  `img-src 'self' data: blob: ${SS} https://*.public.blob.vercel-storage.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com https://i.ytimg.com`,
+  `img-src 'self' data: blob: ${SS} https://*.public.blob.vercel-storage.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com https://i.ytimg.com ${partnerHosts.map((h) => `https://${h}`).join(" ")}`,
   `font-src 'self' data: ${SS}`,
   `connect-src 'self' ${SS} ${SS_WS}` + (isDev ? " ws:" : ""),
   `frame-src https://www.youtube-nocookie.com https://www.youtube.com ${SS}`,
@@ -44,7 +57,7 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+    remotePatterns: ["*.public.blob.vercel-storage.com", ...partnerHosts].map((hostname) => ({ protocol: "https", hostname })),
   },
   cacheComponents: true,
   partialPrefetching: true,

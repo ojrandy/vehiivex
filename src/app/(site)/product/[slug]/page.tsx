@@ -35,7 +35,8 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
     const item = await getShopItem(slug);
     if (!item) return {};
     const description = item.summary.slice(0, 160) || undefined;
-    return { title: item.name, description, alternates: { canonical: `/product/${item.slug}/` }, openGraph: { title: item.name, description, images: item.image ? [item.image] : undefined } };
+    const title = item.category === "cars" ? `Used ${item.name} for Sale` : item.name;
+    return { title, description, alternates: { canonical: `/product/${item.slug}/` }, openGraph: { title, description, images: item.image ? [item.image] : undefined } };
   }
   return {
     title: p.seo.title,

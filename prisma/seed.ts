@@ -224,6 +224,32 @@ async function main() {
   else await db.product.createMany({ data: shopRows, skipDuplicates: true });
   report.push(`shop products: ${shopRows.length}`);
 
+  // ── affiliate partners' cars (data/partner-cars.json, built by scripts/import-feed.mjs). The feed wins on
+  // price and text every run; `published` stays as staff set it. A car gone from its partner's feed is SOLD.
+  const partnerRows = read<RawShop[]>("partner-cars.json").map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    brand: p.brand,
+    condition: "Pre-Owned",
+    categoryId: shopId.get("cars")!,
+    factoryPrice: p.price,
+    description: p.body,
+    specs: { shop: { summary: p.summary, featured: p.featured, date: p.date, car: p.car }, categories: ["cars"] },
+    images: p.images,
+    oneOff: true,
+    availability: "AVAILABLE" as const,
+  }));
+  for (const data of partnerRows) await db.product.upsert({ where: { slug: data.slug }, update: data, create: data });
+  const inFeed = new Set(partnerRows.map((r) => r.slug));
+  const feeds = new Set(partnerRows.map((r) => r.specs.shop.car?.source));
+  const listed = await db.product.findMany({ where: { categoryId: shopId.get("cars")! }, select: { id: true, slug: true, specs: true } });
+  const gone = listed.filter((r) => {
+    const source = (r.specs as { shop?: { car?: { source?: string } } } | null)?.shop?.car?.source;
+    return source && feeds.has(source) && !inFeed.has(r.slug);
+  });
+  await db.product.updateMany({ where: { id: { in: gone.map((r) => r.id) } }, data: { availability: "SOLD" } });
+  report.push(`partner cars: ${partnerRows.length} listed, ${gone.length} marked sold`);
+
   // ── home links that point at a product we do not have
   const have = new Set(products.map((p) => p.slug));
   const dangling = [...card.keys()].filter((s) => !have.has(s));
