@@ -57,7 +57,7 @@ export function toListing(key, row, date) {
   const money = `${partner.currency === "GBP" ? "£" : "$"}${price.toLocaleString("en-US")}`;
   const miles = car.mileage != null ? ` with ${car.mileage.toLocaleString("en-US")} miles` : "";
   const traits = [car.color, car.transmission?.toLowerCase(), car.fuel?.toLowerCase(), car.body && (car.body === "SUV" ? car.body : car.body.toLowerCase())].filter(Boolean).join(", ");
-  const summary = `Used ${name} for sale at ${money}${miles}.${traits ? ` ${traits[0].toUpperCase()}${traits.slice(1)}.` : ""} Listed by ${partner.name}.`;
+  const summary = `Used ${name} for sale at ${money}${miles}.${traits ? ` ${traits[0].toUpperCase()}${traits.slice(1)}.` : ""}`;
 
   // No description in the feed: list the facts it does give, in our own words.
   const facts = [

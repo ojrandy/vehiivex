@@ -33,7 +33,7 @@ async function priceLines(lines: { slug: string; quantity: number; selection: Re
     const product = row ? await getProduct(l.slug) : undefined;
     const item = row && !product ? await getShopItem(l.slug) : null;
     if (!row || (!product && !item)) return "An item in your cart is no longer available. Remove it and try again.";
-    if (item?.car?.source) return `${row.name} is sold by ${item.car.source} and cannot be ordered here.`;
+    if (item?.car?.source) return `${row.name} cannot be ordered online. Please ask us for a quote.`;
     if (row.oneOff && (row.availability !== "AVAILABLE" || singles.has(row.id))) return `${row.name} is no longer available.`;
     if (row.oneOff) singles.add(row.id);
 

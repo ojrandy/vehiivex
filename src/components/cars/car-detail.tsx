@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Car as CarIcon, Cog, Fuel, Gauge, Palette, Settings2 } from "lucide-react";
+import { SITE_EMAIL } from "@/lib/brand";
+import { Car as CarIcon, Cog, Fuel, Gauge, Palette, Phone, Settings2 } from "lucide-react";
 import { AddToCart } from "@/components/cart/add-to-cart";
 import { SiteForm } from "@/components/forms/site-form";
 import { ProductGallery } from "@/components/product/product-gallery";
@@ -40,92 +41,81 @@ export async function CarDetail({ item }: { item: ShopItem }) {
     description: car.summary,
     url: `/product/${car.slug}/`,
     itemCondition: "https://schema.org/UsedCondition",
-    ...(car.price != null && { offers: { "@type": "Offer", priceCurrency: car.currency ?? "USD", price: car.price, ...(car.sourceUrl && { url: car.sourceUrl }), availability: car.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/SoldOut" } }),
+    ...(car.price != null && { offers: { "@type": "Offer", priceCurrency: car.currency ?? "USD", price: car.price, availability: car.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/SoldOut" } }),
   };
 
+  // Partner listings are not our stock: enquiry only, never the cart (the order action refuses them too).
+  const quoteOnly = Boolean(car.source);
+  const link = "hover:text-brand-red hover:underline";
+  const outline = "inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-ink px-6 font-bold whitespace-nowrap hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
+
   return (
-    <div className="mx-auto max-w-[1218px] px-4 pb-16 sm:px-6">
+    <div className="mx-auto max-w-[1201px] px-5 pb-16 md:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav aria-label="Breadcrumb" className="flex flex-wrap gap-x-3 py-5 text-[13px] text-muted-ink">
-        <Link href="/" className="hover:text-brand-red">Home</Link>
-        <span aria-hidden="true">›</span>
-        <Link href="/cars-for-sale/" className="hover:text-brand-red">Used Cars</Link>
-        <span aria-hidden="true">›</span>
-        <span aria-current="page" className="font-bold text-dark">Used {car.name}</span>
+      <nav aria-label="Breadcrumb" className="py-6 text-sm text-label-muted">
+        <Link href="/" className={link}>Home</Link>
+        {" / "}
+        <Link href="/cars-for-sale/" className={link}>Used Cars</Link>
+        {" / "}
+        <span aria-current="page">{car.name}</span>
       </nav>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="min-w-0">
-          <div className="car-photo">
-            {car.images.length > 0 ? <ProductGallery images={car.images} name={car.name} /> : <div className="aspect-[4/3]" />}
-          </div>
-
-          <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {specs.map((s) => (
-              <li key={s.label} className="flex items-center gap-3 text-sm text-dark">
-                <s.icon aria-hidden="true" className="size-4 shrink-0" />
-                <span>{s.label}</span>
-                <span aria-hidden="true" className="flex-1 border-b border-dotted border-line" />
-                <span className="slant bg-dark px-5 py-1 font-bold text-paper">{s.value}</span>
-              </li>
-            ))}
-          </ul>
-
-          <nav aria-label="Car details" className="mt-10 flex gap-8 overflow-x-auto border-b border-line text-base">
-            {[["#overview", "Overview"], ...(item.body ? [["#description", "Description"]] : []), ["#enquire", "Check Availability"]].map(([to, label]) => (
-              <a key={to} href={to} className="border-b-4 border-transparent pb-3 whitespace-nowrap text-dark hover:border-brand-red">{label}</a>
-            ))}
-          </nav>
-
-          <section id="overview" aria-labelledby="overview-h" className="mt-8 scroll-mt-24">
-            <h2 id="overview-h" className={h2}>Overview</h2>
-            <p className="mt-3 leading-7">{car.summary}</p>
-          </section>
-
-          {car.price != null && (
-            <p className="mt-6 border border-line bg-panel p-5 text-sm leading-6">
-              {car.source ? `Price and availability are set by ${car.source} and its seller, and may have changed. Check them there before you decide.` : "Price shown is for the vehicle. Ask us about taxes, registration and delivery before you reserve."}
-            </p>
-          )}
-
-          {item.body && (
-            <section id="description" aria-labelledby="description-h" className="mt-10 scroll-mt-24">
-              <h2 id="description-h" className={`${h2} mb-3`}>Description</h2>
-              <div className="rich [&_h2]:!hidden" dangerouslySetInnerHTML={{ __html: clean(item.body) }} />
-            </section>
-          )}
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_480px]">
+        <div className="car-photo min-w-0 self-start">
+          {car.images.length > 0 ? <ProductGallery images={car.images} name={car.name} /> : <div className="aspect-[4/3]" />}
         </div>
-
-        <div className="space-y-5 border border-line p-6">
-          <div>
-            <MakeLogo make={car.make} className="mb-3 h-12 w-16" />
-            <h1 className="headline text-[22px] leading-7 text-dark">{car.name}</h1>
-            <p className="headline mt-3 text-[30px] leading-none text-dark">
-              {car.price == null ? "Call for price" : money(car.price, car.currency)}
-              {car.was != null && <s className="ml-3 text-base font-medium text-muted-ink">{money(car.was, car.currency)}</s>}
-            </p>
+        <div>
+          <div className="flex items-center gap-3">
+            <MakeLogo make={car.make} className="h-9 w-12" />
+            <p className="text-sm font-semibold tracking-wide text-brand-red uppercase">{car.make}</p>
           </div>
-          {car.source && car.sourceUrl ? (
-            <section id="enquire" aria-labelledby="enquire-h" className="scroll-mt-24 border-t border-line pt-5">
-              <h2 id="enquire-h" className="text-lg font-bold text-dark">Sold through {car.source}</h2>
-              <a href={car.sourceUrl} target="_blank" rel="sponsored nofollow noopener" className="mt-3 flex min-h-12 items-center justify-center rounded-sm bg-brand-red px-4 text-sm font-bold text-paper uppercase hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
-                View this car on {car.source}
-              </a>
-              <p className="mt-3 text-sm leading-6 text-muted-ink">Affiliate listing: we may earn a commission if you use this link.</p>
-            </section>
-          ) : (
-            <>
-              {car.price != null && <AddToCart slug={car.slug} name={car.name} image={car.image} price={car.price} oneOff={car.oneOff} availability={car.availability} className="w-full" />}
-              <section id="enquire" aria-labelledby="enquire-h" className="scroll-mt-24 border-t border-line pt-5">
-                <h2 id="enquire-h" className="text-lg font-bold text-dark">Request Information</h2>
-                <div className="[&>div]:mt-3">
-                  <SiteForm kind="quote" defaults={{ interest: car.name, message: `I'd like to know if the ${car.name} is still available.` }} />
-                </div>
-              </section>
-            </>
-          )}
+          <h1 className="mt-1 text-[28px] leading-[1.25] font-bold md:text-[34px]">{car.name}</h1>
+          <p className="mt-4 font-price text-[36px] leading-none font-bold">
+            {car.price == null ? "Call for price" : money(car.price, car.currency)}
+            {car.was != null && <s className="ml-3 text-xl font-normal text-card-muted">{money(car.was, car.currency)}</s>}
+          </p>
+          {car.summary && <p className="copy mt-4 text-base leading-6 text-charcoal">{car.summary}</p>}
+          <div className="mt-6 flex flex-wrap gap-3">
+            {!quoteOnly && car.price != null && <AddToCart slug={car.slug} name={car.name} image={car.image} price={car.price} oneOff={car.oneOff} availability={car.availability} className="flex-1" />}
+            <a href="#enquire" className={`${outline} uppercase`}>Get a quote</a>
+            <a href={`mailto:${SITE_EMAIL}`} className={outline}>
+              <Phone aria-hidden className="size-4" />
+              Email us
+            </a>
+          </div>
         </div>
       </div>
+
+      <section aria-labelledby="overview-h" className="mt-14 max-w-[860px]">
+        <h2 id="overview-h" className={h2}>Overview</h2>
+        <ul className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          {specs.map((s) => (
+            <li key={s.label} className="flex items-center gap-3 text-sm text-dark">
+              <s.icon aria-hidden="true" className="size-4 shrink-0" />
+              <span>{s.label}</span>
+              <span aria-hidden="true" className="flex-1 border-b border-dotted border-line" />
+              <span className="slant bg-dark px-5 py-1 font-bold text-paper">{s.value}</span>
+            </li>
+          ))}
+        </ul>
+        {car.price != null && (
+          <p className="mt-6 border border-line bg-panel p-5 text-sm leading-6">
+            {quoteOnly ? "Availability and price are confirmed with you before any payment." : "Price shown is for the vehicle. Ask us about taxes, registration and delivery before you reserve."}
+          </p>
+        )}
+      </section>
+
+      {item.body && (
+        <section aria-labelledby="description-h" className="mt-14 max-w-[860px]">
+          <h2 id="description-h" className={`${h2} mb-3`}>Description</h2>
+          <div className="rich [&_h2]:!hidden" dangerouslySetInnerHTML={{ __html: clean(item.body) }} />
+        </section>
+      )}
+
+      <section id="enquire" aria-labelledby="enquire-h" className="mt-14 max-w-[860px] scroll-mt-28">
+        <h2 id="enquire-h" className={h2}>Ask about this car</h2>
+        <SiteForm kind="quote" defaults={{ interest: car.name.slice(0, 200), message: `I'd like to know if the ${car.name} is still available.` }} />
+      </section>
 
       {similar.length > 0 && (
         <section aria-labelledby="similar-h" className="mt-16">

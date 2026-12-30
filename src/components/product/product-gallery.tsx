@@ -23,7 +23,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
         <Image
           key={images[i].url}
           src={images[i].url}
-          alt={images[i].alt || `${name} golf cart photo ${i + 1}`}
+          alt={images[i].alt || `${name} photo ${i + 1}`}
           fill
           priority={i === 0}
           sizes="(min-width: 1024px) 600px, 100vw"

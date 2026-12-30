@@ -51,11 +51,11 @@ export function CarCard({ car, priority }: { car: Car; priority?: boolean }) {
         </ul>
         <div className="mt-auto pt-5">
           <Link
-            href={car.source ? href : `${href}#enquire`}
-            aria-label={`${car.source ? "View details of" : "Request info about"} the ${car.name}`}
+            href={`${href}#enquire`}
+            aria-label={`${car.source ? "Get a quote for" : "Request info about"} the ${car.name}`}
             className="flex min-h-[38px] items-center justify-center rounded-sm border border-brand-red text-sm font-bold text-brand-red uppercase transition-colors hover:bg-brand-red hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
           >
-            {car.source ? "View details" : "Request info"}
+            {car.source ? "Get a quote" : "Request info"}
           </Link>
         </div>
       </div>

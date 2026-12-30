@@ -293,3 +293,6 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 - ☐ Confirm the right to show those photos; replace the plain listing links with affiliate tracking links; run `npm run seed` against the live DB.
 
 - ✔ 2026-12-30 Fix: cars with no body style showed their description HTML as the body style (cards, detail, JSON-LD). `toCar` no longer carries the description into `body`. Checked in built HTML of home, cars-for-sale and two car pages; no visual check.
+
+- ✔ 2026-12-30 Car detail page now uses the golf cart product layout (gallery left; make, title, price, summary, Add to cart / Get a quote / Email us right). Partner cars show their link button instead of cart and quote. Lint and build pass; checked in Chrome at desktop width only, not 390/768.
+- ✔ 2026-12-30 Partner cars are quote-only: "Get a quote" + "Email us", no link out, affiliate notice or "UsedCars.com" text. Ordering stays blocked for them (car.source kept internally). Updated in data file and local DBs; live DB still needs the seed. Checked served HTML; no visual check.
