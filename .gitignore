@@ -47,3 +47,6 @@ next-env.d.ts
 
 # crawled media (~700 MB): local only until object storage is chosen
 /public/media/
+
+# local tool state
+/graphify-out/cache/hook_sessions/

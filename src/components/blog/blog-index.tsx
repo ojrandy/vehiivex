@@ -45,7 +45,7 @@ export async function BlogIndex({ page }: { page: number }) {
             </Link>
           )}
           {page > 1 && <Link href={href(page - 1)} className="text-brand-red">Newer articles</Link>}
-          <a href="#main" className="text-brand-red">Back to top</a>
+          <a href="#main" className="text-brand-red-dark">Back to top</a>
         </nav>
       </div>
     </>

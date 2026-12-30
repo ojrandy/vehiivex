@@ -1,5 +1,6 @@
 import "server-only";
 import sanitize from "sanitize-html";
+import { fixHref } from "./seo";
 
 /** Allow-list for crawled / editor HTML (CLAUDE.md rule 9). No scripts, iframes, forms, inline styles or event handlers. */
 const options: sanitize.IOptions = {
@@ -17,8 +18,11 @@ const options: sanitize.IOptions = {
   allowedSchemesByTag: { img: ["http", "https"] },
   transformTags: {
     a: (tag, attribs) => {
-      const external = /^https?:\/\//.test(attribs.href ?? "");
-      return { tagName: "a", attribs: external ? { ...attribs, rel: "noopener noreferrer" } : attribs };
+      const { href, ...others } = attribs;
+      const next = href === undefined ? undefined : fixHref(href);
+      const out: sanitize.Attributes = next ? { ...others, href: next } : others;
+      if (/^https?:\/\//.test(next ?? "")) out.rel = "noopener noreferrer";
+      return { tagName: "a", attribs: out };
     },
   },
 };

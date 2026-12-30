@@ -1,7 +1,10 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BlogLinks } from "@/components/blog/blog-links";
 import { CarDetail } from "@/components/cars/car-detail";
 import { VideoLoader } from "@/components/home/video-loader";
 import { Pill } from "@/components/home/pill";
@@ -11,7 +14,8 @@ import { ProductTabs } from "@/components/product/product-tabs";
 import { ShopProduct } from "@/components/shop/shop-product";
 import { getProduct, getProducts } from "@/lib/catalog";
 import type { CatalogProduct } from "@/lib/catalog-types";
-import { getShopCards, getShopItem } from "@/lib/shop";
+import { getShopItem } from "@/lib/shop";
+import { fixLinks, OG_IMAGE, seoDescription, seoTitle } from "@/lib/seo";
 
 export async function generateStaticParams() {
   // Only the golf carts are prerendered; the ~800 shop items render on first visit and are then cached (keeps the deploy small).
@@ -28,22 +32,35 @@ const videoId = (u: string) => {
   }
 };
 
+/** Spec sheets hosted by us are only linked when the file is really there. */
+const sheetExists = (url: string) => !url.startsWith("/") || (!url.startsWith("/wp-") && existsSync(path.join(/* turbopackIgnore: true */ process.cwd(), "public", url)));
+
+/** Units of the same model share a title; the stock or VIN ending keeps each one unique. */
+const unit = (slug: string) => {
+  const tail = slug.split("-").pop() ?? "";
+  return (/\d/.test(tail) && tail.length >= 6) || /^[0-9a-f]{8}$/.test(tail) ? ` #${tail.slice(-6).toUpperCase()}` : /^\d$/.test(tail) ? ` (${tail})` : "";
+};
+
+function meta(slug: string, title: string, description: string | undefined, image: string | null | undefined): Metadata {
+  return { title, description, alternates: { canonical: `/product/${slug}/` }, openGraph: { title, description, images: [image || OG_IMAGE] } };
+}
+
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProduct(slug);
   if (!p) {
     const item = await getShopItem(slug);
     if (!item) return {};
-    const description = item.summary.slice(0, 160) || undefined;
-    const title = item.category === "cars" ? `Used ${item.name} for Sale` : item.name;
-    return { title, description, alternates: { canonical: `/product/${item.slug}/` }, openGraph: { title, description, images: item.image ? [item.image] : undefined } };
+    const heading = item.category === "cars" ? `Used ${item.name.replace(/^used /i, "")} for Sale` : item.name;
+    // partner cars often share year, make and trim
+    const suffix = /-(\d|[0-9a-f]{8})$/.test(item.slug) ? unit(item.slug) : "";
+    const title = seoTitle(heading);
+    return meta(item.slug, title + suffix, seoDescription(item.summary, item.body) ?? `${item.name} for sale. Ask about it or reserve it online.`, item.image);
   }
-  return {
-    title: p.seo.title,
-    description: p.seo.description || undefined,
-    alternates: { canonical: `/product/${p.slug}/` },
-    openGraph: { title: p.seo.title, description: p.seo.description || undefined, images: p.images[0] ? [p.images[0].url] : undefined },
-  };
+  const suffix = p.kind === "inventory" ? unit(p.slug) : "";
+  const title = p.kind === "accessory" ? seoTitle(`${p.name} for Golf Carts`) : seoTitle(p.seo.title) + suffix;
+  const description = seoDescription(p.seo.description, p.shortHtml, p.tabs[0]?.html) ?? `${p.name}${suffix} golf cart for sale. See photos and price, and ask about it online.`;
+  return meta(p.slug, title, description, p.images[0]?.url);
 }
 
 function jsonLd(p: CatalogProduct) {
@@ -85,7 +102,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_550px] lg:gap-8">
         <div className="min-w-0">
           <ProductGallery images={p.images} name={p.name} />
-          {p.shortHtml && <div className="copy mt-6 text-base leading-6 [&_a]:underline [&_p]:mb-4" dangerouslySetInnerHTML={{ __html: p.shortHtml }} />}
+          {p.shortHtml && <div className="copy mt-6 text-base leading-6 [&_a]:underline [&_p]:mb-4" dangerouslySetInnerHTML={{ __html: fixLinks(p.shortHtml) }} />}
         </div>
         <Configurator
           slug={p.slug}
@@ -95,7 +112,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
           options={p.options}
           rating={p.rating}
           reviewCount={p.reviewCount}
-          infoSheetUrl={p.infoSheetUrl}
+          infoSheetUrl={p.infoSheetUrl && sheetExists(p.infoSheetUrl) ? p.infoSheetUrl : null}
           image={p.images[0]?.url ?? null}
           oneOff={p.oneOff}
           availability={p.availability}
@@ -116,7 +133,9 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         </section>
       )}
 
-      <ProductTabs tabs={p.tabs} />
+      <ProductTabs tabs={p.tabs.map((t) => ({ ...t, html: fixLinks(t.html).replace(/<(\/?)h6\b/g, "<$1h3").replace(/<a\b[^>]*href="(\/media\/[^"]+\.pdf)"[^>]*>/g, (a, u: string) => (sheetExists(u) ? a : "<a>")) }))} />
+
+      <BlogLinks about={p.name} />
 
       {related.length > 0 && (
         <section aria-labelledby="related-h" className="mt-16 mb-16">

@@ -1,20 +1,36 @@
-import Script from "next/script";
+"use client";
+
+import { useEffect } from "react";
 
 // Public widget key (it ships to every visitor's browser by design).
 const KEY = "36d5354a4f0fe892b89045924eb15cbcb18130ba";
+const WAKE = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"] as const;
 
-/** Smartsupp live chat. Loads after the page is idle so it never blocks first paint. */
+type Chat = { _smartsupp?: { key: string }; smartsupp?: { (...args: unknown[]): void; _?: unknown[] } };
+
+/** Smartsupp live chat. Its script is heavy, so it loads on the first interaction, or after 15 seconds. */
 export function Smartsupp() {
-  return (
-    <Script id="smartsupp-chat" strategy="lazyOnload">
-      {`var _smartsupp = _smartsupp || {};
-_smartsupp.key = '${KEY}';
-window.smartsupp||(function(d) {
-  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
-  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-  c.type='text/javascript';c.charset='utf-8';c.async=true;
-  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
-})(document);`}
-    </Script>
-  );
+  useEffect(() => {
+    const w = window as unknown as Chat;
+    if (w.smartsupp) return;
+    const load = () => {
+      stop();
+      if (w.smartsupp) return;
+      w._smartsupp = { key: KEY };
+      const queue: unknown[] = [];
+      w.smartsupp = Object.assign((...args: unknown[]) => void queue.push(args), { _: queue });
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.smartsuppchat.com/loader.js?";
+      document.body.appendChild(script);
+    };
+    const timer = window.setTimeout(load, 15000);
+    const stop = () => {
+      window.clearTimeout(timer);
+      WAKE.forEach((e) => window.removeEventListener(e, load));
+    };
+    WAKE.forEach((e) => window.addEventListener(e, load, { passive: true }));
+    return stop;
+  }, []);
+  return null;
 }

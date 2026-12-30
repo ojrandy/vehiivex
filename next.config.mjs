@@ -62,7 +62,7 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Receipt uploads are capped at 4 MB; the default Server Action body limit is 1 MB.
-  experimental: { serverActions: { bodySizeLimit: "5mb" }, optimizePackageImports: ["lucide-react", "radix-ui"] },
+  experimental: { inlineCss: true, serverActions: { bodySizeLimit: "5mb" }, optimizePackageImports: ["lucide-react", "radix-ui"] },
   async headers() {
     const longCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
     return [

@@ -16,7 +16,11 @@ const h2 = "headline text-2xl text-dark";
 
 export async function CarDetail({ item }: { item: ShopItem }) {
   const car = toCar(item);
-  const others = (await getCars()).filter((c) => c.slug !== car.slug && c.availability !== "SOLD");
+  const all = await getCars();
+  // neighbours in the list, so every car page is linked from two others
+  const at = all.findIndex((c) => c.slug === car.slug);
+  const neighbours = at >= 0 && all.length > 2 ? [all[(at + all.length - 1) % all.length], all[(at + 1) % all.length]] : [];
+  const others = all.filter((c) => c.slug !== car.slug && c.availability !== "SOLD");
   const similar = others
     .sort((a, b) => Number(b.body === car.body) - Number(a.body === car.body) || Math.abs((a.price ?? 0) - (car.price ?? 0)) - Math.abs((b.price ?? 0) - (car.price ?? 0)))
     .slice(0, 8);
@@ -116,6 +120,16 @@ export async function CarDetail({ item }: { item: ShopItem }) {
         <h2 id="enquire-h" className={h2}>Ask about this car</h2>
         <SiteForm kind="quote" defaults={{ interest: car.name.slice(0, 200), message: `I'd like to know if the ${car.name} is still available.` }} />
       </section>
+
+      {neighbours.length > 0 && (
+        <nav aria-label="More cars" className="mt-14 flex flex-wrap justify-between gap-4 border-y border-line py-3">
+          {neighbours.map((c, i) => (
+            <Link key={c.slug} href={`/product/${c.slug}/`} className={`${link} inline-flex min-h-11 items-center text-sm font-semibold`}>
+              {i === 0 ? `← ${c.name}` : `${c.name} →`}
+            </Link>
+          ))}
+        </nav>
+      )}
 
       {similar.length > 0 && (
         <section aria-labelledby="similar-h" className="mt-16">

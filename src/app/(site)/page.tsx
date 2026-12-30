@@ -21,7 +21,7 @@ import { findCategory } from "@/lib/shop-categories";
 import { getShowcase } from "@/lib/showcase";
 
 export const metadata: Metadata = {
-  title: `Used Cars, Golf Carts, Powersports & Parts | ${SITE_NAME}`,
+  title: `Used Cars, Golf Carts & Parts | ${SITE_NAME}`,
   description: "Shop used cars, golf carts, electric and dirt bikes, ATVs, Banshees, go-karts, scooters and parts. Ask about any listing and reserve it online.",
   alternates: { canonical: "/" },
 };

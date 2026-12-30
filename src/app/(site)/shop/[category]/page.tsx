@@ -21,7 +21,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/shop/[category]">): Promise<Metadata> {
   const c = lookup((await params).category);
-  return c ? { title: `${c.name} for sale`, description: c.blurb, alternates: { canonical: `/shop/${c.slug}/` } } : {};
+  return c ? { title: `${c.name} for sale`, description: `${c.blurb} See photos and prices, then ask about any listing or reserve it online.`, alternates: { canonical: `/shop/${c.slug}/` } } : {};
 }
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v.trim().slice(0, 100) : "");
@@ -62,6 +62,7 @@ async function Results({ slug, searchParams }: { slug: string; searchParams: Pro
 
   return (
     <>
+      <h2 className="sr-only">{found.length} products</h2>
       <ShopSearch action={`/shop/${slug}/`} q={q} sort={sort} brand={brand} brands={brands} />
       <p className="mt-5 mb-4 text-sm text-label-muted" aria-live="polite">
         {found.length} {found.length === 1 ? "item" : "items"}
@@ -104,7 +105,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
           <ul className="flex gap-2 lg:flex-wrap lg:justify-center">
             {[ALL, ...SHOP_CATEGORIES].map((x) => (
               <li key={x.slug} className="flex shrink-0">
-                <Link href={`/shop/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined} className={`${chip} ${x.slug === c.slug ? "border-ink bg-ink text-paper" : "border-option-border hover:bg-outlet-bg"}`}>
+                <Link href={x.slug === "cars" ? "/cars-for-sale/" : `/shop/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined} className={`${chip} ${x.slug === c.slug ? "border-ink bg-ink text-paper" : "border-option-border hover:bg-outlet-bg"}`}>
                   {x.name}
                 </Link>
               </li>

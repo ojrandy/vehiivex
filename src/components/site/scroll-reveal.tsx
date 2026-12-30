@@ -61,16 +61,24 @@ export function ScrollReveal() {
       }
     };
 
+    // Not needed for the first paint: wait until the browser is idle.
+    const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));
+
     // new content: client navigation, streamed results, switched tabs
     let frame = 0;
     const changes = new MutationObserver(() => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(scan);
     });
-    changes.observe(document.body, { childList: true, subtree: true });
-    frame = requestAnimationFrame(scan);
+    let gone = false;
+    idle(() => {
+      if (gone) return;
+      changes.observe(document.body, { childList: true, subtree: true });
+      frame = requestAnimationFrame(scan);
+    });
 
     return () => {
+      gone = true;
       cancelAnimationFrame(frame);
       changes.disconnect();
       observer.disconnect();

@@ -15,6 +15,7 @@ import { SeriesTabs } from "@/components/home/series-tabs";
 import { ProductCard } from "@/components/home/product-card";
 import { getProducts } from "@/lib/catalog";
 import { money } from "@/lib/catalog-types";
+import { fixLinks, seoDescription, seoTitle } from "@/lib/seo";
 import { getHome, getTabs } from "@/lib/home";
 import { getAccessoryPage, getCardsPage, getColumnsPage, getModelsPage, getPage, type Card, type Column } from "@/lib/listings";
 
@@ -23,8 +24,8 @@ const wrap = "mx-auto max-w-[1280px] px-5 md:px-8";
 export async function listingMetadata(slug: string, fallbackTitle: string): Promise<Metadata> {
   const page = await getPage(slug);
   return {
-    title: page?.seoTitle || `${fallbackTitle} | ${SITE_NAME}`,
-    description: page?.seoDescription || undefined,
+    title: seoTitle(page?.seoTitle || `${fallbackTitle} | ${SITE_NAME}`),
+    description: seoDescription(page?.seoDescription) ?? `${fallbackTitle}: see models, photos and prices at ${SITE_NAME}, then ask about any of them online.`,
     alternates: { canonical: `/${slug}/` },
   };
 }
@@ -87,7 +88,7 @@ export async function CardsListing({ slug, trail }: { slug: string; trail: strin
     <>
       <Breadcrumb trail={[{ label: trail }]} />
       <PageTitle>{data.h1}</PageTitle>
-      {data.intro && <div className={`copy copy-center ${wrap} mt-6 max-w-[1000px] text-center [&_p]:mb-4`} dangerouslySetInnerHTML={{ __html: data.intro }} />}
+      {data.intro && <div className={`copy copy-center ${wrap} mt-6 max-w-[1000px] text-center [&_p]:mb-4`} dangerouslySetInnerHTML={{ __html: fixLinks(data.intro) }} />}
       <CardGrid cards={cards} />
       <div className="h-12" />
       <FaqList faqs={data.faqs} />
@@ -106,7 +107,7 @@ export async function ColumnsListing({ slug, trail, format, picker }: { slug: st
     <>
       <Breadcrumb trail={[{ label: trail }]} />
       <PageTitle>{data.h1}</PageTitle>
-      {data.intro && <div className={`copy copy-center ${wrap} mt-6 max-w-[1000px] text-center [&_p]:mb-4`} dangerouslySetInnerHTML={{ __html: data.intro }} />}
+      {data.intro && <div className={`copy copy-center ${wrap} mt-6 max-w-[1000px] text-center [&_p]:mb-4`} dangerouslySetInnerHTML={{ __html: fixLinks(data.intro) }} />}
       <div className="mx-auto mt-8 max-w-[1440px]">
         {picker ? (
           <CompareBuilder
@@ -157,7 +158,7 @@ export async function AccessoryListing({ slug, trail }: { slug: string; trail: s
         {data.heroImage && <Image src={data.heroImage} alt="" width={594} height={568} priority className="mx-auto h-auto w-full max-w-[594px]" />}
         <div>
           <h1 className="text-[40px] leading-[1.15] font-extrabold md:text-[48px]">{data.h1}</h1>
-          <div className="copy mt-4 [&_a]:underline [&_p]:mb-4" dangerouslySetInnerHTML={{ __html: data.intro }} />
+          <div className="copy mt-4 [&_a]:underline [&_p]:mb-4" dangerouslySetInnerHTML={{ __html: fixLinks(data.intro) }} />
           <Pill href="/locations/" className="mt-2">Find Golf Cart Products Near You</Pill>
         </div>
       </div>
@@ -195,7 +196,7 @@ export async function AccessoryListing({ slug, trail }: { slug: string; trail: s
           </ul>
         </section>
       )}
-      {data.rest && <div className={`copy ${wrap} mt-12 mb-16 [&_p]:mb-4 [&_a]:underline`} dangerouslySetInnerHTML={{ __html: data.rest }} />}
+      {data.rest && <div className={`copy ${wrap} mt-12 mb-16 [&_p]:mb-4 [&_a]:underline`} dangerouslySetInnerHTML={{ __html: fixLinks(data.rest) }} />}
     </>
   );
 }

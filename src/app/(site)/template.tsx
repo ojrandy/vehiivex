@@ -1,4 +1,14 @@
-/** Re-mounts on navigation, so every page fades in. */
+"use client";
+
+import { useEffect, useState } from "react";
+
+let visited = false;
+
+/** Re-mounts on navigation, so every page after the first fades in. The first one paints at once. */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <div className="page-in">{children}</div>;
+  const [fade] = useState(() => visited);
+  useEffect(() => {
+    visited = true;
+  }, []);
+  return <div className={fade ? "page-in" : undefined}>{children}</div>;
 }

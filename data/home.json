@@ -7,7 +7,7 @@
     "image": "/media/home/hero/whisper-new-banner.jpg",
     "cta": {
       "text": "Shop Now",
-      "href": "/shop-golf-carts"
+      "href": "/shop-all/"
     }
   },
   "intro": {
@@ -17,15 +17,15 @@
   "pills": [
     {
       "text": "Build Your Own",
-      "href": "/shop-golf-carts/"
+      "href": "/shop-all/"
     },
     {
       "text": "New Inventory",
-      "href": "/inventory-golf-carts/inventory/please_select_condition:New/"
+      "href": "/new-inventory-golf-carts/"
     },
     {
       "text": "Pre-owned/Used",
-      "href": "/inventory-golf-carts/inventory/please_select_condition:Pre-Owned//"
+      "href": "/pre-owned-inventory-golf-carts/"
     },
     {
       "text": "Compare ALL",
@@ -928,7 +928,7 @@
       },
       {
         "text": "Shop Golf Carts",
-        "href": "/shop-golf-carts/",
+        "href": "/shop-all/",
         "aria": null
       },
       {
@@ -988,12 +988,12 @@
       },
       {
         "text": "New Cart Inventory",
-        "href": "/inventory-golf-carts/inventory/please_select_condition:New/sort/orderby%3Ameta_value_num%3Border%3AASC%3Bmeta_key%3Acashcard_filter_price/",
+        "href": "/new-inventory-golf-carts/",
         "aria": null
       },
       {
         "text": "Pre Owned / Used Cart Inventory",
-        "href": "/inventory-golf-carts/inventory/please_select_condition:Pre-Owned//",
+        "href": "/pre-owned-inventory-golf-carts/",
         "aria": null
       },
       {
@@ -1133,12 +1133,12 @@
       },
       {
         "text": "New Cart Inventory",
-        "href": "/inventory-golf-carts/inventory/please_select_condition:New/sort/orderby%3Ameta_value_num%3Border%3AASC%3Bmeta_key%3Acashcard_filter_price/",
+        "href": "/new-inventory-golf-carts/",
         "aria": null
       },
       {
         "text": "Pre Owned / Used Cart Inventory",
-        "href": "/inventory-golf-carts/inventory/please_select_condition:Pre-Owned//",
+        "href": "/pre-owned-inventory-golf-carts/",
         "aria": null
       },
       {

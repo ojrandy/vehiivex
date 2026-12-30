@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CityView } from "@/components/locations/city-view";
 import { StateView } from "@/components/locations/state-view";
 import { getCities, getStates } from "@/lib/content";
+import { seoDescription, seoTitle } from "@/lib/seo";
 
 const SITE = SITE_URL;
 
@@ -31,7 +32,10 @@ export async function generateMetadata({ params }: PageProps<"/locations/[...pat
   const r = await resolve(path);
   if (!r) return {};
   const [title, description] = r.kind === "city" ? [r.city.seoTitle, r.city.seoDescription] : [r.state.seoTitle, r.state.seoDescription];
-  return { title, description: description || undefined, alternates: { canonical: `/locations/${path.join("/")}/` } };
+  const place = r.kind === "city" ? `${r.city.city}, ${r.city.state}` : r.state.name;
+  // stores without their own SEO title would all share one
+  const own = title && !title.startsWith("Our Locations") && (r.kind !== "city" || title.includes(r.city.city)) ? title : `Golf Carts For Sale in ${place}`;
+  return { title: seoTitle(own), description: seoDescription(description) ?? `Golf carts for sale in ${place}: address, hours and how to reach us.`, alternates: { canonical: `/locations/${path.join("/")}/` } };
 }
 
 export default async function LocationPage({ params }: PageProps<"/locations/[...path]">) {

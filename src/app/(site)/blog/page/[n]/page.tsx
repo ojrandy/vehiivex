@@ -10,7 +10,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/page/[n]">): Promise<Metadata> {
   const { n } = await params;
-  return { title: `Golf Carts Blog – Page ${n} | ${SITE_NAME}`, alternates: { canonical: `/blog/page/${n}/` } };
+  return { title: `Golf Carts Blog – Page ${n} | ${SITE_NAME}`, description: `Golf cart guides and news, page ${n}: buying, batteries, maintenance and local rules.`, alternates: { canonical: `/blog/page/${n}/` } };
 }
 
 export default async function BlogPageN({ params }: PageProps<"/blog/page/[n]">) {

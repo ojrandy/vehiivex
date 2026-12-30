@@ -1,7 +1,11 @@
 import { SITE_NAME } from "@/lib/brand";
 import Image from "next/image";
 import Link from "next/link";
+import { BlogLinks } from "@/components/blog/blog-links";
+import { ShopCard } from "@/components/shop/shop-card";
 import type { Post } from "@/lib/content";
+import { closest } from "@/lib/related";
+import { getShopCards } from "@/lib/shop";
 import { longDate } from "@/lib/dates";
 import { clean } from "@/lib/sanitize";
 
@@ -17,7 +21,10 @@ export function postJsonLd(p: Post, site: string) {
   };
 }
 
-export function PostView({ post, site }: { post: Post; site: string }) {
+export async function PostView({ post, site }: { post: Post; site: string }) {
+  const stock = (await getShopCards()).filter((p) => (p.category === "golf-carts" || p.category === "golf-cart-parts") && p.image);
+  const products = closest(stock, post.title, (p) => p.name, 4);
+  const link = "font-bold text-brand-red hover:underline";
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd(post, site)).replace(/</g, "\\u003c") }} />
@@ -35,6 +42,22 @@ export function PostView({ post, site }: { post: Post; site: string }) {
         </div>
       </header>
       <div className="rich mx-auto max-w-[1280px] px-5 py-10 md:px-8 [&_h2]:text-[32px] [&_h2]:font-normal md:[&_h2]:text-[40px]" dangerouslySetInnerHTML={{ __html: clean(post.body) }} />
+      <div className="mx-auto max-w-[1280px] px-5 pb-16 md:px-8">
+        <section aria-labelledby="shop-h">
+          <h2 id="shop-h" className="mb-4 text-[28px] leading-[1.2] font-bold">Shop related products</h2>
+          <ul className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+            {products.map((p) => (
+              <ShopCard key={p.slug} item={p} />
+            ))}
+          </ul>
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/shop/golf-carts/" className={link}>All golf carts</Link>
+            <Link href="/shop/golf-cart-parts/" className={link}>Golf cart parts</Link>
+            <Link href="/cars-for-sale/" className={link}>Used cars for sale</Link>
+          </p>
+        </section>
+        <BlogLinks about={post.title} title="Related articles" exclude={post.slug} />
+      </div>
     </article>
   );
 }

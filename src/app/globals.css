@@ -41,9 +41,9 @@
   --color-link-blue: #e00a0a;
   --color-footer-muted: #b5b5b5;
   --color-footer-rule: #333333;
-  --color-price-muted: #aaaaaa;
+  --color-price-muted: #707070;
   --color-price-ink: #111111;
-  --color-label-muted: #888888;
+  --color-label-muted: #6b6b6b;
   --color-coupon-green: #4a7c59;
   --color-option-border: #c4c4c4;
   --color-compare-navy: #7a060b;
@@ -249,6 +249,11 @@
     .parallax-band { top: -12%; bottom: -12%; animation: parallax-band linear both; animation-timeline: view(); }
   }
 }
+/* The footer is far down: skip its layout until it is near. */
+footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+/* Home sections below the category grid, same reason. */
+section[aria-labelledby="categories-heading"] ~ section { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+
 /* Entrance on load. Scroll entrances are in components/site/scroll-reveal.tsx. */
 @keyframes rise-in { from { opacity: 0; translate: 0 32px; } }
 @keyframes slide-left { from { opacity: 0; translate: -48px 0; } }

@@ -1,12 +1,14 @@
 import { SITE_EMAIL } from "@/lib/brand";
 import Link from "next/link";
 import { Phone } from "lucide-react";
+import { BlogLinks } from "@/components/blog/blog-links";
 import { AddToCart } from "@/components/cart/add-to-cart";
 import { SiteForm } from "@/components/forms/site-form";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ShopCard } from "@/components/shop/shop-card";
 import { money } from "@/lib/catalog-types";
 import { clean } from "@/lib/sanitize";
+import { seoDescription } from "@/lib/seo";
 import { getShopCards, type ShopItem } from "@/lib/shop";
 import { findCategory } from "@/lib/shop-categories";
 
@@ -15,6 +17,10 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
   const category = findCategory(item.category);
   const same = (await getShopCards()).filter((p) => p.category === item.category && p.slug !== item.slug);
   // same brand first, then the closest price
+  // neighbours in the category, so every product page is linked from two others
+  const ring = (await getShopCards()).filter((p) => p.category === item.category);
+  const at = ring.findIndex((p) => p.slug === item.slug);
+  const neighbours = at >= 0 && ring.length > 2 ? [ring[(at + ring.length - 1) % ring.length], ring[(at + 1) % ring.length]] : [];
   const related = same
     .sort((a, b) => Number(b.brand === item.brand) - Number(a.brand === item.brand) || Math.abs((a.price ?? 0) - (item.price ?? 0)) - Math.abs((b.price ?? 0) - (item.price ?? 0)))
     .slice(0, 4);
@@ -25,7 +31,7 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
     sku: item.slug,
     ...(item.brand !== "Other" && { brand: { "@type": "Brand", name: item.brand } }),
     image: item.images.map((i) => i.url),
-    description: item.summary,
+    description: seoDescription(item.summary, item.body),
     url: `/product/${item.slug}/`,
     ...(item.price != null && { offers: { "@type": "Offer", priceCurrency: "USD", price: item.price, availability: item.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/SoldOut", url: `/product/${item.slug}/` } }),
   };
@@ -86,6 +92,18 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
         <h2 id="enquire-h" className="text-[28px] leading-[1.2] font-bold">Ask about this item</h2>
         <SiteForm kind="quote" defaults={{ interest: item.name.slice(0, 200) }} />
       </section>
+
+      {neighbours.length > 0 && (
+        <nav aria-label="More in this category" className="mt-14 flex flex-wrap justify-between gap-4 border-y border-line py-3">
+          {neighbours.map((p, i) => (
+            <Link key={p.slug} href={`/product/${p.slug}/`} className={`${link} inline-flex min-h-11 items-center font-semibold`}>
+              {i === 0 ? `← ${p.name}` : `${p.name} →`}
+            </Link>
+          ))}
+        </nav>
+      )}
+
+      {(item.category === "golf-carts" || item.category === "golf-cart-parts") && <BlogLinks about={item.name} />}
 
       {related.length > 0 && (
         <section aria-labelledby="related-h" className="my-16">

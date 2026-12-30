@@ -201,4 +201,8 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
 export const LEGAL_NAV: NavLink[] = [
   { label: "Terms of Use", href: "/terms-of-use/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
+  { label: "Terms & Privacy", href: "/termsandprivacy/" },
+  { label: "Golf Series", href: "/golf-series/" },
+  { label: "G4", href: "/g4/" },
+  { label: "Cart Inventory", href: "/inventory-golf-carts/" },
 ];

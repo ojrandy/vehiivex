@@ -9,6 +9,7 @@ import { FORM_BY_SLUG, SiteForm } from "@/components/forms/site-form";
 import { CouponOnly } from "@/components/site/coupon-gate";
 import { getContentPage, getContentSlugs, getPost, getPosts } from "@/lib/content";
 import { clean } from "@/lib/sanitize";
+import { OG_IMAGE, seoDescription, seoTitle } from "@/lib/seo";
 
 const SITE = SITE_URL;
 
@@ -35,11 +36,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const page = await getContentPage(slug);
-  if (page) return { title: page.seoTitle || `${page.title} - ${SITE_NAME}`, description: page.seoDescription || undefined, alternates: { canonical: `/${slug}/` } };
+  if (page) return { title: seoTitle(page.seoTitle || `${page.title} - ${SITE_NAME}`), description: seoDescription(page.seoDescription, page.body), alternates: { canonical: `/${slug}/` } };
   const post = await getPost(slug);
   if (post) {
-    const title = post.seoTitle || `${post.title} - ${SITE_NAME}`;
-    return { title, description: post.seoDescription || post.excerpt.replace(/\s*\[…\]$/, "") || undefined, alternates: { canonical: `/${slug}/` }, openGraph: { title, type: "article", images: post.cover ? [post.cover] : undefined } };
+    const title = seoTitle(post.seoTitle || `${post.title} - ${SITE_NAME}`);
+    const description = seoDescription(post.seoDescription, post.excerpt, post.body);
+    return { title, description, alternates: { canonical: `/${slug}/` }, openGraph: { title, description, type: "article", images: [post.cover || OG_IMAGE] } };
   }
   return { robots: { index: false } };
 }

@@ -178,6 +178,7 @@ export default function CarsForSale({ searchParams }: PageProps<"/cars-for-sale"
   return (
     <div className="mx-auto max-w-[1280px] px-4 pt-6 pb-16">
       <h1 className="headline text-2xl text-dark">Used Cars for Sale</h1>
+      <h2 className="sr-only">Search results</h2>
       <Suspense fallback={<p className="py-20 text-center text-muted-ink">Loading cars…</p>}>
         <Results searchParams={searchParams} />
       </Suspense>

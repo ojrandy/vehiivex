@@ -83,7 +83,7 @@ export async function SiteFooter() {
       <div className="border-t border-paper/15 text-[13px] text-paper/70">
         <div className={`${wrap} flex flex-col items-center justify-between gap-3 py-4 md:flex-row`}>
           <p>© {YEAR} {SITE_NAME}. All Rights Reserved.</p>
-          <ul className="flex items-center gap-5">
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             {LEGAL_NAV.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={link}>{l.label}</Link>
