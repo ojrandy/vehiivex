@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/app/(site)/page.tsx": {
-    "mtime": 1798541749.2977757,
-    "seen": 1798542037.1853197,
-    "ast_hash": "fb850e5688bb24c5c81d194bac0cb8d0",
+    "mtime": 1798547146.7291112,
+    "seen": 1798547983.848756,
+    "ast_hash": "b5b6626219f433e420880aeaff6c7b7e",
     "semantic_hash": ""
   },
   "src/app/(site)/performance-series/page.tsx": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "src/app/sitemap.ts": {
-    "mtime": 1798470924.1612866,
-    "seen": 1798471757.4007597,
-    "ast_hash": "741efeb3f7e8574dc428783019618f91",
+    "mtime": 1798547523.1224034,
+    "seen": 1798547983.869278,
+    "ast_hash": "ce0610daf6d78c99a43d4f43abb16d02",
     "semantic_hash": ""
   },
   "src/auth.ts": {
@@ -450,9 +450,9 @@
     "semantic_hash": ""
   },
   "src/components/admin/admin-sidebar.tsx": {
-    "mtime": 1798543620.282176,
-    "seen": 1798543802.6089058,
-    "ast_hash": "2792f8d4d223462cd26a4f02884bdcf5",
+    "mtime": 1798547523.1224034,
+    "seen": 1798547983.869278,
+    "ast_hash": "9fe58e403438e63aebd26c5e392bfaf3",
     "semantic_hash": ""
   },
   "src/components/admin/confirm-delete.tsx": {
@@ -966,9 +966,9 @@
     "semantic_hash": ""
   },
   "src/lib/site-nav.ts": {
-    "mtime": 1798545248.4659102,
-    "seen": 1798545404.2200398,
-    "ast_hash": "00119ca14842c39250c5c4ae7db09a6a",
+    "mtime": 1798547523.1203914,
+    "seen": 1798547983.934586,
+    "ast_hash": "7de125e04bd6bfe9ef44d1de7ed4a47b",
     "semantic_hash": ""
   },
   "src/lib/utils.ts": {
@@ -1068,9 +1068,9 @@
     "semantic_hash": ""
   },
   "src/server/rate-limit.ts": {
-    "mtime": 1798468320.430927,
-    "seen": 1798469934.6877494,
-    "ast_hash": "5fcde1a243707792eb14451ee4e4efc7",
+    "mtime": 1798547523.108373,
+    "seen": 1798547983.9457345,
+    "ast_hash": "61e5da530be57c650994574becb663b0",
     "semantic_hash": ""
   },
   "src/server/stores.ts": {
@@ -1122,9 +1122,9 @@
     "semantic_hash": ""
   },
   "docs/02-site-map.md": {
-    "mtime": 1798468318.043517,
-    "seen": 1798469934.6877494,
-    "ast_hash": "98649d39cdd062969ffb05b7ac1ecdba",
+    "mtime": 1798549052.9231684,
+    "seen": 1798549402.9399557,
+    "ast_hash": "d832933ad24e1f4f2a9e63e7bab3eb32",
     "semantic_hash": ""
   },
   "docs/03-architecture.md": {
@@ -1152,15 +1152,15 @@
     "semantic_hash": ""
   },
   "docs/07-dashboard-spec.md": {
-    "mtime": 1798544422.9533885,
-    "seen": 1798544429.5051444,
-    "ast_hash": "4d1664e35f569a09bfc106903c9bfb4a",
+    "mtime": 1798549052.9237962,
+    "seen": 1798549402.9406815,
+    "ast_hash": "2e04f0d4aa3a239b66cc89b7ccc3ed0e",
     "semantic_hash": ""
   },
   "docs/08-project-tracker.md": {
-    "mtime": 1798544680.3999956,
-    "seen": 1798544685.7977364,
-    "ast_hash": "ab578388316deff30f648e95461f1d3e",
+    "mtime": 1798549385.3925204,
+    "seen": 1798549402.9406815,
+    "ast_hash": "0bb1c03dacf971dcfdde3ae1d89c51e4",
     "semantic_hash": ""
   },
   "docs/09-security-and-deploy.md": {
@@ -1650,15 +1650,15 @@
     "semantic_hash": ""
   },
   "src/app/(site)/order/[id]/[token]/page.tsx": {
-    "mtime": 1798543639.1072967,
-    "seen": 1798543802.583957,
-    "ast_hash": "acfdde154d70f153ca442396df9814ed",
+    "mtime": 1798547523.1361284,
+    "seen": 1798547983.848756,
+    "ast_hash": "cc91554d17414eeda111a05b15acb21e",
     "semantic_hash": ""
   },
   "src/app/admin/(panel)/orders/[id]/page.tsx": {
-    "mtime": 1798543980.2942338,
-    "seen": 1798544227.7128956,
-    "ast_hash": "69f428ec5d433e2c9fd377bfd6978767",
+    "mtime": 1798547523.1313548,
+    "seen": 1798547983.8585038,
+    "ast_hash": "02605ec3f68dd6a5a792e4322667b983",
     "semantic_hash": ""
   },
   "src/app/admin/(panel)/orders/page.tsx": {
@@ -1746,9 +1746,9 @@
     "semantic_hash": ""
   },
   "src/server/actions/admin/orders.ts": {
-    "mtime": 1798543980.2886415,
-    "seen": 1798544227.8066826,
-    "ast_hash": "5a8fa64772a4457aa7cd06e45c991dbc",
+    "mtime": 1798547523.128151,
+    "seen": 1798547983.9394362,
+    "ast_hash": "adc3d2cffa8f6623b4899e0b86ef1cad",
     "semantic_hash": ""
   },
   "src/server/actions/admin/payment-methods.ts": {
@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "next.config.mjs": {
-    "mtime": 1798468319.565482,
-    "seen": 1798469934.6809328,
-    "ast_hash": "a7794a4a2de28b5274ab88347b8cb648",
+    "mtime": 1798547523.1142764,
+    "seen": 1798547983.834207,
+    "ast_hash": "110b9daa5258a3d4b6ebb19385775f0e",
     "semantic_hash": ""
   },
   "scripts/migrate-neon.mjs": {
@@ -1860,15 +1860,15 @@
     "semantic_hash": ""
   },
   "src/components/cars/car-card.tsx": {
-    "mtime": 1798471340.9027376,
-    "seen": 1798471757.4039104,
-    "ast_hash": "46d31875544a6364ce5c636fe5f57e1a",
+    "mtime": 1798547836.249227,
+    "seen": 1798547983.8848217,
+    "ast_hash": "7409f21ae4dd56a69c23172b5f9193f2",
     "semantic_hash": ""
   },
   "src/components/cars/car-detail.tsx": {
-    "mtime": 1798470923.7872553,
-    "seen": 1798471757.4039104,
-    "ast_hash": "28dc9180394752b0d8ebca1ee57ffe5d",
+    "mtime": 1798547146.7374527,
+    "seen": 1798547983.8848217,
+    "ast_hash": "2f5e9f65a4684ff7d861ead6bb5bb5ac",
     "semantic_hash": ""
   },
   "src/components/cars/car-rail.tsx": {
@@ -2052,9 +2052,9 @@
     "semantic_hash": ""
   },
   "src/components/admin/command-menu.tsx": {
-    "mtime": 1798544278.6233597,
-    "seen": 1798544429.4597943,
-    "ast_hash": "0879c17452546c86295f5b35f168c98e",
+    "mtime": 1798547523.125829,
+    "seen": 1798547983.869278,
+    "ast_hash": "017955ff20e22277eaee84e065fcb812",
     "semantic_hash": ""
   },
   "src/components/admin/dashboard/activity-table.tsx": {
@@ -2169,6 +2169,234 @@
     "mtime": 1798544589.9972212,
     "seen": 1798544685.7536395,
     "ast_hash": "578a125a5e39bf46bed96a44892e41f3",
+    "semantic_hash": ""
+  },
+  "prisma/migrations/20261230090000_shipments/migration.sql": {
+    "mtime": 1798547298.1621885,
+    "seen": 1798547983.835791,
+    "ast_hash": "b1ae1efd372d1e5381e3900574a503a5",
+    "semantic_hash": ""
+  },
+  "src/app/(site)/track/[number]/page.tsx": {
+    "mtime": 1798547521.3964071,
+    "seen": 1798547983.8544788,
+    "ast_hash": "8e9f2aefcf45b65c57b02cd86f81dfd0",
+    "semantic_hash": ""
+  },
+  "src/app/(site)/track/page.tsx": {
+    "mtime": 1798547521.2192342,
+    "seen": 1798547983.8544788,
+    "ast_hash": "823af61c0b733f718a3b5d41f3dea907",
+    "semantic_hash": ""
+  },
+  "src/app/admin/(panel)/shipments/[id]/page.tsx": {
+    "mtime": 1798548959.140814,
+    "seen": 1798549402.8521242,
+    "ast_hash": "fce019f0635039ff0700ba05ef37fdd1",
+    "semantic_hash": ""
+  },
+  "src/app/admin/(panel)/shipments/new/page.tsx": {
+    "mtime": 1798547453.8138554,
+    "seen": 1798547983.8677688,
+    "ast_hash": "ccfdef1490a8d88dd7aabeb988097658",
+    "semantic_hash": ""
+  },
+  "src/app/admin/(panel)/shipments/page.tsx": {
+    "mtime": 1798547453.6949763,
+    "seen": 1798547983.8677688,
+    "ast_hash": "ba1a20ab0e81c4b2791717fb594547d8",
+    "semantic_hash": ""
+  },
+  "src/components/admin/shipment-fields.tsx": {
+    "mtime": 1798547453.6222336,
+    "seen": 1798547983.88205,
+    "ast_hash": "b075ff0e33e7ce11cdbe95ccebb82b8a",
+    "semantic_hash": ""
+  },
+  "src/components/cars/make-logo.tsx": {
+    "mtime": 1798547145.9269392,
+    "seen": 1798547983.8848217,
+    "ast_hash": "954075cb2baaaacb666b4a40afb2e960",
+    "semantic_hash": ""
+  },
+  "src/components/track/auto-refresh.tsx": {
+    "mtime": 1798547521.0370388,
+    "seen": 1798547983.9140217,
+    "ast_hash": "a5d5716227a4360f742f4d9b7acfc302",
+    "semantic_hash": ""
+  },
+  "src/components/track/journey-map.tsx": {
+    "mtime": 1798548959.1526673,
+    "seen": 1798549402.8986263,
+    "ast_hash": "ab664b02334bf5b6522fc1fc48969bb2",
+    "semantic_hash": ""
+  },
+  "src/components/track/track-form.tsx": {
+    "mtime": 1798547521.136804,
+    "seen": 1798547983.9140217,
+    "ast_hash": "2da18b8c4caf05bc1a2e28b1442c149a",
+    "semantic_hash": ""
+  },
+  "src/lib/tracking-validators.ts": {
+    "mtime": 1798547452.846918,
+    "seen": 1798547983.934586,
+    "ast_hash": "42014d57625d640cc8af4b87710e4aac",
+    "semantic_hash": ""
+  },
+  "src/lib/tracking.ts": {
+    "mtime": 1798548959.140814,
+    "seen": 1798549402.923484,
+    "ast_hash": "06d664b1c5b9465cf323b6839e9d49f0",
+    "semantic_hash": ""
+  },
+  "src/server/actions/admin/shipments.ts": {
+    "mtime": 1798547453.5539668,
+    "seen": 1798547983.9406743,
+    "ast_hash": "64b35c06816b1596d6035da159810f83",
+    "semantic_hash": ""
+  },
+  "src/server/geo.ts": {
+    "mtime": 1798547453.3956032,
+    "seen": 1798547983.944728,
+    "ast_hash": "686363ee83d83c60d11adf4109ba340d",
+    "semantic_hash": ""
+  },
+  "src/server/shipments.ts": {
+    "mtime": 1798547453.4704597,
+    "seen": 1798547983.9457345,
+    "ast_hash": "bf03239cdd05dfd11a571088b10524a1",
+    "semantic_hash": ""
+  },
+  "public/images/makes/acura.png": {
+    "mtime": 1798547358.7806175,
+    "seen": 1798547983.9798825,
+    "ast_hash": "d4c97ac56b5e528d874d79abcab701aa",
+    "semantic_hash": ""
+  },
+  "public/images/makes/audi.png": {
+    "mtime": 1798547358.8335228,
+    "seen": 1798547983.9798825,
+    "ast_hash": "7f12534494c6d5ed32b25bbef63558ca",
+    "semantic_hash": ""
+  },
+  "public/images/makes/bmw.png": {
+    "mtime": 1798547358.9023385,
+    "seen": 1798547983.9798825,
+    "ast_hash": "4d00f7c992d7d98bc2d0254db1c60cf1",
+    "semantic_hash": ""
+  },
+  "public/images/makes/chevrolet.png": {
+    "mtime": 1798547359.2322936,
+    "seen": 1798547983.9798825,
+    "ast_hash": "6bd56c291e8a13eab416ac1257cbd2f5",
+    "semantic_hash": ""
+  },
+  "public/images/makes/dodge.png": {
+    "mtime": 1798547359.279024,
+    "seen": 1798547983.9798825,
+    "ast_hash": "adfc4010c67f1ddfd1c029e2bb4e38cd",
+    "semantic_hash": ""
+  },
+  "public/images/makes/ford.png": {
+    "mtime": 1798547359.3253057,
+    "seen": 1798547983.9798825,
+    "ast_hash": "fed5fb701fa5accbf6a019417a339f57",
+    "semantic_hash": ""
+  },
+  "public/images/makes/gmc.png": {
+    "mtime": 1798547359.4816277,
+    "seen": 1798547983.9798825,
+    "ast_hash": "87cca328dae34b1cd83ab031579bad10",
+    "semantic_hash": ""
+  },
+  "public/images/makes/honda.png": {
+    "mtime": 1798547359.6457884,
+    "seen": 1798547983.9798825,
+    "ast_hash": "564705b79b01a111a8cbec42e977693d",
+    "semantic_hash": ""
+  },
+  "public/images/makes/hyundai.png": {
+    "mtime": 1798547359.744283,
+    "seen": 1798547983.9798825,
+    "ast_hash": "fb96ce3e3b0792941e031e91662c945b",
+    "semantic_hash": ""
+  },
+  "public/images/makes/jeep.png": {
+    "mtime": 1798547359.7870815,
+    "seen": 1798547983.9798825,
+    "ast_hash": "3bf58061b167a9f20e4fa03bf0e837a3",
+    "semantic_hash": ""
+  },
+  "public/images/makes/kia.png": {
+    "mtime": 1798547359.860798,
+    "seen": 1798547983.9798825,
+    "ast_hash": "2ad54e6f9e26c80f590d81d7b4246cfc",
+    "semantic_hash": ""
+  },
+  "public/images/makes/lexus.png": {
+    "mtime": 1798547360.115173,
+    "seen": 1798547983.9798825,
+    "ast_hash": "7507a6defe72949a7b18a7d44a77cab3",
+    "semantic_hash": ""
+  },
+  "public/images/makes/mazda.png": {
+    "mtime": 1798547360.225738,
+    "seen": 1798547983.9798825,
+    "ast_hash": "83356cd677acc10eb4b2a7e4b3e7e784",
+    "semantic_hash": ""
+  },
+  "public/images/makes/mercedes-benz.png": {
+    "mtime": 1798547360.4783752,
+    "seen": 1798547983.9798825,
+    "ast_hash": "a65385a76011fa015bb5cbb4d4cee221",
+    "semantic_hash": ""
+  },
+  "public/images/makes/nissan.png": {
+    "mtime": 1798547360.5467517,
+    "seen": 1798547983.9798825,
+    "ast_hash": "b1db861cac50ea0b951c75836a5ec9ad",
+    "semantic_hash": ""
+  },
+  "public/images/makes/ram.png": {
+    "mtime": 1798547360.826629,
+    "seen": 1798547983.9798825,
+    "ast_hash": "624d3daa5530042b0444695b53721ab8",
+    "semantic_hash": ""
+  },
+  "public/images/makes/subaru.png": {
+    "mtime": 1798547360.9890907,
+    "seen": 1798547983.9798825,
+    "ast_hash": "bc2ba5d72105fd5c596c2e838e7ce02b",
+    "semantic_hash": ""
+  },
+  "public/images/makes/tesla.png": {
+    "mtime": 1798547361.030793,
+    "seen": 1798547983.9798825,
+    "ast_hash": "807fc0dba792478cf921d895051c462a",
+    "semantic_hash": ""
+  },
+  "public/images/makes/toyota.png": {
+    "mtime": 1798547361.1236475,
+    "seen": 1798547983.9798825,
+    "ast_hash": "459c4bcdc532a75ab44e457d1bf8b990",
+    "semantic_hash": ""
+  },
+  "public/images/makes/volkswagen.png": {
+    "mtime": 1798547361.4772694,
+    "seen": 1798547983.9798825,
+    "ast_hash": "157a33b190388ddf3ed02803472ee4d9",
+    "semantic_hash": ""
+  },
+  "src/components/admin/remove-update.tsx": {
+    "mtime": 1798548958.0455914,
+    "seen": 1798549402.8651578,
+    "ast_hash": "e741ccfaea9114d7f44887b648ab1a1c",
+    "semantic_hash": ""
+  },
+  "docs/11-tracking-spec.md": {
+    "mtime": 1798549052.025502,
+    "seen": 1798549402.9406815,
+    "ast_hash": "4635e3782f77db0ab11abbc7eb96ead1",
     "semantic_hash": ""
   },
   "package-lock.json": {
