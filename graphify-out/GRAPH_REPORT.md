@@ -1,29 +1,29 @@
 # Graph Report - vehiivexusedcars  (2026-12-30)
 
 ## Corpus Check
-- 295 files · ~865,266 words
+- 295 files · ~864,561 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: .csv 6, (none) 2, .example 1)
 
 ## Summary
-- 1670 nodes · 4922 edges · 86 communities (76 shown, 10 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.87)
+- 1670 nodes · 4925 edges · 81 communities (71 shown, 10 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `87f422cb`
+- Built from commit: `509f6cba`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- [token]/page.tsx
+- (site)/layout.tsx
 - requireAdmin
 - cn
 - crawl.mjs
 - listingMetadata
 - money
 - cn
-- SITE_EMAIL
+- site-header.tsx
 - sitemap.ts
 - (site)/page.tsx
 - tracking.ts
@@ -65,38 +65,33 @@
 - forms.ts
 - eslint.config.mjs
 - 06 · Data Model (V1)
-- lucide-react
+- admin-sidebar.tsx
 - README.md
 - AGENTS.md
 - Shop import
-- configuration.ts
-- configurator.tsx
+- compare-bikes/page.tsx
+- app/layout.tsx
 - listing-pages.tsx
 - shop.ts
 - (site)/[slug]/page.tsx
 - { GET, POST }
-- next.config.ts
+- ModelsListing
 - server.js
 - react
-- import-feed.mjs
-- 09 · Security, SEO & Deployment
+- (panel)/layout.tsx
 - content.ts
 - dashboard-data.ts
 - 20261229090000_payment_kinds/migration.sql
 - SiteForm
-- configurator.tsx
 - login/page.tsx
 - activity-table.tsx
 - rebrand.mjs
 - ref_server_only
 - 11 · Delivery tracking
-- ref_node_fs
 - heatmap.tsx
 - submission-form.tsx
 - prisma
-- ref_server_only
 - feeds/README.md
-- post-view.tsx
 - response-gauge.tsx
 
 ## God Nodes (most connected - your core abstractions)
@@ -114,23 +109,23 @@
 ## Surprising Connections (you probably didn't know these)
 - `Day 2 · Wednesday` --references--> `requireAdmin()`  [INFERRED]
   docs/08-project-tracker.md → src/server/admin.ts
-- `Decisions` --references--> `build()`  [INFERRED]
-  docs/08-project-tracker.md → src/lib/catalog.ts
 - `V1·8 log (release engineer, 2026-12-15/16)` --references--> `submitConfiguration()`  [INFERRED]
   docs/08-project-tracker.md → src/server/actions/configuration.ts
+- `2026-12-30: affiliate partner cars (UsedCars.com up to 250, Autotrader up to 100)` --references--> `toCar()`  [INFERRED]
+  docs/08-project-tracker.md → src/lib/cars.ts
 - `10 · Orders & Checkout Spec (manual payment)` --references--> `liveAvailability()`  [INFERRED]
   docs/10-orders-checkout-spec.md → src/server/actions/orders.ts
-- `Security checklist (V1 gate)` --references--> `requireAdmin()`  [INFERRED]
-  docs/09-security-and-deploy.md → src/server/admin.ts
+- `Decisions` --references--> `submitConfiguration()`  [INFERRED]
+  docs/08-project-tracker.md → src/server/actions/configuration.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (86 total, 10 thin omitted)
+## Communities (81 total, 10 thin omitted)
 
-### Community 0 - "[token]/page.tsx"
-Cohesion: 0.26
-Nodes (11): dateFmt, metadata, OrderPage(), OrderView(), CopyButton(), ProofForm(), detailRows(), sniff() (+3 more)
+### Community 0 - "(site)/layout.tsx"
+Cohesion: 0.17
+Nodes (16): Announcement(), SiteLayout(), AnnouncementBar(), subscribe(), TypedTitle(), direction(), FROM, ScrollReveal() (+8 more)
 
 ### Community 1 - "requireAdmin"
 Cohesion: 0.06
@@ -141,36 +136,36 @@ Cohesion: 0.23
 Nodes (12): radix-ui, Accordion(), AccordionContent(), AccordionItem(), AccordionTrigger(), Tabs(), TabsContent(), TabsList() (+4 more)
 
 ### Community 3 - "crawl.mjs"
-Cohesion: 0.10
-Nodes (46): args, bestImgSrc(), bgUrl(), bigOf(), browserPass(), CACHE, chain, clean() (+38 more)
+Cohesion: 0.06
+Nodes (67): csp, feedHosts, nextConfig, partnerHosts, securityHeaders, @neondatabase/serverless@^1.2.2, @neondatabase/serverless, args (+59 more)
 
 ### Community 4 - "listingMetadata"
 Cohesion: 0.09
 Nodes (29): generateMetadata(), Page(), generateMetadata(), Page(), generateMetadata(), Page(), generateMetadata(), Page() (+21 more)
 
 ### Community 5 - "money"
-Cohesion: 0.12
-Nodes (26): CarsForSale(), Group(), metadata, MILES, one(), PRICES, Query, Results() (+18 more)
+Cohesion: 0.15
+Nodes (19): CarsForSale(), Group(), metadata, MILES, one(), PRICES, Query, Results() (+11 more)
 
 ### Community 6 - "cn"
 Cohesion: 0.06
 Nodes (114): class-variance-authority, fmt, LeadsPage(), STATUSES, TYPES, NewLocationPage(), LocationsPage(), EditLocationPage() (+106 more)
 
-### Community 7 - "SITE_EMAIL"
-Cohesion: 0.33
-Nodes (7): QuoteLanding(), CouponOnly(), subscribe(), useCouponsActive(), SITE_EMAIL, COUPON_END, couponsActive()
+### Community 7 - "site-header.tsx"
+Cohesion: 0.18
+Nodes (12): MegaMenu(), MegaPanel, FOOTER_COLUMNS, LEGAL_NAV, Menu, MENUS, MOBILE_NAV, NavItem (+4 more)
 
 ### Community 8 - "sitemap.ts"
-Cohesion: 0.21
-Nodes (13): BlogPage(), metadata, BlogPageN(), generateStaticParams(), generateStaticParams(), LISTINGS, sitemap(), BlogIndex() (+5 more)
+Cohesion: 0.23
+Nodes (12): BlogPage(), BlogPageN(), generateStaticParams(), generateStaticParams(), LISTINGS, sitemap(), BlogIndex(), blogPageCount() (+4 more)
 
 ### Community 9 - "(site)/page.tsx"
-Cohesion: 0.12
-Nodes (20): BODY_TABS, CarSection(), HERO_SLIDES, Home(), MakeGrid(), metadata, ModelGrid(), MORE_MAKES (+12 more)
+Cohesion: 0.11
+Nodes (25): lucide-react, BODY_TABS, CarSection(), HERO_SLIDES, Home(), MakeGrid(), metadata, ModelGrid() (+17 more)
 
 ### Community 10 - "tracking.ts"
-Cohesion: 0.05
-Nodes (57): leaflet@^1.9.4, leaflet, clock(), day, metadata, Missing(), Result(), TrackResultPage() (+49 more)
+Cohesion: 0.06
+Nodes (56): leaflet@^1.9.4, leaflet, clock(), day, metadata, Missing(), Result(), TrackResultPage() (+48 more)
 
 ### Community 11 - "import-shop.mjs"
 Cohesion: 0.08
@@ -181,8 +176,8 @@ Cohesion: 0.05
 Nodes (39): dependencies, chart.js@^4.6.3, class-variance-authority@^0.7.1, clsx@^2.1.1, d3-array@^3.2.5, d3-brush@^3.0.1, d3-hierarchy@^3.1.3, d3-scale@^4.0.3 (+31 more)
 
 ### Community 13 - "Pill"
-Cohesion: 0.20
-Nodes (11): generateMetadata(), LocationsPage(), titleCase(), Pill(), Props, FinderStore, km(), LocationsFinder() (+3 more)
+Cohesion: 0.18
+Nodes (11): generateMetadata(), LocationsPage(), titleCase(), FinderStore, km(), LocationsFinder(), LocationsMap, LocationsMapLazy (+3 more)
 
 ### Community 14 - "components.json"
 Cohesion: 0.09
@@ -193,8 +188,8 @@ Cohesion: 0.07
 Nodes (42): devDependencies, cheerio@^1.2.0, playwright-core@^1.66.0, sanitize-html@^2.18.2, sharp@^0.35.6, tailwindcss@4.3.3, @tailwindcss/turbopack@4.3.3, @types/d3-array@^3.2.2 (+34 more)
 
 ### Community 16 - "catalog-types.ts"
-Cohesion: 0.16
-Nodes (18): build(), Crawl, CrawlOption, fromCrawl(), fromRow(), mapOptions(), parseBodyTabs(), parseInventoryPrice() (+10 more)
+Cohesion: 0.13
+Nodes (21): Decisions, generateStaticParams(), build(), Crawl, CrawlOption, fromCrawl(), fromRow(), getProducts() (+13 more)
 
 ### Community 17 - "seed.ts"
 Cohesion: 0.11
@@ -213,8 +208,8 @@ Cohesion: 0.10
 Nodes (19): compilerOptions, allowImportingTsExtensions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib (+11 more)
 
 ### Community 21 - "08 · Project Tracker"
-Cohesion: 0.06
-Nodes (31): 08 · Project Tracker, 2026-12-16: cart, orders and manual payment (project owner decision), 2026-12-16: header, menus and footer redesign (requested by the project owner), 2026-12-16: reading layout and location phones (requested by the project owner), 2026-12-16: rebrand to Volta Crest (client decision), 2026-12-16: WordPress-style admin (requested by the project owner), 2026-12-28: rebrand to VehiiveX Used Cars (requested by the project owner), 2026-12-30: affiliate partner cars (UsedCars.com up to 250, Autotrader up to 100) (+23 more)
+Cohesion: 0.07
+Nodes (29): 08 · Project Tracker, 2026-12-16: cart, orders and manual payment (project owner decision), 2026-12-16: header, menus and footer redesign (requested by the project owner), 2026-12-16: reading layout and location phones (requested by the project owner), 2026-12-16: rebrand to Volta Crest (client decision), 2026-12-16: WordPress-style admin (requested by the project owner), 2026-12-28: rebrand to VehiiveX Used Cars (requested by the project owner), 2026-12-30: affiliate partner cars (UsedCars.com up to 250, Autotrader up to 100) (+21 more)
 
 ### Community 22 - "V1 — Public site + dashboard (deadline Thu 2026-12-17)"
 Cohesion: 0.11
@@ -225,8 +220,8 @@ Cohesion: 0.10
 Nodes (31): "AdminUser", AdminUser_email_key, "Category", Category_slug_key, "Location", Location_slug_key, Location_state_idx, "Page" (+23 more)
 
 ### Community 24 - "actions/orders.ts"
-Cohesion: 0.14
-Nodes (22): CheckoutPage(), metadata, optionsTotal(), visibleGroups(), COUNTRY_CODES, DEPOSIT_PERCENT, depositFor(), HOLD_HOURS (+14 more)
+Cohesion: 0.05
+Nodes (82): 09 · Security, SEO & Deployment, Backups & recovery, Deployment, Monitoring (minimal), Performance budget, Security checklist (V1 gate), SEO preservation, dateFmt (+74 more)
 
 ### Community 25 - "validators.ts"
 Cohesion: 0.06
@@ -245,12 +240,12 @@ Cohesion: 0.67
 Nodes (3): overrides, effect, zod
 
 ### Community 29 - "brand.ts"
-Cohesion: 0.13
-Nodes (12): next, archivo, barlow, inter, metadata, openSans, roboto, viewport (+4 more)
+Cohesion: 0.20
+Nodes (8): next, metadata, metadata, POINTS, SITE_EMAIL, SITE_NAME, SITE_URL, config
 
 ### Community 30 - "[category]/page.tsx"
-Cohesion: 0.13
-Nodes (19): ALL, CategoryPage(), generateMetadata(), lookup(), one(), Query, Results(), SORT (+11 more)
+Cohesion: 0.17
+Nodes (14): ALL, CategoryPage(), generateMetadata(), lookup(), one(), Query, Results(), SORT (+6 more)
 
 ### Community 31 - "trend-chart.tsx"
 Cohesion: 0.30
@@ -266,7 +261,7 @@ Nodes (9): 01 · Project Overview, Deadline, Out of scope for V1, Parity require
 
 ### Community 34 - "product/[slug]/page.tsx"
 Cohesion: 0.21
-Nodes (15): generateMetadata(), generateStaticParams(), jsonLd(), ProductPage(), stripHtml(), videoId(), Props, VideoLoader() (+7 more)
+Nodes (16): generateMetadata(), jsonLd(), ProductPage(), stripHtml(), videoId(), CarDetail(), SiteForm(), Props (+8 more)
 
 ### Community 35 - "InventoryListing"
 Cohesion: 0.27
@@ -274,7 +269,7 @@ Nodes (7): generateMetadata(), Page(), generateMetadata(), Page(), generateMetad
 
 ### Community 36 - "listing-pages.tsx"
 Cohesion: 0.12
-Nodes (21): generateMetadata(), Page(), generateMetadata(), Page(), generateMetadata(), Page(), CardGrid(), CompareBuilder() (+13 more)
+Nodes (21): generateMetadata(), Page(), generateMetadata(), Page(), CardGrid(), CompareBuilder(), CompareColumn(), TabsListing() (+13 more)
 
 ### Community 37 - "CLAUDE.md — golfcarts.com rebuild (voltacrest)"
 Cohesion: 0.22
@@ -301,8 +296,8 @@ Cohesion: 0.33
 Nodes (5): 04 · Tech Stack, Deferred to V2, Environment variables, Installed packages (V1), Why not
 
 ### Community 43 - "cart-drawer.tsx"
-Cohesion: 0.22
-Nodes (22): CartPage(), CartDrawer(), CartLines(), CartView(), CheckoutForm(), addLine(), CartLine, cartTotal() (+14 more)
+Cohesion: 0.13
+Nodes (30): CartPage(), CheckoutPage(), metadata, CartLines(), CartLink(), CartView(), CheckoutForm(), CartIcon() (+22 more)
 
 ### Community 44 - "src/auth.ts"
 Cohesion: 0.19
@@ -324,37 +319,37 @@ Nodes (5): eslintConfig, eslint@^10, eslint-config-next@16.5.1, eslint, eslint-c
 Cohesion: 0.50
 Nodes (3): 06 · Data Model (V1), Notes, Product configurator (`Product.options` JSON)
 
-### Community 49 - "lucide-react"
-Cohesion: 0.06
-Nodes (62): lucide-react, metadata, PanelLayout(), Skeleton(), Announcement(), SiteLayout(), Badges, Brand() (+54 more)
+### Community 49 - "admin-sidebar.tsx"
+Cohesion: 0.19
+Nodes (24): Badges, Brand(), GROUPS, Item, listeners, MobileNav(), NavList(), Sidebar() (+16 more)
 
 ### Community 50 - "README.md"
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
-### Community 53 - "configuration.ts"
-Cohesion: 0.29
-Nodes (10): findStoreByCoords(), findStoreByZip(), pick(), SubmitResult, getStores(), km(), nearestByCoords(), nearestByZip() (+2 more)
+### Community 53 - "compare-bikes/page.tsx"
+Cohesion: 0.31
+Nodes (8): GROUPS, metadata, Page(), BikeCompare(), CompareBike, BIKE_SPECS, bikeSpecs(), text()
 
-### Community 55 - "configurator.tsx"
-Cohesion: 0.24
-Nodes (15): AddToCart(), addWithAnimation(), productPhoto(), unavailable(), useLiveAvailability(), Configurator(), Intent, OptionField() (+7 more)
+### Community 55 - "app/layout.tsx"
+Cohesion: 0.20
+Nodes (7): archivo, barlow, inter, metadata, openSans, roboto, viewport
 
 ### Community 56 - "listing-pages.tsx"
 Cohesion: 0.19
 Nodes (10): generateMetadata(), Page(), generateMetadata(), Page(), generateMetadata(), Page(), generateMetadata(), Page() (+2 more)
 
 ### Community 57 - "shop.ts"
-Cohesion: 0.15
-Nodes (16): GROUPS, metadata, Page(), BikeCompare(), CompareBike, BIKE_SPECS, bikeSpecs(), text() (+8 more)
+Cohesion: 0.16
+Nodes (14): metadata, ShopPage(), CategoryGrid(), ShopSearch(), card(), fromJson(), fromRow(), getShopCards() (+6 more)
 
 ### Community 58 - "(site)/[slug]/page.tsx"
-Cohesion: 0.26
-Nodes (10): BANNERS, FlatSlugPage(), generateMetadata(), AboutIntro(), POINTS, MissionVision(), STATEMENTS, VALUES (+2 more)
+Cohesion: 0.21
+Nodes (12): BANNERS, FlatSlugPage(), generateMetadata(), postJsonLd(), PostView(), AboutIntro(), STATEMENTS, VALUES (+4 more)
 
-### Community 61 - "next.config.ts"
-Cohesion: 0.25
-Nodes (6): csp, feedHosts, nextConfig, partnerHosts, securityHeaders, REDIRECTS
+### Community 61 - "ModelsListing"
+Cohesion: 0.24
+Nodes (7): generateMetadata(), Page(), ModelsListing(), ModelsCompare(), Breadcrumb(), PageTitle(), ModelCard
 
 ### Community 62 - "server.js"
 Cohesion: 0.33
@@ -364,29 +359,21 @@ Nodes (4): app, handle, http, next
 Cohesion: 0.16
 Nodes (9): d3-array, d3-scale, d3-shape, react, KpiTile(), Spark(), RangeBrush(), Node (+1 more)
 
-### Community 65 - "import-feed.mjs"
-Cohesion: 0.29
-Nodes (11): escape(), https(), int(), main(), paragraphs(), parseCsv(), PARTNERS, RENAME (+3 more)
-
-### Community 66 - "09 · Security, SEO & Deployment"
-Cohesion: 0.25
-Nodes (7): 09 · Security, SEO & Deployment, Backups & recovery, Deployment, Monitoring (minimal), Performance budget, Security checklist (V1 gate), SEO preservation
+### Community 65 - "(panel)/layout.tsx"
+Cohesion: 0.50
+Nodes (7): metadata, PanelLayout(), Skeleton(), NewLeadsBadge(), OrdersBadge(), UserCard(), getSession
 
 ### Community 67 - "content.ts"
-Cohesion: 0.16
-Nodes (19): generateMetadata(), generateStaticParams(), LocationPage(), resolve(), cityJsonLd(), CityView(), DAYS, SCHEMA_DAY (+11 more)
+Cohesion: 0.17
+Nodes (18): generateMetadata(), generateStaticParams(), LocationPage(), resolve(), cityJsonLd(), CityView(), DAYS, SCHEMA_DAY (+10 more)
 
 ### Community 68 - "dashboard-data.ts"
 Cohesion: 0.20
 Nodes (10): Overview(), clockParts, dashboardData(), dayKey, GROUPS, WEEKDAYS, CategoryStock, DashboardData (+2 more)
 
 ### Community 70 - "SiteForm"
-Cohesion: 0.27
-Nodes (8): GUIDES, metadata, Research(), metadata, SellMyCar(), STEPS, SiteForm(), PageHero()
-
-### Community 71 - "configurator.tsx"
-Cohesion: 0.33
-Nodes (15): CommandMenu(), COMMANDS, SEARCHES, ConfirmDelete(), RemoveUpdate(), ConfirmDialog(), Dialog(), DialogContent() (+7 more)
+Cohesion: 0.29
+Nodes (7): GUIDES, metadata, Research(), metadata, SellMyCar(), STEPS, PageHero()
 
 ### Community 72 - "login/page.tsx"
 Cohesion: 0.31
@@ -408,10 +395,6 @@ Nodes (4): cell(), GET(), leadFilters(), leadFilterSchema
 Cohesion: 0.29
 Nodes (6): 11 · Delivery tracking, Not included, Outside services (no keys), Pages, Principles, Rules
 
-### Community 78 - "ref_node_fs"
-Cohesion: 0.33
-Nodes (4): @neondatabase/serverless@^1.2.2, @neondatabase/serverless, dirs, pool
-
 ### Community 79 - "heatmap.tsx"
 Cohesion: 0.40
 Nodes (5): clock(), DAYS, Heatmap(), SLOTS, Filters
@@ -420,37 +403,29 @@ Nodes (5): clock(), DAYS, Heatmap(), SLOTS, Filters
 Cohesion: 0.25
 Nodes (7): SubmissionForm(), Field, FormKey, FORMS, person, zip, idle
 
-### Community 82 - "ref_server_only"
-Cohesion: 0.32
-Nodes (5): getHome(), getTabs(), Home, HomeCard, isHome()
-
-### Community 84 - "post-view.tsx"
-Cohesion: 0.53
-Nodes (4): postJsonLd(), PostView(), Post, longDate()
-
 ### Community 85 - "response-gauge.tsx"
 Cohesion: 0.70
 Nodes (4): angle, ResponseGauge(), ring, TICKS
 
 ## Knowledge Gaps
 - **2 isolated node(s):** `RFC-4180`, `{ GET, POST }`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 501 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 500 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `brand.ts` to `[token]/page.tsx`, `requireAdmin`, `money`, `cn`, `sitemap.ts`, `(site)/page.tsx`, `tracking.ts`, `dependencies`, `Pill`, `devDependencies`, `catalog-types.ts`, `listings.ts`, `actions/orders.ts`, `[category]/page.tsx`, `dashboard.tsx`, `product/[slug]/page.tsx`, `listing-pages.tsx`, `cart-drawer.tsx`, `lucide-react`, `configurator.tsx`, `shop.ts`, `(site)/[slug]/page.tsx`, `server.js`, `react`, `content.ts`, `SiteForm`, `configurator.tsx`, `login/page.tsx`, `activity-table.tsx`, `ref_server_only`, `post-view.tsx`, `response-gauge.tsx`?**
-  _High betweenness centrality (0.212) - this node is a cross-community bridge._
+- **Why does `next` connect `brand.ts` to `(site)/layout.tsx`, `requireAdmin`, `money`, `cn`, `site-header.tsx`, `sitemap.ts`, `(site)/page.tsx`, `tracking.ts`, `dependencies`, `Pill`, `devDependencies`, `catalog-types.ts`, `listings.ts`, `actions/orders.ts`, `[category]/page.tsx`, `dashboard.tsx`, `product/[slug]/page.tsx`, `listing-pages.tsx`, `cart-drawer.tsx`, `admin-sidebar.tsx`, `compare-bikes/page.tsx`, `app/layout.tsx`, `shop.ts`, `(site)/[slug]/page.tsx`, `ModelsListing`, `server.js`, `react`, `(panel)/layout.tsx`, `content.ts`, `SiteForm`, `login/page.tsx`, `activity-table.tsx`, `response-gauge.tsx`?**
+  _High betweenness centrality (0.231) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `requireAdmin()` (e.g. with `Day 2 · Wednesday` and `Security checklist (V1 gate)`) actually correct?**
   _`requireAdmin()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-4180`, `{ GET, POST }` to the rest of the system?**
   _2 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `requireAdmin` be split into smaller, more focused modules?**
   _Cohesion score 0.06486486486486487 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `[token]/page.tsx`, `cn`, `money`, `cn`, `SITE_EMAIL`, `(site)/page.tsx`, `tracking.ts`, `dependencies`, `Pill`, `devDependencies`, `actions/orders.ts`, `[category]/page.tsx`, `trend-chart.tsx`, `dashboard.tsx`, `product/[slug]/page.tsx`, `listing-pages.tsx`, `cart-drawer.tsx`, `lucide-react`, `configurator.tsx`, `shop.ts`, `configurator.tsx`, `login/page.tsx`, `activity-table.tsx`, `heatmap.tsx`, `submission-form.tsx`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `(site)/layout.tsx`, `cn`, `money`, `cn`, `site-header.tsx`, `(site)/page.tsx`, `tracking.ts`, `dependencies`, `Pill`, `devDependencies`, `actions/orders.ts`, `[category]/page.tsx`, `trend-chart.tsx`, `dashboard.tsx`, `product/[slug]/page.tsx`, `listing-pages.tsx`, `cart-drawer.tsx`, `admin-sidebar.tsx`, `compare-bikes/page.tsx`, `ModelsListing`, `(panel)/layout.tsx`, `login/page.tsx`, `activity-table.tsx`, `heatmap.tsx`, `submission-form.tsx`?**
+  _High betweenness centrality (0.067) - this node is a cross-community bridge._
 - **Should `crawl.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.10030165912518854 - nodes in this community are weakly interconnected._
-- **Why does `requireAdmin()` connect `requireAdmin` to `09 · Security, SEO & Deployment`, `crawl.mjs`, `dashboard-data.ts`, `cn`, `ref_server_only`, `lucide-react`, `08 · Project Tracker`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _Cohesion score 0.05506329113924051 - nodes in this community are weakly interconnected._
+- **Why does `lucide-react` connect `(site)/page.tsx` to `(site)/layout.tsx`, `cn`, `money`, `cn`, `site-header.tsx`, `sitemap.ts`, `tracking.ts`, `dependencies`, `Pill`, `devDependencies`, `faq-list.tsx`, `actions/orders.ts`, `brand.ts`, `[category]/page.tsx`, `trend-chart.tsx`, `dashboard.tsx`, `product/[slug]/page.tsx`, `listing-pages.tsx`, `admin-sidebar.tsx`, `shop.ts`, `react`, `(panel)/layout.tsx`, `login/page.tsx`, `activity-table.tsx`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
