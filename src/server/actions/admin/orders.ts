@@ -9,23 +9,18 @@ import { confirmOrderSchema, deliveryFeeSchema, moveOrderSchema, orderNoteSchema
 import { failed, invalid, pick, saved } from "@/server/admin-form";
 import { requireAdmin } from "@/server/admin";
 import { mailCustomer } from "@/server/orders";
+import { closeShipment, Refused, setAvailability } from "@/server/shipments";
 
-/** A refusal whose message is safe to show the admin. */
-class Refused extends Error {}
 const explain = (e: unknown, values?: Record<string, string>) => failed(e instanceof Refused ? e.message : "Could not save the change.", values);
 
 /** Product pages read availability live (see liveAvailability), so only the admin views refresh. */
 function expire(id: string) {
   revalidatePath("/admin/orders/");
   revalidatePath(`/admin/orders/${id}/`);
+  revalidatePath("/admin/shipments/", "layout");
 }
 
 const oneOffItems = (tx: Prisma.TransactionClient, orderId: string) => tx.orderItem.findMany({ where: { orderId, oneOff: true }, select: { productId: true, name: true } });
-
-async function setAvailability(tx: Prisma.TransactionClient, orderId: string, availability: "AVAILABLE" | "SOLD") {
-  const ids = (await oneOffItems(tx, orderId)).flatMap((i) => (i.productId ? [i.productId] : []));
-  await tx.product.updateMany({ where: { id: { in: ids } }, data: { availability } });
-}
 
 /** NEW -> AWAITING_PAYMENT: reserve single units, set delivery fee, amount due and method. Can be repeated until money arrives. */
 export async function confirmOrder(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -138,7 +133,7 @@ const MOVE_MAIL = {
 } as const;
 
 export async function moveOrder(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireAdmin();
+  const admin = await requireAdmin();
   const raw = pick(moveOrderSchema, formData);
   const parsed = moveOrderSchema.safeParse(raw);
   if (!parsed.success) return invalid(parsed.error, raw);
@@ -155,6 +150,7 @@ export async function moveOrder(_prev: FormState, formData: FormData): Promise<F
       if (to === "DISPATCHED") await setAvailability(tx, id, "SOLD");
       // Only a confirmed order holds its units; cancelling a NEW one must not free someone else's.
       if (to === "CANCELLED" && s !== "NEW") await setAvailability(tx, id, "AVAILABLE");
+      if (to !== "DISPATCHED") await closeShipment(tx, id, to, admin.email!);
       return tx.order.update({ where: { id, status: s }, data: { status: to, holdUntil: null } });
     });
   } catch (e) {

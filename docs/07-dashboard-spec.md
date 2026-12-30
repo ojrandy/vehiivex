@@ -36,3 +36,6 @@ NEW → CONTACTED → CLOSED. SPAM hides from the default view.
 
 ## V2 additions
 Orders list, payment status, refunds, coupons, inventory counts, multi-user roles.
+
+## Shipments
+See docs/11: list, new (from order or by hand), detail with updates.

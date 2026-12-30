@@ -21,7 +21,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   await releaseExpired();
   const order = await db.order.findUnique({
     where: { id },
-    include: { items: true, proofs: { select: { id: true, status: true, contentType: true, amountClaimed: true, amountReceived: true, rejectReason: true, createdAt: true }, orderBy: { createdAt: "asc" } } },
+    include: { items: true, shipment: { select: { id: true, number: true } }, proofs: { select: { id: true, status: true, contentType: true, amountClaimed: true, amountReceived: true, rejectReason: true, createdAt: true }, orderBy: { createdAt: "asc" } } },
   });
   if (!order) notFound();
   const methods = await db.paymentMethod.findMany({ where: { OR: [{ enabled: true }, { id: order.paymentMethodId ?? "" }] }, orderBy: { sort: "asc" } });
@@ -143,6 +143,16 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                 <input type="hidden" name="id" value={order.id} />
                 <TextField name="deliveryFee" label="Delivery fee (whole dollars)" type="number" min={0} step={1} defaultValue={unpriced ? "" : order.deliveryFee} required hint="The customer is emailed the new total and balance." />
               </FormShell>
+            </Section>
+          )}
+
+          {(order.shipment || ["DEPOSIT_PAID", "PAID", "DISPATCHED"].includes(order.status)) && (
+            <Section title="Tracking">
+              {order.shipment ? (
+                <p className="text-sm">Shipment <Link className="font-medium text-primary underline underline-offset-4" href={`/admin/shipments/${order.shipment.id}/`}>{order.shipment.number}</Link>. Post updates there: they move this order too.</p>
+              ) : (
+                <Link className="admin-btn h-9" href={`/admin/shipments/new/?order=${order.id}`}>Create shipment</Link>
+              )}
             </Section>
           )}
 

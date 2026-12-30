@@ -186,6 +186,7 @@ model Order {
   updatedAt       DateTime    @updatedAt
   items           OrderItem[]
   proofs          PaymentProof[]
+  shipment        Shipment?
 
   @@index([status, createdAt])
 }
@@ -286,4 +287,67 @@ enum ProofStatus {
   PENDING
   APPROVED
   REJECTED
+}
+
+/// Delivery tracking (docs/11). Every line a customer sees was posted by staff.
+model Shipment {
+  id            String          @id @default(cuid())
+  /** public tracking number, VX + 6 characters */
+  number        String          @unique
+  orderId       String?         @unique
+  order         Order?          @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  customerName  String
+  customerEmail String?
+  description   String
+  mode          ShipmentMode    @default(ROAD)
+  /** stops with coordinates and the path between them (src/lib/tracking.ts Route) */
+  route         Json
+  status        ShipmentStatus  @default(BOOKED)
+  eta           DateTime?
+  adminNote     String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  events        ShipmentEvent[]
+
+  @@index([status, updatedAt])
+}
+
+model ShipmentEvent {
+  id         String         @id @default(cuid())
+  shipmentId String
+  shipment   Shipment       @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  status     ShipmentStatus
+  place      String
+  lat        Float?
+  lng        Float?
+  /** shown to the customer */
+  note       String?
+  occurredAt DateTime
+  adminEmail String
+  /** removed updates are kept, hidden from the customer */
+  voidedAt   DateTime?
+  voidedBy   String?
+  createdAt  DateTime       @default(now())
+
+  @@index([shipmentId, occurredAt])
+}
+
+enum ShipmentMode {
+  ROAD
+  SEA
+  AIR
+}
+
+enum ShipmentStatus {
+  BOOKED
+  COLLECTED
+  AT_PORT
+  IN_TRANSIT
+  ARRIVED
+  CUSTOMS
+  OUT_FOR_DELIVERY
+  DELIVERED
+  ON_HOLD
+  DELAYED
+  CANCELLED
 }

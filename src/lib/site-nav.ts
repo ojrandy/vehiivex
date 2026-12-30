@@ -131,6 +131,7 @@ export const MOBILE_NAV: NavItem[] = [
       ? m.columns.flatMap((c) => c.links)
       : [{ label: "Shop everything", href: "/shop/" }, ...MENUS[2].columns[0].links.slice(0, 6), ...MENUS[3].columns[0].links],
   })),
+  { label: "Track Shipment", href: "/track/" },
   { label: "Sell My Car", href: "/sell-my-car/" },
   { label: "Research", href: "/research/" },
   { label: "Financing", href: "/financing/" },
@@ -140,6 +141,7 @@ export const MOBILE_NAV: NavItem[] = [
 ];
 
 export const UTILITY_NAV: NavLink[] = [
+  { label: "Track Shipment", href: "/track/" },
   { label: "About Us", href: "/about-us/" },
   { label: "Sell My Car", href: "/sell-my-car/" },
   { label: "Financing", href: "/financing/" },
@@ -189,7 +191,7 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
       { label: "Help", href: "/help/" },
       { label: "Returns and refunds", href: "/returns-and-refunds/" },
       { label: "Product registration", href: "/product-registration/" },
-      { label: "Car advice", href: "/research/" },
+      { label: "Track a shipment", href: "/track/" },
       { label: "Compare golf carts", href: "/compare-golf-carts/" },
       { label: "Your cart", href: "/cart/" },
     ],

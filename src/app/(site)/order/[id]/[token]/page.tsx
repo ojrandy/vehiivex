@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -26,7 +27,7 @@ async function OrderView({ params }: { params: Promise<{ id: string; token: stri
   // Receipt bytes are never selected here.
   const order = await db.order.findUnique({
     where: { id },
-    include: { items: true, paymentMethod: { select: { name: true, enabled: true, details: true, kind: true, fields: true, qr: true, qrType: true } }, proofs: { select: { id: true, status: true, amountClaimed: true, rejectReason: true, createdAt: true }, orderBy: { createdAt: "desc" } } },
+    include: { items: true, shipment: { select: { number: true } }, paymentMethod: { select: { name: true, enabled: true, details: true, kind: true, fields: true, qr: true, qrType: true } }, proofs: { select: { id: true, status: true, amountClaimed: true, rejectReason: true, createdAt: true }, orderBy: { createdAt: "desc" } } },
   });
   if (!order) notFound();
 
@@ -53,6 +54,12 @@ async function OrderView({ params }: { params: Promise<{ id: string; token: stri
       {order.status === "DISPATCHED" && <p className="mt-6 border border-option-border/60 p-4">Your order is on its way.</p>}
       {order.status === "DELIVERED" && <p className="mt-6 border border-option-border/60 p-4">Delivered. Thank you for your order.</p>}
       {order.status === "CANCELLED" && <p className="mt-6 border border-option-border/60 p-4">{expired ? `We held this order for 24 hours and received no receipt, so it was cancelled. Already paid? Email your receipt and order number ${order.number} to ${SITE_EMAIL}.` : `This order was cancelled. Questions? Email ${SITE_EMAIL}.`}</p>}
+
+      {order.shipment && (
+        <p className="mt-6">
+          <Link href={`/track/${order.shipment.number}/`} className="inline-block bg-brand-red px-6 py-3 font-bold text-paper slant hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">Track your delivery ({order.shipment.number})</Link>
+        </p>
+      )}
 
       {canPay && (
         <section aria-labelledby="pay-h" className="mt-6 border-2 border-ink p-5">

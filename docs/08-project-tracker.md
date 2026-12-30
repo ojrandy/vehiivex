@@ -275,3 +275,9 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 
 ## Car make logos (2026-12-29)
 - ✔ Manufacturer logos in `public/images/makes/` (source: filippofilip95/car-logos-dataset, trimmed) via `MakeLogo`: Popular Brands tiles, Popular Models, car cards, car detail. Checked at 390 / 768 / 1440 on a production build, no sideways scroll.
+
+## Delivery tracking (spec: docs/11, 2026-12-29)
+- ☑ `/track/` and result page with ground (satellite) / street map, stages and updates; admin Shipments; order page links; emails on create and update.
+- ☑ Tested on a production build with a throwaway database: order to delivered, order status follows, 390 / 768 / 1440 without sideways scroll, no console errors, no email or address in the public page. Position maths checked by script.
+- ☑ Live place lookup, road routes and satellite tiles checked from the admin form to the customer page. ☐ Emails (no mail keys). ☐ Run `npx prisma migrate deploy` on the host database.
+- Decisions: updates posted by office staff; website and offline sales; domestic and export; no live GPS in this version.

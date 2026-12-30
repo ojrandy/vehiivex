@@ -80,3 +80,5 @@ Contact (name first/last, email, phone, message, general inquiry) · finance app
 
 ## Content capture method
 Crawler script `scripts/crawl.mjs` (V1 day 1) writes `data/*.json` (pages, products, posts, locations) and downloads images to `public/media/`. Seed script loads JSON into the DB.
+
+- Delivery tracking: `/track/` and `/track/<number>/` (docs/11).

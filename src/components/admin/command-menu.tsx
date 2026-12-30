@@ -10,6 +10,8 @@ const COMMANDS = [
   ["Dashboard", "/admin/"],
   ["Orders", "/admin/orders/"],
   ["Receipts to check", "/admin/orders/?status=PROOF_SUBMITTED"],
+  ["Shipments", "/admin/shipments/"],
+  ["New shipment", "/admin/shipments/new/"],
   ["Payments", "/admin/payments/"],
   ["Leads", "/admin/leads/"],
   ["New leads", "/admin/leads/?status=NEW"],
@@ -24,7 +26,7 @@ const COMMANDS = [
 ] as const;
 
 // Typed text can also be searched for inside a list.
-const SEARCHES = [["orders", "/admin/orders/"], ["leads", "/admin/leads/"], ["products", "/admin/products/"]] as const;
+const SEARCHES = [["orders", "/admin/orders/"], ["shipments", "/admin/shipments/"], ["leads", "/admin/leads/"], ["products", "/admin/products/"]] as const;
 
 /** Ctrl+K / ⌘K: jump to any admin screen, or search orders, leads and products. */
 export function CommandMenu() {

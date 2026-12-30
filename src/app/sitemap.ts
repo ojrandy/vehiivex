@@ -10,7 +10,7 @@ const SITE = SITE_URL;
 
 /** Routes that own a folder under (site)/ (docs/02). /cart/ and /checkout/ are noindex and left out. */
 const LISTINGS = [
-  "cars-for-sale", "sell-my-car", "research",
+  "cars-for-sale", "sell-my-car", "research", "track",
   "shop-all", "specialty-carts", "2-4-seater-golf-carts", "6-seater-golf-carts", "performance-series", "cloud-series", "vision-series",
   "beast-series", "compare-beast-carts", "compare-bikes", "compare-carts", "compare-golf-carts", "inventory-golf-carts", "new-inventory-golf-carts",
   "pre-owned-inventory-golf-carts", "golf-cart-accessories", "baskets", "batteries", "covers", "cupholders", "mounts", "seats", "tires", "windshields",

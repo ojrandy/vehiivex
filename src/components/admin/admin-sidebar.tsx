@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { FileText, Gauge, Inbox, Landmark, MapPin, Menu, Newspaper, Package, PanelLeftClose, PanelLeftOpen, Plus, Settings, ShoppingBag, type LucideIcon } from "lucide-react";
+import { FileText, Gauge, Inbox, Landmark, MapPin, Menu, Newspaper, Package, PanelLeftClose, PanelLeftOpen, Plus, Settings, ShoppingBag, Truck, type LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SITE_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     title: "Sales",
     items: [
       { href: "/admin/orders/", label: "Orders", icon: ShoppingBag, badge: "orders" },
+      { href: "/admin/shipments/", label: "Shipments", icon: Truck, add: "/admin/shipments/new/" },
       { href: "/admin/leads/", label: "Leads", icon: Inbox, badge: "leads" },
       { href: "/admin/payments/", label: "Payments", icon: Landmark },
     ],
