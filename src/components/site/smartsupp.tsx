@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // Public widget key (it ships to every visitor's browser by design).
-const KEY = "36d5354a4f0fe892b89045924eb15cbcb18130ba";
+const KEY = "a1c34e03921c3246f239726095860bafd55db0e0";
 const WAKE = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"] as const;
 
 type Chat = { _smartsupp?: { key: string }; smartsupp?: { (...args: unknown[]): void; _?: unknown[] } };
