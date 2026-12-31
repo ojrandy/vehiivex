@@ -6,8 +6,8 @@ export type NavItem = NavLink & { links?: NavLink[] };
 /** One mega menu panel: link columns, photo tiles of `categories` and products from `featured`. */
 export type Menu = NavLink & { columns: { title: string; links: NavLink[] }[]; categories: string[]; featured: string };
 
-const VEHICLES = ["cars", "golf-carts", "electric-bikes", "dirt-bikes", "atvs-utvs", "banshees", "mini-bikes-go-karts", "scooters"];
-const PARTS = ["car-parts", "golf-cart-parts", "powersports-parts"];
+const VEHICLES = ["cars", "golf-carts", "electric-bikes", "dirt-bikes", "atvs-utvs", "banshees", "mini-bikes-go-karts", "scooters", "zero-turn-mowers", "walk-behind-mowers"];
+const PARTS = ["car-parts", "golf-cart-parts", "powersports-parts", "mower-engines", "mower-parts"];
 
 export const MENUS: Menu[] = [
   {
@@ -21,6 +21,7 @@ export const MENUS: Menu[] = [
           { label: "Used sedans", href: "/cars-for-sale/?body=Sedan" },
           { label: "Used SUVs", href: "/cars-for-sale/?body=SUV" },
           { label: "Used trucks", href: "/cars-for-sale/?body=Truck" },
+          { label: "Used vans", href: "/cars-for-sale/?body=Van" },
           { label: "Cars under $10,000", href: "/cars-for-sale/?max=10000" },
         ],
       },
@@ -86,6 +87,31 @@ export const MENUS: Menu[] = [
     featured: "electric-bikes",
   },
   {
+    label: "Mowers",
+    href: "/shop/zero-turn-mowers/",
+    columns: [
+      {
+        title: "Mowers and parts",
+        links: [
+          { label: "Zero-turn mowers", href: "/shop/zero-turn-mowers/" },
+          { label: "Walk-behind & snow", href: "/shop/walk-behind-mowers/" },
+          { label: "Mower engines", href: "/shop/mower-engines/" },
+          { label: "Parts & attachments", href: "/shop/mower-parts/" },
+        ],
+      },
+      {
+        title: "Mower guides",
+        links: [
+          { label: "Choosing a deck size", href: "/zero-turn-deck-size-guide/" },
+          { label: "Buying a used zero-turn", href: "/used-zero-turn-mower-inspection-checklist/" },
+          { label: "Replacing an engine", href: "/replacement-mower-engine-fitment-guide/" },
+        ],
+      },
+    ],
+    categories: ["zero-turn-mowers", "walk-behind-mowers", "mower-engines", "mower-parts"],
+    featured: "zero-turn-mowers",
+  },
+  {
     label: "Parts",
     href: "/shop/powersports-parts/",
     columns: [
@@ -95,6 +121,8 @@ export const MENUS: Menu[] = [
           { label: "Car parts", href: "/shop/car-parts/" },
           { label: "Golf cart parts", href: "/shop/golf-cart-parts/" },
           { label: "Powersports parts", href: "/shop/powersports-parts/" },
+          { label: "Mower engines", href: "/shop/mower-engines/" },
+          { label: "Mower parts", href: "/shop/mower-parts/" },
         ],
       },
       {
@@ -129,7 +157,7 @@ export const MOBILE_NAV: NavItem[] = [
     href: m.href,
     links: m.columns.length
       ? m.columns.flatMap((c) => c.links)
-      : [{ label: "Shop everything", href: "/shop/" }, ...MENUS[2].columns[0].links.slice(0, 6), ...MENUS[3].columns[0].links],
+      : [{ label: "Shop everything", href: "/shop/" }, ...MENUS[2].columns[0].links.slice(0, 6), ...MENUS[3].columns[0].links, ...MENUS[4].columns[0].links.slice(0, 3)],
   })),
   { label: "Track Shipment", href: "/track/" },
   { label: "Sell My Car", href: "/sell-my-car/" },
@@ -172,6 +200,17 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
       { label: "Golf cart parts", href: "/shop/golf-cart-parts/" },
       { label: "Powersports parts", href: "/shop/powersports-parts/" },
       { label: "Cart accessories", href: "/golf-cart-accessories/" },
+    ],
+  },
+  {
+    title: "Mowers",
+    links: [
+      { label: "Zero-turn mowers", href: "/shop/zero-turn-mowers/" },
+      { label: "Walk-behind & snow", href: "/shop/walk-behind-mowers/" },
+      { label: "Mower engines", href: "/shop/mower-engines/" },
+      { label: "Mower parts", href: "/shop/mower-parts/" },
+      { label: "Deck size guide", href: "/zero-turn-deck-size-guide/" },
+      { label: "Used mower checklist", href: "/used-zero-turn-mower-inspection-checklist/" },
     ],
   },
   {

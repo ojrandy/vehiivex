@@ -6,6 +6,7 @@ import { ShopCard } from "@/components/shop/shop-card";
 import type { Post } from "@/lib/content";
 import { closest } from "@/lib/related";
 import { getShopCards } from "@/lib/shop";
+import { MOWER_SLUGS } from "@/lib/shop-categories";
 import { longDate } from "@/lib/dates";
 import { clean } from "@/lib/sanitize";
 
@@ -22,7 +23,10 @@ export function postJsonLd(p: Post, site: string) {
 }
 
 export async function PostView({ post, site }: { post: Post; site: string }) {
-  const stock = (await getShopCards()).filter((p) => (p.category === "golf-carts" || p.category === "golf-cart-parts") && p.image);
+  // mower posts sell mowers; the older posts are about golf carts
+  const mowers = post.category === "Mowers";
+  const shelves = mowers ? MOWER_SLUGS : ["golf-carts", "golf-cart-parts"];
+  const stock = (await getShopCards()).filter((p) => shelves.includes(p.category) && p.image);
   const products = closest(stock, post.title, (p) => p.name, 4);
   const link = "font-bold text-brand-red hover:underline";
   return (
@@ -33,7 +37,7 @@ export async function PostView({ post, site }: { post: Post; site: string }) {
         <div className="absolute inset-0 -z-10 bg-ink/65" aria-hidden />
         <div className="mx-auto max-w-[1280px] px-5 py-8 md:px-8 md:py-10">
           <nav aria-label="Breadcrumb" className="text-sm">
-            <Link href="/shop-all/">Golf Carts</Link> » <Link href="/blog/">Blog</Link>
+            <Link href="/">Home</Link> » <Link href="/blog/">Blog</Link>
           </nav>
           <h1 className="mt-2 max-w-[900px] text-[32px] leading-[1.2] font-bold md:text-[44px]">{post.title}</h1>
           <time dateTime={post.date} className="mt-3 block text-sm font-semibold">
@@ -51,8 +55,8 @@ export async function PostView({ post, site }: { post: Post; site: string }) {
             ))}
           </ul>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/shop/golf-carts/" className={link}>All golf carts</Link>
-            <Link href="/shop/golf-cart-parts/" className={link}>Golf cart parts</Link>
+            <Link href={mowers ? "/shop/zero-turn-mowers/" : "/shop/golf-carts/"} className={link}>{mowers ? "All zero-turn mowers" : "All golf carts"}</Link>
+            <Link href={mowers ? "/shop/mower-parts/" : "/shop/golf-cart-parts/"} className={link}>{mowers ? "Mower parts" : "Golf cart parts"}</Link>
             <Link href="/cars-for-sale/" className={link}>Used cars for sale</Link>
           </p>
         </section>

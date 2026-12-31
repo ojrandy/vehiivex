@@ -10,7 +10,7 @@ import { money } from "@/lib/catalog-types";
 import { clean } from "@/lib/sanitize";
 import { seoDescription } from "@/lib/seo";
 import { getShopCards, type ShopItem } from "@/lib/shop";
-import { findCategory } from "@/lib/shop-categories";
+import { findCategory, MOWER_SLUGS } from "@/lib/shop-categories";
 
 /** Product page for the multi-category shop: gallery, price, enquiry form, description, related items. */
 export async function ShopProduct({ item }: { item: ShopItem }) {
@@ -103,7 +103,7 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
         </nav>
       )}
 
-      {(item.category === "golf-carts" || item.category === "golf-cart-parts") && <BlogLinks about={item.name} />}
+      {(item.category === "golf-carts" || item.category === "golf-cart-parts" || MOWER_SLUGS.includes(item.category)) && <BlogLinks about={MOWER_SLUGS.includes(item.category) ? `${item.name} mower` : item.name} />}
 
       {related.length > 0 && (
         <section aria-labelledby="related-h" className="my-16">

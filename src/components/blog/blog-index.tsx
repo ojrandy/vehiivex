@@ -16,7 +16,7 @@ export async function BlogIndex({ page }: { page: number }) {
   return (
     <>
       <header className="mx-auto max-w-[1280px] px-5 pt-12 pb-9 md:px-8">
-        <h1 className="text-center text-[40px] leading-[1.15] font-bold md:text-[56px]">Golf Carts Blog – Tips, News, and Updates</h1>
+        <h1 className="text-center text-[40px] leading-[1.15] font-bold md:text-[56px]">VehiiveX Blog – Cars, Trucks, Mowers and Buying Advice</h1>
         <p className="mt-9 text-base">{`Showing ${posts.length} of ${all.length} Results`}</p>
       </header>
       <div className="bg-outlet-bg py-14">

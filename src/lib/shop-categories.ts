@@ -19,9 +19,15 @@ export const SHOP_CATEGORIES: ShopCategory[] = [
   { slug: "mini-bikes-go-karts", name: "Mini Bikes & Go-Karts", blurb: "Mini bikes, go-karts and mini jeeps.", image: img("mini-bikes-go-karts"), hero: img("shop-hero"), group: "vehicles" },
   { slug: "scooters", name: "Scooters", blurb: "City scooters for commuting, errands and weekend rides.", image: img("scooters"), hero: img("scooters-hero"), group: "vehicles" },
   { slug: "cars", name: "Cars", blurb: "Used sedans, SUVs and trucks.", image: img("cars"), hero: img("cars-hero"), group: "vehicles" },
+  { slug: "zero-turn-mowers", name: "Zero-Turn Mowers", blurb: "Zero-turn and riding mowers for lawns, acreage and crews.", image: img("zero-turn-mowers"), hero: img("mowers-hero"), group: "vehicles" },
+  { slug: "walk-behind-mowers", name: "Walk-Behind & Snow", blurb: "Walk-behind and stand-on mowers, and snow blowers.", image: img("walk-behind-mowers"), hero: img("mowers-hero"), group: "vehicles" },
   { slug: "car-parts", name: "Car Parts", blurb: "Engines, interiors, wheels, brakes and body parts.", image: img("car-parts"), hero: img("cars-hero"), group: "parts" },
   { slug: "golf-cart-parts", name: "Golf Cart Parts", blurb: "Batteries, motors, seats, lights and more.", image: img("golf-cart-parts"), hero: img("golf-carts"), group: "parts" },
   { slug: "powersports-parts", name: "Powersports Parts", blurb: "OEM and performance parts for bikes and quads.", image: img("powersports-parts"), hero: img("motorcycles-hero"), group: "parts" },
+  { slug: "mower-engines", name: "Mower Engines", blurb: "Replacement engines from Kawasaki, Kohler, Briggs & Stratton and Vanguard.", image: img("mower-engines"), hero: img("mowers-hero"), group: "parts" },
+  { slug: "mower-parts", name: "Mower Parts & Attachments", blurb: "Attachments, loaders, kits and other power equipment.", image: img("mower-parts"), hero: img("mowers-hero"), group: "parts" },
 ];
+
+export const MOWER_SLUGS = ["zero-turn-mowers", "walk-behind-mowers", "mower-engines", "mower-parts"];
 
 export const findCategory = (slug: string) => SHOP_CATEGORIES.find((c) => c.slug === slug);

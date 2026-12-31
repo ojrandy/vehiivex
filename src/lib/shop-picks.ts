@@ -14,4 +14,8 @@ export const SHOP_PICKS: Record<string, string[]> = {
   "golf-cart-parts": ["ezgo-txt-doubletake-max-6-helix-rear-seat-kit-deluxe-clubhouse-cushions", "ex-ray-speedometer-kit-e-z-go-rxv-universal-mount"],
   "car-parts": ["genuine-oem-ford-king-ranch-leather-seats-center-console-bundle-f-150-2015-2020-super-duty"],
   "powersports-parts": ["yamaha-2018-2022-yz450f-seat-with-after-market-ribbed-seat-cover-br9-24710-c2-00"],
+  "zero-turn-mowers": ["scag-turf-tiger-ii-61-inch-zero-turn-mower-40-hp-vanguard-efi-sttii61v-40bv", "hustler-fastrak-sdx-60-inch-23-5-hp-kawasaki-zero-turn-mower-941708", "ferris-isx-2200-60-inch-zero-turn-mower-27hp-kawasaki-fx801v-5902180", "hustler-raptor-xdx-54-zero-turn-mower-23hp-kawasaki-fr691-939835"],
+  "walk-behind-mowers": ["ferris-fw45-52-inch-28hp-commercial-walk-behind-mower-5901893", "scag-v-ride-xl-standing-commercial-mower-61-inch-40hp-vanguard-efi-svrxl61v40bvefi", "simplicity-signature-pro-series-dual-stage-snow-blower-1696929", "ferris-fw15-32-inch-10-2-hp-honda-gxv390-commercial-walk-behind-mower-5901737"],
+  "mower-engines": ["briggs-stratton-briggs-and-stratton-vanguard-26-hp-810cc-vertical-shaft-engine-49r977-0029", "kawasaki-vertical-engine-fh721v-gs24-s-fh721v-gs24s", "briggs-stratton-1450-series-306cc-horizontal-shaft-engine-19n132-0035-f1", "kohler-horizontal-command-pro-engine-ch255-3152"],
+  "mower-parts": ["scag-skid-mount-debris-loader-tls2018bv-commercial-loader", "troy-bilt-big-red-rear-tine-tiller-306cc-briggs-stratton-electric-start-20-inch-21ae682wb6", "hustler-2200w-portable-inverter-generator-1800-running-watts-939991", "grasshopper-48-in-driftbuster-533410"],
 };

@@ -14,15 +14,16 @@ import { CategoryShowcase } from "@/components/home/category-showcase";
 import { HeroSlider } from "@/components/home/hero-slider";
 import { CategoryGrid } from "@/components/shop/category-grid";
 import { ShopCard } from "@/components/shop/shop-card";
+import { TrucksAndVans } from "@/components/home/trucks-and-vans";
 import { SITE_NAME } from "@/lib/brand";
 import { POPULAR_MAKES } from "@/lib/car-types";
 import { getCars, makesAndModels, type Car } from "@/lib/cars";
-import { findCategory } from "@/lib/shop-categories";
+import { findCategory, MOWER_SLUGS } from "@/lib/shop-categories";
 import { getShowcase } from "@/lib/showcase";
 
 export const metadata: Metadata = {
-  title: `Used Cars, Golf Carts & Parts | ${SITE_NAME}`,
-  description: "Shop used cars, golf carts, electric and dirt bikes, ATVs, Banshees, go-karts, scooters and parts. Ask about any listing and reserve it online.",
+  title: `Used Cars, Golf Carts, Mowers & Parts | ${SITE_NAME}`,
+  description: "Shop used cars, golf carts, electric and dirt bikes, ATVs, Banshees, go-karts, scooters, mowers and parts. Ask about any listing and reserve it online.",
   alternates: { canonical: "/" },
 };
 
@@ -34,6 +35,7 @@ const HERO_SLIDES = [
   { image: "/images/home/hero-road.jpg", position: "50% 75%", title: "Find your next drive", text: "Quality used cars, SUVs and trucks, ready for the road.", href: "/cars-for-sale/", cta: "Shop all cars" },
   { image: "/images/shop/golf-carts.jpg", position: "50% 60%", title: "Golf carts for every road", text: "New, used and lifted builds, limos and utility carts.", href: "/shop/golf-carts/", cta: "Shop golf carts" },
   { image: "/images/shop/slide-electric.jpg", position: "50% 55%", title: "Built to ride", text: "Electric bikes, dirt bikes, ATVs, Banshees, go-karts and scooters.", href: "/shop/", cta: "Shop powersports" },
+  { image: "/images/shop/mowers-hero.jpg", position: "50% 55%", title: "Mowers that work", text: "Zero-turn and walk-behind mowers, engines and attachments.", href: "/shop/zero-turn-mowers/", cta: "Shop mowers" },
   { image: "/images/shop/slide-cars.jpg", position: "50% 65%", title: "Ready to sell your car?", text: "Tell us about it and we will get back to you with the next step.", href: "/sell-my-car/", cta: "Sell my car" },
   { image: "/images/shop/cars-hero.jpg", position: "50% 70%", title: "Seen one you like?", text: "Ask about any vehicle, or reserve it online in a few steps.", href: "/cars-for-sale/", cta: "View listings" },
 ];
@@ -55,6 +57,11 @@ const SHOWCASES: [string, string][] = [
   ["scooters", "City scooters for commuting, errands and weekend rides."],
 ];
 const PART_CATEGORIES = ["car-parts", "golf-cart-parts", "powersports-parts"];
+const MOWER_GUIDES = [
+  { label: "Which deck size fits your lawn?", href: "/zero-turn-deck-size-guide/" },
+  { label: "Checking a used zero-turn before you buy", href: "/used-zero-turn-mower-inspection-checklist/" },
+  { label: "Matching a replacement engine", href: "/replacement-mower-engine-fitment-guide/" },
+];
 
 const BODY_TABS: { label: string; match: (c: Car) => boolean }[] = [
   { label: "Sedans", match: (c) => c.body === "Sedan" },
@@ -175,7 +182,7 @@ export default async function Home() {
 
       <section aria-labelledby="categories-heading" className={`${wrap} mt-16`}>
         <h2 id="categories-heading" className={h2}>Shop {total} Listings by Category</h2>
-        <p className="mt-2 mb-6 text-dark" data-reveal="right">Cars come first, and there is much more: carts, bikes, quads, karts, scooters and parts.</p>
+        <p className="mt-2 mb-6 text-dark" data-reveal="right">Cars come first, and there is much more: carts, bikes, quads, karts, scooters, mowers and parts.</p>
         <CategoryGrid counts={counts} />
       </section>
 
@@ -202,6 +209,8 @@ export default async function Home() {
           <Link href="/cars-for-sale/" className={redLink}>Shop All Cars <CircleArrowRight aria-hidden="true" className="size-4" /></Link>
         </p>
       </section>
+
+      <TrucksAndVans cars={available} />
 
       <AboutIntro />
 
@@ -231,6 +240,27 @@ export default async function Home() {
       </section>
 
       {showcases.slice(4)}
+
+      <section aria-labelledby="mowers-heading" className={`${wrap} mt-16`}>
+        <h2 id="mowers-heading" className={h2}>Mowers &amp; Outdoor Power Equipment</h2>
+        <p className="mt-2 max-w-[760px] text-dark">
+          {MOWER_SLUGS.reduce((n, s) => n + (counts[s] ?? 0), 0)} listings from Scag, Grasshopper, Hustler, Ferris, Simplicity and more: zero-turns, walk-behinds, snow blowers, engines and attachments.
+        </p>
+        <ul className="mt-6 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4" data-reveal="up">
+          {MOWER_SLUGS.flatMap((s) => picks[s]?.slice(0, 1) ?? []).map((p) => (
+            <ShopCard key={p.slug} item={p} />
+          ))}
+        </ul>
+        <ul className="mt-6 flex flex-wrap gap-x-8">
+          {[...MOWER_SLUGS.map((s) => ({ label: findCategory(s)!.name, href: `/shop/${s}/` })), ...MOWER_GUIDES].map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className={`${redLink} min-h-11`}>
+                {l.label} <ChevronRight aria-hidden="true" className="size-4" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="parts-heading" className={`${wrap} mt-16`}>
         <h2 id="parts-heading" className={h2}>Parts &amp; Accessories</h2>

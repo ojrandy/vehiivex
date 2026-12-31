@@ -28,6 +28,11 @@ export function parseCsv(text) {
   return body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim().toLowerCase(), r[i] ?? ""])));
 }
 
+// Feeds often leave out the body style; pickups and vans are recognised by their model name.
+const TRUCKS = /\b(F-?[1234]50|Silverado|Sierra|Tacoma|Tundra|Ranger|Frontier|Ridgeline|Gladiator|Maverick|Santa Cruz|Ram [1234]500|Nissan Titan|Chevrolet Colorado|GMC Canyon)\b/i;
+const VANS = /\b(Transit|Econoline|Sprinter|ProMaster|Metris|NV200|Sienna|Odyssey|Pacifica|Grand Caravan|Sedona|Kia Carnival|Town (&|and) Country|Chevrolet Express|GMC Savana)\b/i;
+export const truckOrVan = (make, model) => (TRUCKS.test(`${make} ${model}`) ? "Truck" : VANS.test(`${make} ${model}`) ? "Van" : "");
+
 const text = (v) => String(v ?? "").trim();
 const int = (v) => (/\d/.test(text(v)) ? Math.round(Number(text(v).replace(/[^\d.]/g, ""))) : null);
 const term = (v) => {
@@ -48,7 +53,7 @@ export function toListing(key, row, date) {
   const name = [year, make, model, text(row.trim)].filter(Boolean).join(" ");
   // Without a body column, take the body style only when the model or trim names it.
   const named = `${model} ${text(row.trim)}`.match(/\b(Sedan|Coupe|Convertible|Cabriolet|Hatchback|Wagon)\b/i)?.[0];
-  const body = term(row.body) || term(named?.replace(/cabriolet/i, "Convertible"));
+  const body = term(row.body) || truckOrVan(make, model) || term(named?.replace(/cabriolet/i, "Convertible"));
   const fuel = term(row.fuel) || (text(row.electric).toLowerCase() === "yes" ? "Electric" : "");
   const car = Object.fromEntries(
     Object.entries({ model, body, mileage: int(row.mileage), fuel, transmission: term(row.transmission), drivetrain: text(row.drivetrain), color: text(row.color), source: partner.name, sourceUrl: url, currency: partner.currency }).filter(([, v]) => v !== "" && v != null),

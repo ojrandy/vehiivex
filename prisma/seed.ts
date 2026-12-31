@@ -198,7 +198,7 @@ async function main() {
 
   // ── multi-category shop (data/shop-products.json, built by scripts/import-shop.mjs)
   type RawShop = {
-    car?: Record<string, string | number>; condition?: string; slug: string; name: string; category: string; brand: string; price: number | null; was: number | null; summary: string; body: string; featured: boolean; date: string; images: { url: string; alt: string }[] };
+    car?: Record<string, string | number>; condition?: string; oneOff?: boolean; slug: string; name: string; category: string; brand: string; price: number | null; was: number | null; summary: string; body: string; featured: boolean; date: string; images: { url: string; alt: string }[] };
   const shopId = new Map<string, string>();
   for (const [sort, c] of SHOP_CATEGORIES.entries()) {
     const slug = c.slug;
@@ -206,7 +206,8 @@ async function main() {
     shopId.set(slug, row.id);
   }
   // shop-extra.json: hand-written listings for categories the store exports do not cover (scooters, cars)
-  const shopRows = [...read<RawShop[]>("shop-products.json"), ...read<RawShop[]>("shop-extra.json")].map((p) => ({
+  // mower-products.json: mowers, engines and mower parts (scripts/import-turfcraft.mjs)
+  const shopRows = [...read<RawShop[]>("shop-products.json"), ...read<RawShop[]>("shop-extra.json"), ...read<RawShop[]>("mower-products.json")].map((p) => ({
     slug: p.slug,
     name: p.name,
     brand: p.brand,
@@ -218,7 +219,7 @@ async function main() {
     specs: { shop: { summary: p.summary, featured: p.featured, date: p.date, ...(p.car && { car: p.car }) }, categories: [p.category] },
     images: p.images,
     published: true,
-    oneOff: SHOP_CATEGORIES.find((c) => c.slug === p.category)?.group === "vehicles",
+    oneOff: p.oneOff ?? SHOP_CATEGORIES.find((c) => c.slug === p.category)?.group === "vehicles",
   }));
   if (reset) for (const data of shopRows) await db.product.upsert({ where: { slug: data.slug }, update: data, create: data });
   else await db.product.createMany({ data: shopRows, skipDuplicates: true });

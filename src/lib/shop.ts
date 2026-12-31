@@ -4,10 +4,11 @@ import type { CarAttrs } from "./car-types";
 import { getProducts } from "./catalog";
 import baseJson from "../../data/shop-products.json";
 import extraJson from "../../data/shop-extra.json";
+import mowerJson from "../../data/mower-products.json";
 import partnerJson from "../../data/partner-cars.json";
 
-/** Store exports, the hand-written scooter and car listings, and the affiliate partners' cars. */
-const itemsJson = [...baseJson, ...extraJson, ...partnerJson] as typeof baseJson;
+/** Store exports, the hand-written scooter and car listings, the mower catalog and the affiliate partners' cars. */
+const itemsJson = [...baseJson, ...extraJson, ...mowerJson, ...partnerJson] as typeof baseJson;
 
 /**
  * Multi-category shop products (category kind SHOP). The database is the source of truth; the import
@@ -42,7 +43,7 @@ const fromJson = (j: (typeof itemsJson)[number]): ShopItem => ({
   body: j.body,
   featured: j.featured,
   date: j.date,
-  oneOff: j.category === "cars" || j.category === "scooters",
+  oneOff: (j as { oneOff?: boolean }).oneOff ?? (j.category === "cars" || j.category === "scooters"),
   availability: "AVAILABLE",
   car: (j as { car?: CarAttrs }).car,
 });

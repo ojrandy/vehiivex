@@ -13,6 +13,9 @@ const GUIDES = [
   { title: "Choose the right body style", points: ["Sedans are efficient and comfortable for daily commuting.", "SUVs give you space and, on some models, all-wheel drive.", "Trucks are for towing and hauling; check the rated limits."] },
   { title: "Check the history", points: ["Ask for the VIN before you commit and look up open recalls.", "Read the title: salvage or rebuilt titles affect value and insurance.", "Ask for service records and how many owners the car has had."] },
   { title: "Inspect and test drive", points: ["View the car in daylight and check panels, tyres and fluids.", "Drive it cold, in town and at speed, and listen for noises.", "Have an independent mechanic inspect it if you are unsure."] },
+  { title: "Buying a used pickup", points: ["Read the tow and payload labels for that exact truck, not the brochure maximum.", "Look for frame rust, bed damage and signs of heavy towing.", "On four-wheel drive, test every setting before you buy."] },
+  { title: "Buying a used van", points: ["Measure your longest load, or count your seats, before you shop.", "Open and close every sliding and rear door.", "Check the cargo floor for rust and the service records for short oil-change gaps."] },
+  { title: "Buying a mower", points: ["Pick the deck width from your narrowest gate and your acreage.", "On a used machine, check hours, hydraulics and the underside of the deck.", "Match shaft and mounting before ordering a replacement engine."] },
   { title: "Before you pay", points: ["Get the price, fees and what is included in writing.", "Confirm the seller can transfer a clear title.", "Keep a receipt for every payment."] },
 ];
 

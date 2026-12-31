@@ -5,9 +5,9 @@ import { SHOP_CATEGORIES } from "@/lib/shop-categories";
 
 /**
  * Photo tiles for every shop category, laid out as a bento grid with no gaps.
- * 12 tiles = 1 large (2x2) + 1 wide (2x1) + 10 small (1x1) = 16 cells = 4 columns x 4 rows.
- * Below lg it is 2 columns: large and wide span the full width, the ten small tiles pair up.
- * The 12th tile is a "Shop all" link, so no category data changes.
+ * 16 tiles = 1 large (2x2) + 1 wide (2x1) + 14 small (1x1) = 20 cells = 4 columns x 5 rows.
+ * Below lg it is 2 columns: large and wide span the full width, the fourteen small tiles pair up.
+ * The last tile is a "Shop all" link, so no category data changes.
  */
 const LARGE = 0; // Golf Carts, the flagship category
 const WIDE = 5; // Mini Bikes & Go-Karts, the longest name

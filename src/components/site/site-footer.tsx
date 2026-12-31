@@ -26,7 +26,7 @@ export async function SiteFooter() {
               Shop everything <ChevronRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-12">
+          <ul className="mt-6 grid grid-cols-4 gap-x-3 gap-y-5 md:grid-cols-8">
             {SHOP_CATEGORIES.map((c) => (
               <li key={c.slug} data-reveal="up">
                 <Link href={c.slug === "cars" ? "/cars-for-sale/" : `/shop/${c.slug}/`} className={`group block text-center ${focus}`}>
@@ -38,7 +38,7 @@ export async function SiteFooter() {
                 </Link>
               </li>
             ))}
-            {/* Twelfth tile: 12 fills every row at 3, 4, 6 and 12 columns. */}
+            {/* Sixteenth tile: 16 fills every row at 4 and 8 columns. */}
             <li data-reveal="up">
               <Link href="/shop/" className={`group block text-center ${focus}`}>
                 <span className="mx-auto grid size-[72px] place-items-center rounded-full border-2 border-brand-red bg-brand-red/15 transition-colors group-hover:bg-brand-red">
@@ -52,12 +52,12 @@ export async function SiteFooter() {
         </div>
       </section>
 
-      <div className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]`}>
+      <div className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-3 lg:grid-cols-[1.6fr_repeat(5,1fr)]`}>
         <div className="col-span-full lg:col-span-1">
           <Link href="/" className={`inline-block rounded-[6px] bg-paper p-2 ${focus}`}>
             <Wordmark className="h-[52px]" />
           </Link>
-          <p className="mt-4 max-w-[320px] text-sm leading-6 text-paper/75">Used cars, golf carts, electric and dirt bikes, ATVs, scooters and parts in one place.</p>
+          <p className="mt-4 max-w-[320px] text-sm leading-6 text-paper/75">Used cars, golf carts, electric and dirt bikes, ATVs, scooters, mowers and parts in one place.</p>
           <a href={`mailto:${SITE_EMAIL}`} className={`mt-4 flex items-center gap-2 text-sm font-bold break-all ${link}`}>
             <Mail aria-hidden="true" className="size-4 shrink-0" />
             {SITE_EMAIL}

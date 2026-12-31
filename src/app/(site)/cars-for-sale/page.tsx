@@ -18,6 +18,11 @@ const PAGE_SIZE = 12;
 const PRICES = [5000, 10000, 15000, 20000, 30000, 50000, 100000];
 const MILES = [30000, 60000, 100000, 150000];
 
+const BODY_INTRO: Record<string, { title: string; text: string; href: string; guide: string }> = {
+  truck: { title: "Used pickup trucks", text: "Match the truck to the load: check the cab and bed size, the drivetrain, and the tow and payload ratings for that exact vehicle.", href: "/used-pickup-truck-buying-guide/", guide: "Read the pickup buying guide" },
+  van: { title: "Used vans", text: "Decide between people and cargo first, then check the length, roof height, sliding doors and service history.", href: "/used-van-buying-guide/", guide: "Read the van buying guide" },
+};
+
 type Query = Partial<Record<string, string | string[]>>;
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v.trim().slice(0, 60) : "");
 
@@ -81,6 +86,7 @@ async function Results({ searchParams }: { searchParams: Promise<Query> }) {
   const makes = makesAndModels(cars);
   const years = [...new Set(cars.flatMap((c) => c.year ?? []))].sort((a, b) => b - a).map((y): [string, string] => [String(y), String(y)]);
   const prices = PRICES.map((p): [string, string] => [String(p), money(p)]);
+  const intro = BODY_INTRO[f.body.toLowerCase()];
   const pager = "inline-flex min-h-11 items-center rounded-sm border border-brand-red px-6 text-sm font-bold text-brand-red uppercase hover:bg-brand-red hover:text-paper";
 
   return (
@@ -137,6 +143,13 @@ async function Results({ searchParams }: { searchParams: Promise<Query> }) {
       </div>
 
       <div>
+        {intro && (
+          <div className="mb-4 border-l-4 border-brand-red bg-panel p-4">
+            <h2 className="headline text-xl text-dark">{intro.title}</h2>
+            <p className="mt-1 text-sm text-dark">{intro.text}</p>
+            <Link href={intro.href} className="mt-2 inline-block text-sm font-bold text-brand-red underline">{intro.guide}</Link>
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted-ink" aria-live="polite">{found.length} {found.length === 1 ? "car" : "cars"}</p>
           <div className="flex items-center gap-2 text-sm">

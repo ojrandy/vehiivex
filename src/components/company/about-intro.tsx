@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Check, ChevronRight } from "lucide-react";
 import { SITE_NAME } from "@/lib/brand";
 
-const POINTS = ["Cars, golf carts, powersports and parts in one place", "Ask about any listing before you decide", "Reserve online, and we confirm the details before you pay"];
+const POINTS = ["Cars, golf carts, powersports, mowers and parts in one place", "Ask about any listing before you decide", "Reserve online, and we confirm the details before you pay"];
 
 /** Short "about us": photos on the left, text on the right. */
 export function AboutIntro({ link = true }: { link?: boolean }) {
@@ -21,7 +21,7 @@ export function AboutIntro({ link = true }: { link?: boolean }) {
         <p className="text-xs font-bold tracking-[0.15em] text-brand-red uppercase">{link ? "About us" : "What we offer"}</p>
         <h2 id="about-intro-heading" className="headline mt-2 text-2xl text-dark md:text-[32px] md:leading-10">Everything you drive or ride, under one roof</h2>
         <p className="mt-4 text-base leading-7 text-dark">
-          {SITE_NAME} is a place to shop for used cars, trucks and SUVs, with golf carts, bikes, powersports vehicles and parts alongside them. Every listing has a way to ask us about it, so you can get your questions answered first.
+          {SITE_NAME} is a place to shop for used cars, trucks and SUVs, with golf carts, bikes, powersports vehicles, mowers and parts alongside them. Every listing has a way to ask us about it, so you can get your questions answered first.
         </p>
         <ul className="mt-5 space-y-3">
           {POINTS.map((p) => (

@@ -299,3 +299,17 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 - ✔ 2026-12-30 Removed "Photo of this model, not the actual vehicle" lines (6 cars, all public domain/CC0 photos) from data and local DBs; the 5 CC BY credits stay (licence requires them). A plain seed skips existing rows, so if the live DB already has these cars, edit them in admin or run the seed with reset (check what reset overwrites first).
 - ✔ 2026-12-30 Pre-deploy SEO pass: short titles and filled descriptions, share image, related articles and products on blog posts, "From the blog" and previous/next links on products and cars, dead and redirecting links fixed (crawl of 1316 sitemap URLs: 0 broken, 0 redirecting, 0 unlinked), chat loads on first interaction, CSS inlined. Lighthouse local: SEO 100, Best Practices 100, Accessibility 100 on home and car-part/cart pages tested; desktop performance home 97; mobile performance about 60-70 on a slow test machine (re-measure on the live URL). Checked at 390/768/1440 for sideways scroll.
   Open before launch: upload `public/media/`; spec-sheet PDFs are missing (their buttons are hidden); several golf cart posts and `/locations/` pages still carry the old golfcarts.com text and dealer addresses; a few near-duplicate blog posts.
+
+## 2026-12-31: trucks and vans
+- Decision: Craigslist listings are not copied (its terms ban automated extraction; photos and text belong to sellers; they are not our stock). Truck and van stock comes from `/admin` or a partner feed we have permission to use.
+- ✔ Home "Trucks & Vans" section, advice box on the Truck/Van filters, two research guides, "Used vans" menu link, four original blog posts, blog heading and breadcrumb renamed. Feed importer now tags pickups and vans by model (adds 1 Truck, 1 Van to the current feed). Photos: public domain, see `data/image-credits.json`.
+- Checked: build and lint pass (before the mower catalog edits began); home, Truck filter, research, blog and one post at 390/768/1440 with no sideways scroll or broken images.
+- Open: more real truck and van stock is needed; live DB still needs `npm run seed` for the new posts and tags.
+
+## 2026-12-31: mowers and power equipment (turfcraftpowerequipment.store)
+- ☑ 94 new products via `node scripts/import-turfcraft.mjs` → `data/mower-products.json`: 57 zero-turn, 19 walk-behind and snow, 5 engines, 13 parts and attachments. Photos in `public/media/shop/` (gitignored).
+- ☑ Four new shop categories, Mowers menu, footer column, home hero slide and section, research and About copy, 6 original blog articles.
+- ☑ Source store's contact details, guarantees and shipping promises stripped. Lint and build pass; seed and build tested on a throwaway database; 13 pages checked at 390 / 768 / 1440 (no sideways scroll, broken images or console errors).
+- ☐ Held back: 16 listings carrying dealer stock numbers. They match Martin's Outdoor Power (Seneca Falls NY) stock, including their sign in a photo, so TurfCraft appears to have copied them. Add with `--with-used` only with that dealer's permission.
+- ☐ Client to confirm VehiiveX can supply these models at these prices (they are orderable) and may use the photos and descriptions.
+- ☐ Before launch: upload `public/media/`, run `npm run seed` on the live database (existing About page text is not overwritten).
