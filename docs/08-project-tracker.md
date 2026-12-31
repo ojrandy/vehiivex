@@ -313,3 +313,6 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 - ☐ Held back: 16 listings carrying dealer stock numbers. They match Martin's Outdoor Power (Seneca Falls NY) stock, including their sign in a photo, so TurfCraft appears to have copied them. Add with `--with-used` only with that dealer's permission.
 - ☐ Client to confirm VehiiveX can supply these models at these prices (they are orderable) and may use the photos and descriptions.
 - ☐ Before launch: upload `public/media/`, run `npm run seed` on the live database (existing About page text is not overwritten).
+
+## 2026-12-31: hosting on GreenGeeks
+- Decision (project owner): email is sent through the GreenGeeks mailbox over SMTP (`nodemailer`, replaces Resend). `SMTP_HOST/PORT/USER/PASS`; `MAIL_FROM` and `MAIL_TO` unchanged.

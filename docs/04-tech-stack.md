@@ -10,7 +10,7 @@
 | ORM | Prisma | Typed schema, fast migrations, seed support. |
 | Auth | Auth.js (credentials), bcrypt hashes, JWT session | Single admin to start. |
 | Validation | Zod (+ react-hook-form for admin forms) | One schema for client and server. |
-| Email | Resend | Simple, good deliverability. Needs SPF/DKIM on the sending domain. |
+| Email | SMTP via Nodemailer | The host's own mailbox (GreenGeeks). Needs SPF/DKIM on the sending domain. |
 | Images | `next/image`; uploads to Vercel Blob (or Cloudinary) | Serverless disks are ephemeral. |
 | Map | Leaflet + OSM tiles | No key. |
 | Hosting | Vercel | Fastest path to Thursday. |
@@ -23,7 +23,7 @@
 - **SQLite:** breaks on serverless hosts.
 
 ## Installed packages (V1)
-next, react, react-dom, prisma, @prisma/client, zod, next-auth (v5 beta), bcryptjs, react-hook-form, @hookform/resolvers, lucide-react, clsx, tailwind-merge, class-variance-authority, resend.
+next, react, react-dom, prisma, @prisma/client, zod, next-auth (v5 beta), bcryptjs, react-hook-form, @hookform/resolvers, lucide-react, clsx, tailwind-merge, class-variance-authority, nodemailer.
 
 ## Deferred to V2
 stripe or authorize.net SDK, tax provider, rate limiting store (Upstash), analytics.
@@ -34,7 +34,10 @@ DATABASE_URL=
 AUTH_SECRET=
 ADMIN_EMAIL=
 ADMIN_PASSWORD_HASH=
-RESEND_API_KEY=
+SMTP_HOST=
+SMTP_PORT=
+SMTP_USER=
+SMTP_PASS=
 MAIL_FROM=
 MAIL_TO=
 BLOB_READ_WRITE_TOKEN=
