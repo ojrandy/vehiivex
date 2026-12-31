@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_prisma_migrations_20261229100000_returns_policy_migration_sql", "label": "migration.sql", "file_type": "code", "source_file": "prisma/migrations/20261229100000_returns_policy/migration.sql", "source_location": null}], "edges": []}
