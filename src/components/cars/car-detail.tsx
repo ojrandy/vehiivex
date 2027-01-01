@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { SITE_EMAIL } from "@/lib/brand";
-import { Car as CarIcon, Cog, Fuel, Gauge, Palette, Phone, Settings2 } from "lucide-react";
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from "@/lib/brand";
+import { Car as CarIcon, Cog, Fuel, Gauge, Mail, Palette, Phone, Settings2 } from "lucide-react";
 import { AddToCart } from "@/components/cart/add-to-cart";
 import { SiteForm } from "@/components/forms/site-form";
 import { ProductGallery } from "@/components/product/product-gallery";
@@ -83,8 +83,12 @@ export async function CarDetail({ item }: { item: ShopItem }) {
             {!quoteOnly && car.price != null && <AddToCart slug={car.slug} name={car.name} image={car.image} price={car.price} oneOff={car.oneOff} availability={car.availability} className="flex-1" />}
             <a href="#enquire" className={`${outline} uppercase`}>Get a quote</a>
             <a href={`mailto:${SITE_EMAIL}`} className={outline}>
-              <Phone aria-hidden className="size-4" />
+              <Mail aria-hidden className="size-4" />
               Email us
+            </a>
+            <a href={SITE_PHONE_HREF} className={outline}>
+              <Phone aria-hidden className="size-4" />
+              {SITE_PHONE}
             </a>
           </div>
         </div>

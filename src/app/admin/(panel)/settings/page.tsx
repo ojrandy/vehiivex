@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { DEFAULT_ANNOUNCEMENT } from "@/lib/settings";
 import { saveSettings } from "@/server/actions/admin/settings";
 import { requireAdmin } from "@/server/admin";
+import { SITE_PHONE } from "@/lib/brand";
 
 type Site = { phones?: { sales?: string; support?: string }; hours?: string; notifyEmail?: string; legal?: string; social?: { facebook?: string; instagram?: string; youtube?: string; x?: string } };
 
@@ -30,7 +31,7 @@ export default async function SettingsPage() {
           <Section title="Contact">
             <div className="grid gap-4 md:grid-cols-2">
               <TextField name="phoneSales" label="Sales phone" defaultValue={s.phones?.sales} />
-              <TextField name="phoneSupport" label="Customer service phone" defaultValue={s.phones?.support ?? "1-800-431-5921"} />
+              <TextField name="phoneSupport" label="Customer service phone" defaultValue={s.phones?.support ?? SITE_PHONE} />
             </div>
             <TextField name="hours" label="Customer service hours" defaultValue={s.hours ?? "Mon–Fri 10 AM–5 PM Eastern"} />
             <TextField name="notifyEmail" label="Lead notification email(s)" defaultValue={s.notifyEmail} hint="Comma-separated. Leave blank to use the MAIL_TO setting of the server." />

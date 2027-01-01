@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, ChevronRight, LayoutGrid, Mail } from "lucide-react";
-import { SITE_EMAIL, SITE_NAME } from "@/lib/brand";
+import { ArrowUp, ChevronRight, LayoutGrid, Mail, Phone } from "lucide-react";
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF, SITE_NAME } from "@/lib/brand";
 import { SHOP_CATEGORIES } from "@/lib/shop-categories";
 import { getShowcase } from "@/lib/showcase";
 import { FOOTER_COLUMNS, LEGAL_NAV } from "@/lib/site-nav";
@@ -58,7 +58,11 @@ export async function SiteFooter() {
             <Wordmark className="h-[52px]" />
           </Link>
           <p className="mt-4 max-w-[320px] text-sm leading-6 text-paper/75">Used cars, golf carts, electric and dirt bikes, ATVs, scooters, mowers and parts in one place.</p>
-          <a href={`mailto:${SITE_EMAIL}`} className={`mt-4 flex items-center gap-2 text-sm font-bold break-all ${link}`}>
+          <a href={SITE_PHONE_HREF} className={`mt-4 flex items-center gap-2 text-sm font-bold ${link}`}>
+            <Phone aria-hidden="true" className="size-4 shrink-0" />
+            {SITE_PHONE}
+          </a>
+          <a href={`mailto:${SITE_EMAIL}`} className={`mt-3 flex items-center gap-2 text-sm font-bold break-all ${link}`}>
             <Mail aria-hidden="true" className="size-4 shrink-0" />
             {SITE_EMAIL}
           </a>

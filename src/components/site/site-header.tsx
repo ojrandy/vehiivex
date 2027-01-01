@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Mail, Search } from "lucide-react";
+import { Mail, Phone, Search } from "lucide-react";
 import { CartLink } from "@/components/cart/cart-link";
-import { SITE_EMAIL } from "@/lib/brand";
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from "@/lib/brand";
 import { money } from "@/lib/catalog-types";
 import { findCategory } from "@/lib/shop-categories";
 import { getShowcase } from "@/lib/showcase";
@@ -30,10 +30,16 @@ export async function SiteHeader() {
     <>
       <div className="hidden bg-dark text-[13px] text-paper lg:block">
         <div className="mx-auto flex h-9 max-w-[1218px] items-center justify-between px-6">
-          <a href={`mailto:${SITE_EMAIL}`} className={`flex items-center gap-2 hover:underline ${focus}`}>
-            <Mail aria-hidden="true" className="size-3.5" />
-            {SITE_EMAIL}
-          </a>
+          <div className="flex items-center gap-6">
+            <a href={SITE_PHONE_HREF} className={`flex items-center gap-2 hover:underline ${focus}`}>
+              <Phone aria-hidden="true" className="size-3.5" />
+              {SITE_PHONE}
+            </a>
+            <a href={`mailto:${SITE_EMAIL}`} className={`flex items-center gap-2 hover:underline ${focus}`}>
+              <Mail aria-hidden="true" className="size-3.5" />
+              {SITE_EMAIL}
+            </a>
+          </div>
           <nav aria-label="Secondary">
             <ul className="flex gap-6">
               {UTILITY_NAV.map((l) => (

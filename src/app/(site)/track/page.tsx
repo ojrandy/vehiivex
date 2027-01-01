@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { TrackForm } from "@/components/track/track-form";
-import { SITE_EMAIL, SITE_NAME } from "@/lib/brand";
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF, SITE_NAME } from "@/lib/brand";
 import { parseNumber } from "@/lib/tracking";
 
 export const metadata: Metadata = { title: `Track your delivery - ${SITE_NAME}`, description: "Enter your tracking number to see where your vehicle or order is.", alternates: { canonical: "/track/" } };
@@ -24,7 +24,7 @@ export default function TrackPage({ searchParams }: PageProps<"/track">) {
         <Lookup searchParams={searchParams} />
       </Suspense>
       <p className="mt-8 text-sm">
-        No number yet, or something looks wrong? Email <a className="font-semibold text-brand-red underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+        No number yet, or something looks wrong? Email <a className="font-semibold text-brand-red underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a> or call <a className="font-semibold text-brand-red underline" href={SITE_PHONE_HREF}>{SITE_PHONE}</a>.
       </p>
     </div>
   );

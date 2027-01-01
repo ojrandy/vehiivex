@@ -317,3 +317,6 @@ Decisions: pay immediately; customer chooses full or 30% deposit; 24 h hold.
 ## 2026-12-31: hosting on GreenGeeks
 - Decision (project owner): email is sent through the GreenGeeks mailbox over SMTP (`nodemailer`, replaces Resend). `SMTP_HOST/PORT/USER/PASS`; `MAIL_FROM` and `MAIL_TO` unchanged.
 - GreenGeeks file limit: `npm install` on the server does not fit. Deploy a standalone bundle built here (`STANDALONE=1 npm run build`, start file `bundle-server.js`, modules extracted into the nodevenv, Linux `@img/sharp-*` swapped in). Tested in a Linux container.
+
+## 2027-01-01: public phone number (requested by the project owner)
+- +1 315-533-2714 (voice only, not WhatsApp) in header, footer, mobile menu, contact, help, about, returns, quote, track, vehicle and product pages. Constant in `src/lib/brand.ts`. Deploy: run migration `20270101090000_contact_phone`.

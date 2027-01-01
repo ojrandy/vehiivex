@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { SITE_EMAIL } from "@/lib/brand";
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from "@/lib/brand";
 import type { NavItem } from "@/lib/site-nav";
 import { Wordmark } from "./wordmark";
 
@@ -63,7 +63,10 @@ export function MobileDrawer({ nav }: { nav: NavItem[] }) {
             ))}
           </ul>
         </nav>
-        <a href={`mailto:${SITE_EMAIL}`} className={`shrink-0 border-t border-line px-5 py-4 text-sm font-bold text-brand-red ${focus}`}>{SITE_EMAIL}</a>
+        <div className="shrink-0 border-t border-line py-2">
+          <a href={SITE_PHONE_HREF} className={`block px-5 py-2 text-sm font-bold text-brand-red ${focus}`}>{SITE_PHONE}</a>
+          <a href={`mailto:${SITE_EMAIL}`} className={`block px-5 py-2 text-sm font-bold text-brand-red ${focus}`}>{SITE_EMAIL}</a>
+        </div>
       </SheetContent>
     </Sheet>
   );

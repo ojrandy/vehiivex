@@ -1,6 +1,6 @@
-import { SITE_EMAIL } from "@/lib/brand";
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from "@/lib/brand";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { BlogLinks } from "@/components/blog/blog-links";
 import { AddToCart } from "@/components/cart/add-to-cart";
 import { SiteForm } from "@/components/forms/site-form";
@@ -74,8 +74,12 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
               Get a quote
             </a>
             <a href={`mailto:${SITE_EMAIL}`} className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-ink px-6 font-bold whitespace-nowrap hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
-              <Phone aria-hidden className="size-4" />
+              <Mail aria-hidden className="size-4" />
               Email us
+            </a>
+            <a href={SITE_PHONE_HREF} className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-ink px-6 font-bold whitespace-nowrap hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red">
+              <Phone aria-hidden className="size-4" />
+              {SITE_PHONE}
             </a>
           </div>
         </div>

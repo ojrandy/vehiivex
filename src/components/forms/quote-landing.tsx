@@ -1,4 +1,4 @@
-import { SITE_EMAIL, SITE_NAME } from "@/lib/brand";
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF, SITE_NAME } from "@/lib/brand";
 import { SiteForm } from "@/components/forms/site-form";
 import { CouponOnly } from "@/components/site/coupon-gate";
 
@@ -16,7 +16,7 @@ export function QuoteLanding({ heading }: { heading: string }) {
         </p>
       </CouponOnly>
       <p className="copy mt-3 text-base leading-6">
-        Prefer to write? Email customer service at <a className="text-brand-red underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+        Prefer to write? Email customer service at <a className="text-brand-red underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a> or call <a className="text-brand-red underline" href={SITE_PHONE_HREF}>{SITE_PHONE}</a>.
       </p>
       <h2 id="quote" className="mt-10 text-2xl font-bold">Request your quote</h2>
       <SiteForm kind="quote" />
