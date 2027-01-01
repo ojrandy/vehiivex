@@ -51,6 +51,8 @@ const securityHeaders = [
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  // STANDALONE=1 builds a self-contained bundle for hosts whose file limit cannot take a full npm install.
+  output: process.env.STANDALONE === "1" ? "standalone" : undefined,
   trailingSlash: true,
   poweredByHeader: false,
   compress: true,
